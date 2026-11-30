@@ -16,7 +16,7 @@ MonoBehaviour:
   media: 0
   artwork: {fileID: 21300000, guid: 535ac00815199594facc25532a0f5657, type: 3}
   video: {fileID: 0}
-  duration: 8
+  duration: 8.35
   motion: 1
   zoom: 1.17
   motionStart: 0
@@ -27,23 +27,21 @@ MonoBehaviour:
   exitSeconds: 0
   fadeIn: 0.45
   fadeOut: 0.7
-  subtitle: "\uAE30\uB098\uAE34 \uC804\uC7C1 \uB05D\uC5D0 \uC778\uAC04\uC740 \uC2E0\uC120\uC758
-    \uB3C4\uC6C0\uC744 \uBC1B\uC544 \uC7AC\uC559\uC744 \uBD09\uC778\uD558\uC600\uACE0,\n\uC138
-    \uC138\uACC4\uC758 \uACBD\uACC4\uB294 \uB2E4\uC2DC \uB2EB\uD614\uB2E4."
-  subtitleStart: 0.70000005
-  subtitleEnd: 6.9
-  narration: {fileID: 8300000, guid: 2da8f7bad505459449eb91efb6f42a2e, type: 3}
+  subtitle: "\ub05d\uc5c6\ub294 \uc2f8\uc6c0 \ub05d\uc5d0 \uc778\uac04\uc740\n\uc2e0\uc120\uc758 \ub3c4\uc6c0\uc744 \ubc1b\uc544\n\uc7ac\uc559\uc744 \ubd09\uc778\ud588\ub2e8\ub2e4."
+  subtitleStart: 0.72
+  subtitleEnd: 8.09
+  narration: {fileID: 8300000, guid: 1de406058a5b4fbcb1687e2b89545978, type: 3}
   narrationAt: 0.85
   subtitleCues:
-  - text: "\uAE30\uB098\uAE34 \uC804\uC7C1 \uB05D\uC5D0 \uC778\uAC04\uC740 \uC2E0\uC120\uC758
-      \uB3C4\uC6C0\uC744 \uBC1B\uC544\n\uC7AC\uC559\uC744 \uBD09\uC778\uD558\uC600\uACE0,"
-    start: 0.70000005
-    end: 4.95
-  - text: "\uC138 \uC138\uACC4\uC758 \uACBD\uACC4\uB294 \uB2E4\uC2DC \uB2EB\uD614\uB2E4."
-    start: 5.0099998
-    end: 6.9
+  - text: "\ub05d\uc5c6\ub294 \uc2f8\uc6c0 \ub05d\uc5d0 \uc778\uac04\uc740\n\uc2e0\uc120\uc758 \ub3c4\uc6c0\uc744 \ubc1b\uc544"
+    start: 0.72
+    end: 5.48
+  - text: "\uc7ac\uc559\uc744 \ubd09\uc778\ud588\ub2e8\ub2e4."
+    start: 5.48
+    end: 8.09
   keepBgm: 0
-  newBgm: {fileID: 8300000, guid: caf0449752b8c2c4dbbc769d0a570bb6, type: 3}
+  newBgm: {fileID: 8300000, guid: 0ce788ec03644e78b9409e5324335314, type: 3}
+  newBgmVolume: 0.31
   enableSfx: 1
-  sfx: {fileID: 8300000, guid: f564b100ba247ed4bba9ce77dea02406, type: 3}
-  sfxAt: 4.1
+  sfx: {fileID: 8300000, guid: 03687add2abb44d7bd5ce2bdfdf30c9e, type: 3}
+  sfxAt: 5.6

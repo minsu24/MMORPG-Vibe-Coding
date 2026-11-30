@@ -35,6 +35,7 @@ namespace EasternFantasy.Player
         private Rect windowRect = new Rect(20f, 20f, 480f, 640f);
         public bool CombatInvulnerabilityEnabled => entity != null && entity.AdminInvulnerability;
         public bool InfiniteManaEnabled => entity != null && entity.HasInfiniteMana;
+        public bool OnePunchEnabled => entity != null && entity.AdminOnePunchEnabled;
 
         private void Awake()
         {
@@ -66,6 +67,7 @@ namespace EasternFantasy.Player
                 SetGhostMode(false);
             SetCombatInvulnerability(false);
             SetInfiniteMana(false);
+            SetOnePunch(false);
         }
 
         private void Update()
@@ -84,6 +86,8 @@ namespace EasternFantasy.Player
                 SetCombatInvulnerability(!CombatInvulnerabilityEnabled);
             if (keyboard.f7Key.wasPressedThisFrame)
                 SetInfiniteMana(!InfiniteManaEnabled);
+            if (keyboard.f6Key.wasPressedThisFrame)
+                SetOnePunch(!OnePunchEnabled);
 
             if (!ghostMode)
                 return;
@@ -112,6 +116,9 @@ namespace EasternFantasy.Player
                 GUI.Box(new Rect(12f, 44f, Mathf.Min(300f, Screen.width - 24f), 28f),
                     $"F8 God: {(CombatInvulnerabilityEnabled ? "ON" : "OFF")}  |  F7 Mana: {(InfiniteManaEnabled ? "ON" : "OFF")}");
 
+            if (OnePunchEnabled)
+                GUI.Box(new Rect(12f, 76f, Mathf.Min(300f, Screen.width - 24f), 28f), "F6 One Punch: ON");
+
             if (!panelOpen)
                 return;
 
@@ -136,6 +143,8 @@ namespace EasternFantasy.Player
             GUILayout.Label("HP 피해만 방지 · 적 인식과 넉백은 그대로 적용");
             if (GUILayout.Button(InfiniteManaEnabled ? "무한 마나: 켜짐 (F7)" : "무한 마나: 꺼짐 (F7)"))
                 SetInfiniteMana(!InfiniteManaEnabled);
+            if (GUILayout.Button(OnePunchEnabled ? "원펀맨 모드: 켜짐 (F6)" : "원펀맨 모드: 꺼짐 (F6)"))
+                SetOnePunch(!OnePunchEnabled);
 
             if (GUILayout.Button("Save Position"))
                 SavePosition();
@@ -179,6 +188,7 @@ namespace EasternFantasy.Player
                 if (ghostMode) SetGhostMode(false);
                 SetCombatInvulnerability(false);
                 SetInfiniteMana(false);
+                SetOnePunch(false);
                 panelOpen = false;
                 EasternFantasy.Saving.SaveGameService.ResetForDemo();
             }
@@ -229,6 +239,13 @@ namespace EasternFantasy.Player
             if (value) SaveGameService.BeginAdminSession();
             entity.HasInfiniteMana = value;
             if (value) entity.RestoreMana(entity.maxMP);
+        }
+
+        public void SetOnePunch(bool value)
+        {
+            if (entity == null || (value && (!enabled || entity.IsDead))) return;
+            if (value) SaveGameService.BeginAdminSession();
+            entity.AdminOnePunchEnabled = value;
         }
 
         private void SetGhostMode(bool enabledGhost)

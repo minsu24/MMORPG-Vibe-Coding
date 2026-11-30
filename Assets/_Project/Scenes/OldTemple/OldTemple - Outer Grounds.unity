@@ -639,6 +639,14 @@ PrefabInstance:
       propertyPath: requiresToadNecklace
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7851668189856598021, guid: 12a317f2a7fb43849834d9075fdd8cd5, type: 3}
+      propertyPath: requiredAcceptedQuest
+      value:
+      objectReference: {fileID: 11400000, guid: c1e3f54d75a14bbc9b648a272a3f4954, type: 2}
+    - target: {fileID: 7851668189856598021, guid: 12a317f2a7fb43849834d9075fdd8cd5, type: 3}
+      propertyPath: questBlockedMessage
+      value: "\uB098\uADF8\uB124\uC5D0\uAC8C \uD574\uACE8 \uC2B9\uB824 \uD018\uC2A4\uD2B8\uB97C \uC218\uB77D\uD55C \uB4A4 \uC774\uB3D9\uD558\uC138\uC694."
+      objectReference: {fileID: 0}
     - target: {fileID: 9049590211872152372, guid: 12a317f2a7fb43849834d9075fdd8cd5, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -713,7 +721,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 5e3218ee3d5e0674d9500ec72a73fad5, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.25
+  m_Volume: 0.1905
   m_Pitch: 1
   Loop: 1
   Mute: 0

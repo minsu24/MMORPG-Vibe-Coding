@@ -4,10 +4,14 @@ using UnityEngine;
 // The same ring instance spins at the staff, rises overhead, then becomes a bounded-homing projectile.
 public sealed class SkullMonkStaffRing : MonoBehaviour
 {
+    private const float VisualScale = 1.35f;
+
     private MON_SkullMonk owner;
     private PlayerEntity target;
     private SpriteRenderer visual;
     private Sprite[] spinFrames, flightFrames;
+    private AudioClip flightSound, impactSound;
+    private GiantAudioCue flightCue;
     private float elapsed, trackingDuration, maxHealthDamageFraction, impactAge;
     private int slot;
     private bool launched, locked, impacted;
@@ -18,10 +22,14 @@ public sealed class SkullMonkStaffRing : MonoBehaviour
     public bool HasImpacted=>impacted;
     public Vector2 TravelDirection=>travelDirection;
 
-    public static SkullMonkStaffRing Create(MON_SkullMonk owner,Sprite[] spin,Sprite[] flight,int slot,SpriteRenderer source)
+    public static SkullMonkStaffRing Create(MON_SkullMonk owner,Sprite[] spin,Sprite[] flight,int slot,SpriteRenderer source,
+        AudioClip flightSound = null, AudioClip impactSound = null)
     {
         var go=new GameObject("Skull Monk Staff Ring "+(slot+1));go.transform.SetParent(owner.transform,false);
+        go.transform.localScale = Vector3.one * VisualScale;
         var ring=go.AddComponent<SkullMonkStaffRing>();ring.owner=owner;ring.spinFrames=spin;ring.flightFrames=flight;ring.slot=slot;
+        ring.flightSound = flightSound;
+        ring.impactSound = impactSound;
         ring.visual=go.AddComponent<SpriteRenderer>();ring.visual.sharedMaterial=source.sharedMaterial;
         ring.visual.sortingLayerID=source.sortingLayerID;ring.visual.sortingOrder=source.sortingOrder+2;
         ring.visual.sprite=spin[0];return ring;
@@ -45,6 +53,7 @@ public sealed class SkullMonkStaffRing : MonoBehaviour
         Vector2 delta=TargetPoint()-(Vector2)transform.position;
         travelDirection=delta.sqrMagnitude>.0001f?delta.normalized:Vector2.down;
         DrawFlight();
+        flightCue = GiantAudioCue.Play(gameObject, flightSound, .18f, loop: true, useDistanceFalloff: false);
     }
     private Vector2 TargetPoint()
     {
@@ -110,6 +119,8 @@ public sealed class SkullMonkStaffRing : MonoBehaviour
         {
             transform.position+=(Vector3)(travelDirection*nearestDistance);
             impacted=true;impactAge=0;visual.sprite=flightFrames[6];transform.rotation=Quaternion.identity;
+            StopFlightCue();
+            GiantAudioCue.Play(gameObject, impactSound, .48f, useDistanceFalloff: false);
             var player=nearest.collider.GetComponentInParent<PlayerEntity>();
             if(player!=null&&!player.IsDead)
             {
@@ -132,5 +143,13 @@ public sealed class SkullMonkStaffRing : MonoBehaviour
     {
         gameObject.SetActive(false);
         if(Application.isPlaying)Destroy(gameObject);else DestroyImmediate(gameObject);
+    }
+
+    private void OnDisable() => StopFlightCue();
+
+    private void StopFlightCue()
+    {
+        if (flightCue != null) flightCue.Stop();
+        flightCue = null;
     }
 }

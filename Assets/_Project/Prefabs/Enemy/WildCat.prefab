@@ -208,7 +208,7 @@ MonoBehaviour:
   patrolMinWait: 1.3
   patrolMaxWait: 2.5
   patrolMinSpeedFactor: 0.7
-  _reward_EXP: 250
+  _reward_EXP: 750
   _rewardYeopjeon: 5
   currencyPickupPrefab: {fileID: 2418306721129126886, guid: 829c1feb6fac8ac4797d80cee72e4053, type: 3}
   _playerLayer:
@@ -226,6 +226,11 @@ MonoBehaviour:
   pounceSpeed: 14
   jumpSpeed: 5.3
   attackCooldown: 1.3
+  moveSound: {fileID: 8300000, guid: 7173a66ec30e6da46b57250a1ac3b8d3, type: 3}
+  windupSound: {fileID: 8300000, guid: a7fca6419547db24f962b2f0e496b450, type: 3}
+  dashSound: {fileID: 8300000, guid: 94d52a6eb36d2ca4888c7684e23b3b7a, type: 3}
+  landingSound: {fileID: 8300000, guid: c02bc8516b0a26c41a338cdddee57c80, type: 3}
+  deathSound: {fileID: 8300000, guid: afb7af2987a9fb04d821bc2f534d758b, type: 3}
 --- !u!1 &2238023725010702058
 GameObject:
   m_ObjectHideFlags: 0

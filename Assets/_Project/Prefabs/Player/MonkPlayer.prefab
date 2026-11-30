@@ -143,10 +143,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1
   jumpSound: {fileID: 8300000, guid: ae6fc4623d1d48ca820f48c2d24cc54a, type: 3}
-  jumpVolume: 0.25
+  jumpVolume: 0.2125
   jumpPitch: 1
   landingSound: {fileID: 0}
-  landingVolume: 0.3
+  landingVolume: 0.255
   body: {fileID: 0}
 --- !u!114 &4975863889217955417
 MonoBehaviour:
@@ -384,7 +384,7 @@ MonoBehaviour:
     m_Bits: 0
   damageMultiplier: 1
   hitSound: {fileID: 8300000, guid: 93dfc6e0857d4bf78b7d402c770243c2, type: 3}
-  hitSoundVolume: 0.6
+  hitSoundVolume: 0.51
 --- !u!114 &5112916743110000123
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -401,7 +401,7 @@ MonoBehaviour:
   deathHitStopSeconds: 0.08
   deathUiPrefab: {fileID: 100, guid: 460b6a5ea3c743efbe40c97c52a7532f, type: 3}
   reviveSound: {fileID: 8300000, guid: 6fa27962105027348a4fc8edffd645da, type: 3}
-  reviveVolume: 0.13440001
+  reviveVolume: 0.11424
 --- !u!114 &5112916743110000125
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -479,11 +479,11 @@ MonoBehaviour:
   punchImpactPrefab: {fileID: 7626212061485368255, guid: 01b2516f76863234d9db5b14c4f89cc3, type: 3}
   wavePrefab: {fileID: 502484610862425850, guid: 2dfb21521eacca9448d6993efb33e0e6, type: 3}
   dashSound: {fileID: 8300000, guid: 6cb88cfd2b7645a18e03d3cab42e6e38, type: 3}
-  dashSoundVolume: 0.299
+  dashSoundVolume: 0.25415
   waveChargeSound: {fileID: 8300000, guid: 794c6f0372a14138bab5eefbca4a05a8, type: 3}
-  waveChargeVolume: 0.45
+  waveChargeVolume: 0.3825
   punchHitSound: {fileID: 8300000, guid: bfae385a05f04de191ba681d38a612cf, type: 3}
-  punchHitSoundVolume: 0.65
+  punchHitSoundVolume: 0.5525
 --- !u!114 &6300000000000000060
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -500,7 +500,7 @@ MonoBehaviour:
   stepPhaseOffset: 0
   minimumTravelPerStep: 0.12
   footstepSound: {fileID: 8300000, guid: 194085c6a9c24428aaedd9c21c3f9cff, type: 3}
-  footstepVolume: 0.223
+  footstepVolume: 0.18955
   dustMaterial: {fileID: 2100000, guid: 3ebfe20b94d84cd4ad3758a7e6e6b528, type: 2}
   dustColor: {r: 0.85, g: 0.78, b: 0.65, a: 0.85}
   particlesPerStep: 8
@@ -633,7 +633,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.Player.PlayerBasicAttackAudio
   attackSound: {fileID: 8300000, guid: 59c79a22f492e8342b9556c59820c5b3, type: 3}
-  volume: 1
+  volume: 0.85
 --- !u!114 &290197215986305342
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -647,7 +647,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.Player.PlayerHurtAudio
   hurtSound: {fileID: 8300000, guid: 33bd6d9fa4de459ebfffdd5851707145, type: 3}
-  volume: 0.35
+  volume: 0.2975
   minimumInterval: 0.2
 --- !u!114 &3394107898868819378
 MonoBehaviour:
@@ -662,7 +662,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.Player.PlayerDeathAudio
   deathSound: {fileID: 8300000, guid: 7521d5297160453a94115fbf5c96b4a1, type: 3}
-  volume: 0.45
+  volume: 0.3825
 --- !u!114 &8248511008143538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -676,7 +676,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.Player.PlayerDeathEffectAudio
   effectSound: {fileID: 8300000, guid: 1e74c91498cf10447afdf60f79b359ae, type: 3}
-  volume: 0.28
+  volume: 0.238
 --- !u!114 &1593544007164452548
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -693,11 +693,11 @@ MonoBehaviour:
   potionSound: {fileID: 8300000, guid: c6dce5c0023ed1543b5c07995bd19cb6, type: 3}
   currencySound: {fileID: 8300000, guid: 320155d852ad73a48ae1ac68c2d2a3cb, type: 3}
   itemSound: {fileID: 8300000, guid: 9d275d7e4d96bc547b3ec63a3494261f, type: 3}
-  equipVolume: 0.35
+  equipVolume: 0.2975
   equipPlaybackSpeed: 1.15
-  potionVolume: 0.3
-  currencyVolume: 0.08
-  itemVolume: 0.06
+  potionVolume: 0.255
+  currencyVolume: 0.068
+  itemVolume: 0.051
 --- !u!114 &7406606408193038590
 MonoBehaviour:
   m_ObjectHideFlags: 0

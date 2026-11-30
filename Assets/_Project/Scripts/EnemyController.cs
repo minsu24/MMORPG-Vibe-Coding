@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections;
 using TMPro;
 using EasternFantasy.Player;
@@ -391,6 +391,9 @@ public abstract class EnemyController : Entity
         }
         if (HP > 0)
         {
+            if (playerEntity == null) ResolvePlayer();
+            if (playerEntity != null && playerEntity.AdminOnePunchEnabled)
+                damage = Mathf.Max(damage, HP);
             nameplateHitUntil = Time.time + nameplateHitDuration;
             HP -= damage;
             OnDamageReceived(damage);
@@ -416,7 +419,7 @@ public abstract class EnemyController : Entity
         {
             isDefeated = true;
             EasternFantasy.UI.MonsterCodexDiscovery.RecordDefeat(this);
-            CommonMonsterLoot.DropFor(this);
+            if (DropsCommonLootOnDefeat) CommonMonsterLoot.DropFor(this);
             OnDefeated();
             return;
         }
@@ -494,7 +497,9 @@ public abstract class EnemyController : Entity
         hitFlashRoutine = null;
     }
 
-    private IEnumerator DeadAnimation()
+    protected virtual bool DropsCommonLootOnDefeat => true;
+
+    protected virtual IEnumerator DeadAnimation()
     {
         float duration = MinimumDeathAnimationDuration;
         if (animator != null)

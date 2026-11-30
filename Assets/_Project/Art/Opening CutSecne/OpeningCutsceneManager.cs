@@ -1,4 +1,5 @@
 using System.Collections;
+using EasternFantasy.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -36,8 +37,10 @@ namespace EasternFantasy.Opening
         [SerializeField] private AudioSource bgm;
         [SerializeField] private AudioSource narration;
         [SerializeField] private AudioSource sfx;
+        [SerializeField] private AudioClip nextSceneClip;
 
         private Material illustration;
+        private AudioSource nextSceneAudio;
         private bool advance;
         private bool skipAll;
         private bool finishing;
@@ -86,6 +89,15 @@ namespace EasternFantasy.Opening
                 showSubtitles = PlayerPrefs.GetInt(SubtitlesKey, 1) == 1;
                 AudioListener.volume = PlayerPrefs.GetFloat("Settings.MasterVolume", 1f);
                 nextHitArea.gameObject.SetActive(allowNextScene);
+                if (allowNextScene && nextSceneClip != null)
+                {
+                    UIButtonClickAudio.SuppressDefaultClick(nextHitArea);
+                    nextSceneAudio = gameObject.AddComponent<AudioSource>();
+                    nextSceneAudio.playOnAwake = false;
+                    nextSceneAudio.spatialBlend = 0f;
+                    nextSceneAudio.clip = nextSceneClip;
+                    nextSceneAudio.volume = 0.45f;
+                }
                 RefreshSubtitleButton();
                 subtitleRestPosition = subtitleText.rectTransform.anchoredPosition;
                 illustration = new Material(illustrationMaterial);
@@ -135,7 +147,9 @@ namespace EasternFantasy.Opening
 
         public void NextScene()
         {
-            if (allowNextScene && !finishing) advance = true;
+            if (!allowNextScene || finishing || advance || skipAll) return;
+            advance = true;
+            if (nextSceneAudio != null) nextSceneAudio.Play();
         }
 
         public void ToggleSubtitles()
@@ -157,6 +171,7 @@ namespace EasternFantasy.Opening
             subtitlePanel.alpha = 0f;
             artwork.enabled = false;
             videoView.enabled = false;
+            if (!scene.keepBgm) bgm.Stop();
 
             if (scene.media == OpeningSceneData.Media.Video && scene.video != null)
                 yield return PrepareVideo(scene.video);
@@ -182,17 +197,20 @@ namespace EasternFantasy.Opening
                 ShowArtwork(scene);
             }
 
-            if (!scene.keepBgm) bgm.Stop();
             if (scene.newBgm != null && (bgm.clip != scene.newBgm || !bgm.isPlaying))
             {
                 bgm.clip = scene.newBgm;
+                bgm.volume = scene.newBgmVolume;
                 bgm.Play();
             }
+
+            if (scene.entrySfx != null) sfx.PlayOneShot(scene.entrySfx);
 
             subtitleText.text = scene.subtitle;
             activeSubtitle = -2;
             bool voiceStarted = false;
             bool sfxStarted = false;
+            bool transitionSfxStarted = false;
             double start = Time.unscaledTimeAsDouble;
             while (!advance && !skipAll)
             {
@@ -220,6 +238,12 @@ namespace EasternFantasy.Opening
                     sfx.PlayOneShot(scene.sfx);
                 }
 
+                if (!transitionSfxStarted && scene.transitionSfx != null && time >= scene.transitionSfxAt)
+                {
+                    transitionSfxStarted = true;
+                    sfx.PlayOneShot(scene.transitionSfx);
+                }
+
                 if (time >= duration) break;
                 yield return null;
             }
@@ -229,6 +253,7 @@ namespace EasternFantasy.Opening
             narration.Stop();
             sfx.Stop();
             if (advance || skipAll) video.Pause();
+            if (skipAll || (advance && !scene.keepBgm)) bgm.Stop();
             float from = fadePanel.alpha;
             start = Time.unscaledTimeAsDouble;
             while (fadePanel.alpha < 1f)

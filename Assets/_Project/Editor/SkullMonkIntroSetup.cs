@@ -67,9 +67,23 @@ namespace EasternFantasy.Editor
             var sequence=LoadOrCreate<DialogueSequence>("SkullMonkIntro"); var seq=new SerializedObject(sequence);
             seq.FindProperty("playerCharacter").objectReferenceValue=AssetDatabase.LoadAssetAtPath<DialogueCharacter>("Assets/_Project/Data/Tutorial_DIalogue/DialoguePlayer.asset");
             seq.FindProperty("partnerCharacter").objectReferenceValue=character;
-            string[] lines={"이 절의 기운… 당신에게서 흘러나오는 건가?","오랜 침묵을 깨우는 발소리로구나. 이곳에는 어찌 왔느냐.","사람들을 해치는 원인을 찾으러 왔다. 길을 열어라.","아직도 이 문 너머를 원하느냐. 그렇다면 네 뜻을 증명해 보아라."};
+            string[] lines =
+            {
+                "이 절의 기운… 당신에게서 흘러나오는 건가?",
+                "쉿. 내가 이 절의 주지였느니라. 봉인이 깨지던 날, 요괴계에서 내 법좌로 돌아왔지.",
+                "그 법좌에 앉아서 뭘 하려는 거지?",
+                "인간계의 새 부처가 되려 한다. 자, 무릎을 꿇어라. 네가 올리는 절로 내 첫 예불을 시작하마.",
+            };
             var array=seq.FindProperty("lines");array.arraySize=lines.Length;
-            for(int i=0;i<lines.Length;i++){var line=array.GetArrayElementAtIndex(i);line.FindPropertyRelative("speaker").enumValueIndex=i%2;line.FindPropertyRelative("text").stringValue=lines[i];}
+            for (int i = 0; i < lines.Length; i++)
+            {
+                var line = array.GetArrayElementAtIndex(i);
+                line.FindPropertyRelative("speaker").enumValueIndex = i % 2;
+                var text = line.FindPropertyRelative("text");
+                if (text.stringValue != lines[i])
+                    line.FindPropertyRelative("voiceClip").objectReferenceValue = null;
+                text.stringValue = lines[i];
+            }
             seq.ApplyModifiedPropertiesWithoutUndo();
 
             const string tutorial="Assets/_Project/Scenes/TutorialMap/MovementPrototype.unity";

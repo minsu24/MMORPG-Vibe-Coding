@@ -33,7 +33,8 @@ namespace EasternFantasy.Inventory
         None,
         JumpHeight,
         HealthRegeneration,
-        ManaRegeneration
+        ManaRegeneration,
+        DamageReduction
     }
 
     public enum ConsumableEffect
@@ -51,6 +52,7 @@ namespace EasternFantasy.Inventory
         [SerializeField, HideInInspector] private string itemId;
         [SerializeField] private string displayName;
         [SerializeField, TextArea(2, 5)] private string description;
+        [SerializeField] private string acquisitionSource;
         [SerializeField] private Sprite icon;
         [SerializeField] private ItemCategory category;
         [SerializeField] private ItemGrade grade = ItemGrade.Common;
@@ -65,6 +67,7 @@ namespace EasternFantasy.Inventory
         [SerializeField, Min(0f)] private float attackBonus;
         [SerializeField, Min(0f), Tooltip("칭호 공격력 비율. 0.05 = 5%.")]
         private float titleAttackBonusRate;
+        [SerializeField, Range(0f, 1f)] private float titleCooldownReductionRate;
         [SerializeField] private Sprite titleBanner;
         [SerializeField, Min(0f)] private float defenseBonus;
         [Header("Accessory special ability")]
@@ -95,6 +98,7 @@ namespace EasternFantasy.Inventory
         public string ItemId => itemId;
         public string DisplayName => displayName;
         public string Description => description;
+        public string AcquisitionSource => acquisitionSource;
         public Sprite Icon => HasGrade && gradeAppearance != null && gradeAppearance.GetIcon(Grade) != null
             ? gradeAppearance.GetIcon(Grade) : icon;
         public bool HasGrade => equipmentSlot != EquipmentSlot.Title && grade != ItemGrade.None;
@@ -138,6 +142,7 @@ namespace EasternFantasy.Inventory
         {
             AccessoryAbility.JumpHeight => $"점프 높이 +{SpecialAbilityValue * 100f:0.#}%",
             AccessoryAbility.HealthRegeneration => $"1초마다 체력 {SpecialAbilityValue:0.#} 회복",
+            AccessoryAbility.DamageReduction => $"피해감면 +{SpecialAbilityValue * 100f:0.##}%p",
             AccessoryAbility.ManaRegeneration => $"1초마다 마나 {SpecialAbilityValue:0.#} 회복",
             _ => string.Empty
         };
@@ -160,6 +165,10 @@ namespace EasternFantasy.Inventory
         }
         public float AttackBonus => attackBonus;
         public float TitleAttackBonusRate => equipmentSlot == EquipmentSlot.Title ? titleAttackBonusRate : 0f;
+        public float TitleCooldownReductionRate => equipmentSlot == EquipmentSlot.Title ? Mathf.Clamp01(titleCooldownReductionRate) : 0f;
+        public string TitleEffectDescription => TitleCooldownReductionRate > 0f
+            ? $"액티브 스킬 재사용 대기시간 {TitleCooldownReductionRate * 100f:0.##}% 감소"
+            : TitleAttackBonusRate > 0f ? $"공격력 +{TitleAttackBonusRate * 100f:0.##}%" : "능력치 효과 없음";
         public Sprite TitleBanner => titleBanner;
         public float DefenseBonus => defenseBonus;
         public ConsumableEffect ConsumableEffect => consumableEffect;

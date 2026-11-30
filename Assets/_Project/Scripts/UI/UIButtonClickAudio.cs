@@ -8,6 +8,7 @@ namespace EasternFantasy.UI
     {
         [SerializeField] private bool confirmation;
         private Button button;
+        private bool suppressDefaultClick;
 
         public static void ConfigureConfirmation(Button target)
         {
@@ -15,6 +16,13 @@ namespace EasternFantasy.UI
             var audio = target.GetComponent<UIButtonClickAudio>();
             if (audio == null) audio = target.gameObject.AddComponent<UIButtonClickAudio>();
             audio.confirmation = true;
+        }
+
+        public static void SuppressDefaultClick(Button target)
+        {
+            var audio = target.GetComponent<UIButtonClickAudio>();
+            if (audio == null) audio = target.gameObject.AddComponent<UIButtonClickAudio>();
+            audio.suppressDefaultClick = true;
         }
 
         private void Awake()
@@ -32,7 +40,11 @@ namespace EasternFantasy.UI
 
         // Button handles interactability, left clicks, keyboard/gamepad submit and dragging.
         // The callback still completes if another listener closes the window during this click.
-        private void Play() => UIFeedbackAudio.Play(confirmation ? UIFeedbackCue.Confirm : UIFeedbackCue.Click);
+        private void Play()
+        {
+            if (!suppressDefaultClick)
+                UIFeedbackAudio.Play(confirmation ? UIFeedbackCue.Confirm : UIFeedbackCue.Click);
+        }
 
         private void OnDestroy() { if (button != null) button.onClick.RemoveListener(Play); }
     }

@@ -35,9 +35,11 @@ namespace EasternFantasy.EquipmentUpgrade
         public bool Matches(ItemDefinition item) => item != null &&
             item.Category == ItemCategory.Equipment && item.Grade == sourceGrade &&
             (equipmentKind == UpgradeEquipmentKind.Weapon ? item.EquipmentSlot == EquipmentSlot.Weapon :
-                item.EquipmentSlot == EquipmentSlot.Hat || item.EquipmentSlot == EquipmentSlot.Top ||
-                item.EquipmentSlot == EquipmentSlot.Bottom || item.EquipmentSlot == EquipmentSlot.Gloves ||
-                item.EquipmentSlot == EquipmentSlot.Shoes);
+                IsArmorSlot(item.EquipmentSlot));
+
+        internal static bool IsArmorSlot(EquipmentSlot slot) =>
+            slot == EquipmentSlot.Hat || slot == EquipmentSlot.Top || slot == EquipmentSlot.Bottom ||
+            slot == EquipmentSlot.Gloves || slot == EquipmentSlot.Shoes;
 
         public bool TryGetRequirements(out Dictionary<ItemDefinition, int> requirements, out string error)
         {

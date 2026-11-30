@@ -35,7 +35,7 @@ namespace EasternFantasy.EditorTools
                 data.FindProperty("readySprite").objectReferenceValue=ready;
                 var quests=AssetDatabase.FindAssets("t:QuestDefinition",new[]{"Assets/_Project/Data/Quest"})
                     .Select(id=>AssetDatabase.LoadAssetAtPath<QuestDefinition>(AssetDatabase.GUIDToAssetPath(id)))
-                    .Where(q=>q.Type==QuestType.Main).OrderBy(q=>q.QuestId).ToArray();
+                    .Where(q=>q.Type==QuestType.Main || IsTempleStoryQuest(q)).OrderBy(q=>q.QuestId).ToArray();
                 var array=data.FindProperty("mainQuests");array.arraySize=quests.Length;
                 for(int i=0;i<quests.Length;i++)array.GetArrayElementAtIndex(i).objectReferenceValue=quests[i];
                 data.ApplyModifiedPropertiesWithoutUndo();PrefabUtility.SaveAsPrefabAsset(root,path);
@@ -43,6 +43,15 @@ namespace EasternFantasy.EditorTools
             finally{PrefabUtility.UnloadPrefabContents(root);}
             AssetDatabase.SaveAssets();
         }
+        private static bool IsTempleStoryQuest(QuestDefinition quest)
+        {
+            string path = AssetDatabase.GetAssetPath(quest);
+            return path == "Assets/_Project/Data/Quest/GinsengCollection/GinsengCollection.asset"
+                || path == "Assets/_Project/Data/Quest/WillOWispCollection/WillOWispCollection.asset"
+                || path == "Assets/_Project/Data/Quest/HumanFacedBirdHunt/HumanFacedBirdHunt.asset"
+                || path == "Assets/_Project/Data/Quest/SkullMonkHunt/SkullMonkHunt.asset";
+        }
+
         private static void Route(QuestDefinition quest,string offer,string objective,string turnIn)
         {
             var data=new SerializedObject(quest);

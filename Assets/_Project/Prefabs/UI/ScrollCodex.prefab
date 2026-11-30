@@ -200,9 +200,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.UI.MonsterCodexUI
   catalog: {fileID: 11400000, guid: 934a875906ea0544b9a655e52e568fac, type: 2}
   descriptionFrame: {fileID: -1561185418, guid: 145c4887f44a7944fa24a204da8732a9, type: 3}
-  nameFrame: {fileID: 1730819378, guid: 145c4887f44a7944fa24a204da8732a9, type: 3}
   scrollTrack: {fileID: -646306886, guid: 145c4887f44a7944fa24a204da8732a9, type: 3}
   scrollHandle: {fileID: 1387918050, guid: 145c4887f44a7944fa24a204da8732a9, type: 3}
+  descriptionScrollTrack: {fileID: 21300000, guid: 2af8d20f0f961d64ba07ac3d6091e1c7, type: 3}
+  descriptionScrollThumb: {fileID: 21300000, guid: 65f9f560fea7c0449b86f30bdd94108f, type: 3}
   font: {fileID: 11400000, guid: a6970fcf3cdaea146800c8032fb7178c, type: 2}
 --- !u!1 &2866783236680088593
 GameObject:

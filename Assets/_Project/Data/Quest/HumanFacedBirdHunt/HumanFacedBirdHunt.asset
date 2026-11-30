@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: HumanFacedBirdHunt
   m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.Quest.QuestDefinition
   questId: temple_outer_grounds_human_faced_bird
-  questType: 1
+  questType: 0
   title: "\uC0AC\uCC30 \uC678\uACFD\uC758 \uC778\uBA74\uC870"
   objectiveDescription: "\uC0AC\uCC30 \uC678\uACFD\uC758 \uC778\uBA74\uC870\uB97C
     \uCC98\uCE58\uD558\uACE0 \uAE43\uD138\uC744 \uBAA8\uC73C\uAE30"
@@ -22,7 +22,7 @@ MonoBehaviour:
   requiredCollectionAmount: 12
   countObjectiveLabel: "\uC778\uBA74\uC870 \uCC98\uCE58"
   rewardYeopjeon: 20
-  rewardEXP: 100
+  rewardEXP: 13000
   rewardItems:
   - item: {fileID: 11400000, guid: 882baed7dab64410a83a1e05eab332de, type: 2}
     quantity: 1

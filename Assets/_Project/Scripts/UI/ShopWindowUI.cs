@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using EasternFantasy.CharacterSelection;
 using EasternFantasy.Player;
 using DG.Tweening;
@@ -92,6 +92,7 @@ namespace EasternFantasy.UI
 
         private void Update()
         {
+            if (SettingsMenuController.BlocksGameplayShortcuts) return;
             if (IsTutorialRunning)
             {
                 if (Keyboard.current?.spaceKey.wasPressedThisFrame == true) tutorial.Advance();

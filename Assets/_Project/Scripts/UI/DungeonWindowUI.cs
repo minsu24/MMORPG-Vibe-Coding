@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using EasternFantasy.CharacterSelection;
 using EasternFantasy.Dungeon;
 using EasternFantasy.Player;
@@ -71,6 +71,7 @@ namespace EasternFantasy.UI
         }
         private void Update()
         {
+            if (SettingsMenuController.BlocksGameplayShortcuts) return;
             if (SoulstoneWindowUI.IsOpen || SoulstoneTutorialUI.IsRunning) return;
             var keyboard = Keyboard.current;
             if (!IsTutorialRunning && keyboard != null && keyboard.oKey.wasPressedThisFrame && !IsTyping())

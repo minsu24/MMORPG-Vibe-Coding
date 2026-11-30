@@ -16,7 +16,15 @@ public sealed class MonsterSpawner : MonoBehaviour
     [SerializeField, Min(0.1f)] private float refillInterval = 10f;
     [SerializeField, Min(0f)] private float spawnContactGraceSeconds = .7f;
 
-    private readonly List<EnemyController> aliveMonsters = new List<EnemyController>();
+    private sealed class SpawnSlot
+    {
+        public readonly Transform Point;
+        public EnemyController Monster;
+
+        public SpawnSlot(Transform point) => Point = point;
+    }
+
+    private SpawnSlot[] slots;
     internal string StateKey { get; set; }
     private float nextRefillTime;
 
@@ -24,24 +32,27 @@ public sealed class MonsterSpawner : MonoBehaviour
     {
         get
         {
-            RemoveDestroyedMonsters();
-            return aliveMonsters.Count;
+            if (slots == null) return 0;
+            int count = 0;
+            foreach (var slot in slots)
+                if (slot.Monster != null) count++;
+            return count;
         }
     }
 
     private IEnumerator Start()
     {
+        InitializeSlots();
         if (SceneWorldState.TryRestoreSpawner(this, out var saved))
         {
-            foreach (var state in saved.Monsters)
+            for (int i = 0; monsterPrefab != null && i < slots.Length && i < saved.MonstersBySlot.Count; i++)
             {
-                if (!state.Active || monsterPrefab == null) continue;
-                var monster = Instantiate(monsterPrefab, state.Position, state.Rotation, spawnedMonsterRoot);
-                if (monster.transform.parent == null)
-                    UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(monster.gameObject, gameObject.scene);
+                var state = saved.MonstersBySlot[i];
+                if (state == null || !state.Active || slots[i].Monster != null) continue;
+                var monster = CreateMonster(state.Position, state.Rotation);
                 state.Apply(monster);
                 monster.BeginSpawnContactGrace(spawnContactGraceSeconds);
-                aliveMonsters.Add(monster);
+                slots[i].Monster = monster;
             }
             nextRefillTime = Time.time + saved.RemainingDelay;
         }
@@ -59,54 +70,66 @@ public sealed class MonsterSpawner : MonoBehaviour
     internal SceneWorldState.SpawnerState CaptureState()
     {
         var state = new SceneWorldState.SpawnerState { RemainingDelay = Mathf.Max(0f, nextRefillTime - Time.time) };
-        foreach (var monster in aliveMonsters)
-            if (monster != null && monster.HP > 0f) state.Monsters.Add(SceneWorldState.EnemyState.Capture(monster));
+        if (slots == null) return state;
+        foreach (var slot in slots)
+        {
+            var monster = slot.Monster;
+            state.MonstersBySlot.Add(monster != null && monster.HP > 0f
+                ? SceneWorldState.EnemyState.Capture(monster) : null);
+        }
         return state;
     }
 
     [ContextMenu("Refill Missing Monsters")]
     public void RefillMissingMonsters()
     {
-        RemoveDestroyedMonsters();
-
         if (monsterPrefab == null)
         {
             Debug.LogWarning($"[{nameof(MonsterSpawner)}] Monster Prefab is not assigned.", this);
             return;
         }
 
-        if (spawnPoints == null || spawnPoints.Length == 0)
+        InitializeSlots();
+        if (slots.Length == 0)
         {
             Debug.LogWarning($"[{nameof(MonsterSpawner)}] At least one Spawn Point is required.", this);
             return;
         }
 
-        int missingCount = Mathf.Max(0, maximumAlive - aliveMonsters.Count);
-        int firstPointIndex = Random.Range(0, spawnPoints.Length);
-
-        for (int i = 0; i < missingCount; i++)
+        for (int i = 0; i < slots.Length; i++)
         {
-            Transform spawnPoint = spawnPoints[(firstPointIndex + i) % spawnPoints.Length];
-            if (spawnPoint == null)
+            var slot = slots[i];
+            if (slot.Monster != null || slot.Point == null)
                 continue;
 
-            EnemyController monster = Instantiate(
-                monsterPrefab,
-                spawnPoint.position,
-                spawnPoint.rotation,
-                spawnedMonsterRoot);
-
-            monster.name = $"{monsterPrefab.name}_{aliveMonsters.Count + 1}";
-            if (monster.transform.parent == null)
-                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(monster.gameObject, gameObject.scene);
+            var monster = CreateMonster(slot.Point.position, slot.Point.rotation);
+            monster.name = $"{monsterPrefab.name}_{i + 1}";
             monster.BeginSpawnContactGrace(spawnContactGraceSeconds);
-            aliveMonsters.Add(monster);
+            slot.Monster = monster;
         }
     }
 
-    private void RemoveDestroyedMonsters()
+    private void InitializeSlots()
     {
-        aliveMonsters.RemoveAll(monster => monster == null);
+        if (slots != null) return;
+
+        var points = new List<Transform>();
+        if (spawnPoints != null)
+            foreach (var point in spawnPoints)
+                if (point != null) points.Add(point);
+
+        slots = new SpawnSlot[points.Count > 0 ? maximumAlive : 0];
+        // Preserve the configured population even when there are fewer points than monsters.
+        for (int i = 0; i < slots.Length; i++)
+            slots[i] = new SpawnSlot(points[i % points.Count]);
+    }
+
+    private EnemyController CreateMonster(Vector3 position, Quaternion rotation)
+    {
+        var monster = Instantiate(monsterPrefab, position, rotation, spawnedMonsterRoot);
+        if (monster.transform.parent == null)
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(monster.gameObject, gameObject.scene);
+        return monster;
     }
 
     private void OnValidate()

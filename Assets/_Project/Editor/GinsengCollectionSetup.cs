@@ -67,7 +67,7 @@ namespace EasternFantasy.Editor
                 data.FindProperty("requiredAmount").intValue = 15;
                 data.FindProperty("requiredItem").objectReferenceValue = stem;
                 data.FindProperty("rewardYeopjeon").intValue = 0;
-                data.FindProperty("rewardEXP").intValue = 0;
+                data.FindProperty("rewardEXP").intValue = 8500;
                 var rewards = data.FindProperty("rewardItems"); rewards.arraySize = 1;
                 rewards.GetArrayElementAtIndex(0).FindPropertyRelative("item").objectReferenceValue = ring;
                 rewards.GetArrayElementAtIndex(0).FindPropertyRelative("quantity").intValue = 1;

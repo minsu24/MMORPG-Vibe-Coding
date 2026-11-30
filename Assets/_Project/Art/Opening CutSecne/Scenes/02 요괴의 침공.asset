@@ -16,7 +16,7 @@ MonoBehaviour:
   media: 1
   artwork: {fileID: 21300000, guid: 06d786ad5555d614697bb4cacb7af214, type: 3}
   video: {fileID: 32900000, guid: cd9e21f174a88934f92459056b4b2bec, type: 3}
-  duration: 9
+  duration: 11.15
   motion: 1
   zoom: 1.07
   motionStart: 5.05
@@ -27,23 +27,21 @@ MonoBehaviour:
   exitSeconds: 0
   fadeIn: 0.45
   fadeOut: 0.7
-  subtitle: "\uADF8\uB7EC\uB098 \uB05D\uC5C6\uB294 \uD0D0\uC695\uC5D0 \uC0AC\uB85C\uC7A1\uD78C
-    \uC694\uAD34\uB4E4\uC740 \uC138\uACC4\uC758 \uACBD\uACC4\uB97C \uD5C8\uBB3C\uACE0,\n\uC778\uAC04\uC758
-    \uB545\uC744 \uCE68\uBC94\uD558\uC600\uB2E4."
-  subtitleStart: 0.70000005
-  subtitleEnd: 8.6
-  narration: {fileID: 8300000, guid: 7440a74294d5f914b8db082f9705210d, type: 3}
+  subtitle: "\uadf8\ub7ec\ub098 \ud0d0\uc695\uc5d0 \ub208\uba3c \uc694\uad34\ub4e4\uc774\n\uadf8 \uacbd\uacc4\ub97c \ud5c8\ubb3c\uc5c8\uace0,\n\uc778\uac04\uacc4\uc5d0\ub294 \uae30\ub098\uae34 \uc7ac\uc559\uc774 \uc2dc\uc791\ub410\uc9c0."
+  subtitleStart: 0.72
+  subtitleEnd: 10.67
+  narration: {fileID: 8300000, guid: 1cf197d9b9904bc6a14d61212504ef1b, type: 3}
   narrationAt: 0.85
   subtitleCues:
-  - text: "\uADF8\uB7EC\uB098 \uB05D\uC5C6\uB294 \uD0D0\uC695\uC5D0 \uC0AC\uB85C\uC7A1\uD78C
-      \uC694\uAD34\uB4E4\uC740\n\uC138\uACC4\uC758 \uACBD\uACC4\uB97C \uD5C8\uBB3C\uACE0,"
-    start: 0.70000005
-    end: 6.05
-  - text: "\uC778\uAC04\uC758 \uB545\uC744 \uCE68\uBC94\uD558\uC600\uB2E4."
-    start: 6.11
-    end: 8.6
+  - text: "\uadf8\ub7ec\ub098 \ud0d0\uc695\uc5d0 \ub208\uba3c \uc694\uad34\ub4e4\uc774\n\uadf8 \uacbd\uacc4\ub97c \ud5c8\ubb3c\uc5c8\uace0,"
+    start: 0.72
+    end: 5.89
+  - text: "\uc778\uac04\uacc4\uc5d0\ub294 \uae30\ub098\uae34 \uc7ac\uc559\uc774 \uc2dc\uc791\ub410\uc9c0."
+    start: 6.36
+    end: 10.67
   keepBgm: 0
-  newBgm: {fileID: 0}
+  newBgm: {fileID: 8300000, guid: d4b5a12ef752493e93c6e20409377303, type: 3}
+  newBgmVolume: 0.28
   enableSfx: 0
   sfx: {fileID: 0}
   sfxAt: 0

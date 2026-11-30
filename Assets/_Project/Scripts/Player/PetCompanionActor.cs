@@ -7,7 +7,7 @@ namespace EasternFantasy.Player
     // No Entity or collider: the companion has no health, cannot be attacked and does not block movement.
     [DefaultExecutionOrder(100)]
     [DisallowMultipleComponent]
-    public sealed class PetCompanionActor : MonoBehaviour
+    public sealed partial class PetCompanionActor : MonoBehaviour
     {
         [Header("Companion Catalog")]
         [SerializeField] private string companionId = "goblin";
@@ -22,7 +22,7 @@ namespace EasternFantasy.Player
         [SerializeField] private float skillDamageMultiplier = 5f;
         [SerializeField] private float growDuration = .72f, skillStrikeDuration = .72f, shrinkDuration = .72f;
         [SerializeField] private float skillHitTime = .5f;
-        private enum SkillPhase { None, Approaching, Growing, Striking, Shrinking }
+        private enum SkillPhase { None, Approaching, Growing, Striking, Shrinking, WispVolley }
         private SkillPhase skillPhase;
         private EnemyController skillTarget;
         private float skillElapsed, skillDamage;
@@ -115,6 +115,7 @@ namespace EasternFantasy.Player
 
         public void Initialize(PlayerEntity player, PetCompanionProgress state)
         {
+            CancelWispVolley();
             Unsubscribe();
             owner = player;
             progress = state;
@@ -161,7 +162,11 @@ namespace EasternFantasy.Player
         }
 
         private void OnEnable() => Subscribe();
-        private void OnDisable() => Unsubscribe();
+        private void OnDisable()
+        {
+            CancelWispVolley();
+            Unsubscribe();
+        }
         private void OnDestroy()
         {
             Unsubscribe();
@@ -178,9 +183,10 @@ namespace EasternFantasy.Player
 
         public string GetActiveSkillUnavailableReason()
         {
-            if (!isActiveAndEnabled || progress == null || !progress.IsEquipped) return "도깨비를 장착해 주세요";
+            if (!isActiveAndEnabled || progress == null || !progress.IsEquipped) return "동행요괴를 장착해 주세요";
             if (owner == null || owner.IsDead || Time.timeScale <= 0f) return "지금 사용할 수 없습니다";
-            if (IsUsingActiveSkill) return "도깨비가 기술을 시전 중입니다";
+            if (IsUsingActiveSkill) return "동행요괴가 기술을 시전 중입니다";
+            if (UsesWispVolley) return FindWispTargets().Length > 0 ? string.Empty : "범위 안에 적이 없습니다";
             var enemy = owner.LastAttackTarget;
             if (!owner.IsInCombat || !IsLiving(enemy) || enemy.gameObject.scene != gameObject.scene)
                 return "전투 중인 대상이 필요합니다";
@@ -190,6 +196,16 @@ namespace EasternFantasy.Player
         public bool TryUseActiveSkill(SkillDefinition skill)
         {
             if (skill == null || skill != activeSkill || !string.IsNullOrEmpty(GetActiveSkillUnavailableReason())) return false;
+            if (UsesWispVolley)
+            {
+                skillDamage = progress.Attack * skillDamageMultiplier / WispVolleyOffsets.Length;
+                skillElapsed = 0f;
+                cycle?.CancelAttack();
+                returningAfterSkill = false;
+                skillPhase = SkillPhase.WispVolley;
+                PlayAnimation("Companion_WispVolley");
+                return true;
+            }
             skillTarget = owner.LastAttackTarget;
             target = skillTarget;
             approachSide = transform.position.x <= skillTarget.transform.position.x ? -1f : 1f;
@@ -205,6 +221,11 @@ namespace EasternFantasy.Player
         private void AdvanceActiveSkill()
         {
             cycle.Tick(Time.deltaTime, false, false, false);
+            if (skillPhase == SkillPhase.WispVolley)
+            {
+                AdvanceWispVolley();
+                return;
+            }
             bool valid = owner.IsInCombat && IsLiving(skillTarget) && skillTarget.gameObject.scene == gameObject.scene;
             if (!valid && skillPhase != SkillPhase.Shrinking
                 && !(skillPhase == SkillPhase.Striking && skillHitApplied))
@@ -302,6 +323,7 @@ namespace EasternFantasy.Player
             {
                 // Warps, respawns and long separations start a fresh path near the owner.
                 transform.position = OwnerPosition();
+                CancelWispVolley();
                 skillPhase = SkillPhase.None;
                 skillTarget = target = attackTarget = approachTarget = null;
                 returningAfterSkill = false;
@@ -340,6 +362,7 @@ namespace EasternFantasy.Player
             visual.enabled = progress.IsEquipped && !owner.IsDead;
             if (!visual.enabled)
             {
+                CancelWispVolley();
                 target = attackTarget = null;
                 cycle = null;
                 skillPhase = SkillPhase.None;

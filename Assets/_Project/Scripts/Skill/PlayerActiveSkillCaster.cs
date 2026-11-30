@@ -114,7 +114,7 @@ namespace EasternFantasy.Skill
             {
                 if (!SkillResourcePayment.TrySpend(entity, skill))
                     return false;
-                cooldownEnds[skill] = Time.time + skill.GetCooldownSeconds(skillLevel);
+                cooldownEnds[skill] = Time.time + skillSystem.GetCooldownSeconds(skill);
             }
 
             return cast;

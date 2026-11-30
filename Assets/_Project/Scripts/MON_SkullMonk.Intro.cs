@@ -7,6 +7,8 @@ public sealed partial class MON_SkullMonk
     [SerializeField] private bool requireIntroDialogue;
     [SerializeField] private DialogueSequence introDialogue;
     [SerializeField] private GameObject introDialogueUiPrefab;
+    [SerializeField] private AudioSource encounterMusic;
+    [SerializeField] private AudioClip riseSound;
     private enum IntroStage { Meditating, Talking, Standing, Ready }
     private IntroStage introStage;
     private DialogueManager introManager;
@@ -47,7 +49,7 @@ public sealed partial class MON_SkullMonk
         introManager.DialogueCompleted += IntroDialogueCompleted;
         introManager.DialogueEnded += IntroDialogueEnded;
         introStage = IntroStage.Talking;
-        if (manager.StartDialogue(introDialogue)) return true;
+        if (introManager.StartDialogue(introDialogue)) return true;
         introStage = IntroStage.Meditating;
         UnbindIntroDialogue();
         return false;
@@ -65,6 +67,9 @@ public sealed partial class MON_SkullMonk
         if (sequence != introDialogue || !isActiveAndEnabled || HP <= 0f) return;
         UnbindIntroDialogue();
         introStage = IntroStage.Standing;
+        GiantAudioCue.Play(gameObject, riseSound, 0.55f, startSeconds: 1.1f);
+        if (encounterMusic != null && !encounterMusic.isPlaying)
+            encounterMusic.Play();
         animator.Play("SkullMonkRise", 0, 0f);
     }
 

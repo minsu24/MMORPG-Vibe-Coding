@@ -16,7 +16,7 @@ MonoBehaviour:
   media: 0
   artwork: {fileID: 21300000, guid: b6b9f325f2d33534d9b680682f341a2c, type: 3}
   video: {fileID: 0}
-  duration: 8
+  duration: 11.85
   motion: 1
   zoom: 1.075
   motionStart: 0
@@ -27,24 +27,21 @@ MonoBehaviour:
   exitSeconds: 0
   fadeIn: 0.45
   fadeOut: 0.7
-  subtitle: "\uBA3C \uC61B\uB0A0, \uC778\uAC04\uACFC \uC694\uAD34, \uADF8\uB9AC\uACE0
-    \uC2E0\uC120\uC774 \uC0B4\uC544\uAC00\uB294 \uC138 \uC138\uACC4\uB294\n\uC11C\uB85C\uC758
-    \uACBD\uACC4\uB97C \uC9C0\uD0A4\uBA70 \uADE0\uD615\uC744 \uC774\uB8E8\uACE0 \uC788\uC5C8\uB2E4."
-  subtitleStart: 0.70000005
-  subtitleEnd: 7.8
-  narration: {fileID: 8300000, guid: f7cf91ffcff83cf49999251d871ead44, type: 3}
+  subtitle: "\uba3c \uc61b\ub0a0, \uc778\uac04\uacfc \uc694\uad34,\n\uadf8\ub9ac\uace0 \uc2e0\uc120\uc774 \uc788\uc5c8\ub2e8\ub2e4.\n\uc800\ub9c8\ub2e4 \uc81c \uc138\uacc4\uc758 \uacbd\uacc4\ub97c \uc9c0\ud0a4\uba70 \uc0b4\uc544\uac14\uc9c0."
+  subtitleStart: 0.72
+  subtitleEnd: 11.29
+  narration: {fileID: 8300000, guid: 8bf29b435ac44b8bb6b396165d4cb6c4, type: 3}
   narrationAt: 0.85
   subtitleCues:
-  - text: "\uBA3C \uC61B\uB0A0, \uC778\uAC04\uACFC \uC694\uAD34, \uADF8\uB9AC\uACE0
-      \uC2E0\uC120\uC774 \uC0B4\uC544\uAC00\uB294 \uC138 \uC138\uACC4\uB294"
-    start: 0.70000005
-    end: 4.7
-  - text: "\uC11C\uB85C\uC758 \uACBD\uACC4\uB97C \uC9C0\uD0A4\uBA70 \uADE0\uD615\uC744
-      \uC774\uB8E8\uACE0 \uC788\uC5C8\uB2E4."
-    start: 4.7599998
-    end: 7.8
-  keepBgm: 1
-  newBgm: {fileID: 8300000, guid: 3db680231c8cff74ebc5c204bb3f1117, type: 3}
-  enableSfx: 0
-  sfx: {fileID: 0}
-  sfxAt: 0
+  - text: "\uba3c \uc61b\ub0a0, \uc778\uac04\uacfc \uc694\uad34,\n\uadf8\ub9ac\uace0 \uc2e0\uc120\uc774 \uc788\uc5c8\ub2e8\ub2e4."
+    start: 0.72
+    end: 7.19
+  - text: "\uc800\ub9c8\ub2e4 \uc81c \uc138\uacc4\uc758 \uacbd\uacc4\ub97c \uc9c0\ud0a4\uba70 \uc0b4\uc544\uac14\uc9c0."
+    start: 7.40
+    end: 11.29
+  keepBgm: 0
+  newBgm: {fileID: 8300000, guid: 391d218e515140f7a9ccd48483f2f15f, type: 3}
+  newBgmVolume: 0.34
+  enableSfx: 1
+  sfx: {fileID: 8300000, guid: 146a1795bcfa494898766e706c48ef49, type: 3}
+  sfxAt: 0.12

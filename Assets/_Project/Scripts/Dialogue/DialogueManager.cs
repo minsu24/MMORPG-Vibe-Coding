@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using EasternFantasy.Advancement;
@@ -54,6 +54,8 @@ namespace EasternFantasy.Dialogue
         private Action questCompletionCallback;
         private QuestRewardRowUI rewardRow;
         private Coroutine typingRoutine;
+        private AudioSource lineVoice;
+        private AudioSource lineSoundCue;
         private int lineIndex;
         private bool isTyping;
         private Action<bool> pendingQuestDecision;
@@ -62,6 +64,8 @@ namespace EasternFantasy.Dialogue
 
         public static DialogueManager Instance { get; private set; }
         public bool IsDialogueActive { get; private set; }
+        public bool IsShowing(DialogueSequence sequence) => IsDialogueActive && currentSequence == sequence;
+        public Canvas DialogueCanvas => dialogueRoot != null ? dialogueRoot.GetComponentInParent<Canvas>() : null;
         public event Action DialogueStarted;
         public event Action DialogueEnded;
         public event Action<DialogueSequence> DialogueCompleted;
@@ -96,6 +100,7 @@ namespace EasternFantasy.Dialogue
 
         private void Update()
         {
+            if (EasternFantasy.UI.SettingsMenuController.BlocksGameplayShortcuts) return;
             if (!IsDialogueActive || Time.frameCount == questChoiceResolvedFrame)
                 return;
 
@@ -258,6 +263,7 @@ namespace EasternFantasy.Dialogue
                 return;
 
             StopTyping();
+            StopLineAudio();
             if (advanceHint != null) advanceHint.gameObject.SetActive(false);
             IsDialogueActive = false;
             currentSequence = null;
@@ -291,6 +297,7 @@ namespace EasternFantasy.Dialogue
 
         private void ShowQuestDecision()
         {
+            StopLineAudio();
             isWaitingForQuestDecision = true;
             if (advanceHint != null) advanceHint.gameObject.SetActive(false);
             if (continueIndicator != null)
@@ -317,6 +324,7 @@ namespace EasternFantasy.Dialogue
 
         private void ShowCurrentLine()
         {
+            StopLineAudio();
             if (!string.IsNullOrEmpty(completionRewardText)
                 && lineIndex >= (currentSequence?.Lines.Length ?? 0))
             {
@@ -360,10 +368,48 @@ namespace EasternFantasy.Dialogue
                 : FindFirstObjectByType<PlayerAdvancementSystem>();
             string text = line.GetText(activeClass?.ClassId,
                 advancement != null ? advancement.CurrentRank : AdvancementRank.Base);
-            typingRoutine = StartCoroutine(TypeLine(text ?? string.Empty));
+            bool usesDefaultText = string.Equals(text, line.Text, StringComparison.Ordinal);
+            AudioClip voiceClip = usesDefaultText ? line.VoiceClip : null;
+            if (voiceClip != null)
+            {
+                if (lineVoice == null) lineVoice = CreateLineAudioSource("Dialogue Voice Audio");
+                lineVoice.clip = voiceClip;
+                lineVoice.Play();
+            }
+            if (usesDefaultText && line.SoundCue != null)
+            {
+                if (lineSoundCue == null) lineSoundCue = CreateLineAudioSource("Dialogue Sound Cue");
+                lineSoundCue.clip = line.SoundCue;
+                lineSoundCue.volume = line.SoundCueVolume;
+                lineSoundCue.PlayDelayed(line.SoundCueDelay);
+            }
+            typingRoutine = StartCoroutine(TypeLine(text ?? string.Empty, voiceClip != null));
         }
 
-        private IEnumerator TypeLine(string text)
+        private AudioSource CreateLineAudioSource(string objectName)
+        {
+            var child = new GameObject(objectName);
+            child.transform.SetParent(transform, false);
+            var source = child.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.spatialBlend = 0f;
+            return source;
+        }
+
+        private void StopLineAudio()
+        {
+            StopLineAudioSource(lineVoice);
+            StopLineAudioSource(lineSoundCue);
+        }
+
+        private static void StopLineAudioSource(AudioSource source)
+        {
+            if (source == null) return;
+            source.Stop();
+            source.clip = null;
+        }
+
+        private IEnumerator TypeLine(string text, bool hasVoice = false)
         {
             isTyping = true;
             if (continueIndicator != null)
@@ -374,16 +420,29 @@ namespace EasternFantasy.Dialogue
             dialogueText.ForceMeshUpdate();
 
             int totalCharacters = dialogueText.textInfo.characterCount;
-            ResetTypingSound();
+            if (!hasVoice) ResetTypingSound();
+            bool syncTypingToVoice = hasVoice && currentSequence?.UseDefaultTypingSpeedForVoice != true;
+            int voiceSampleCount = syncTypingToVoice ? lineVoice.clip.samples : 0;
             float visibleCharacters = 0f;
             while (dialogueText.maxVisibleCharacters < totalCharacters)
             {
                 int previouslyVisible = dialogueText.maxVisibleCharacters;
-                visibleCharacters += charactersPerSecond * Time.unscaledDeltaTime;
+                if (syncTypingToVoice)
+                {
+                    // Follow the audio cursor while dialogue pauses game time.
+                    visibleCharacters = lineVoice.isPlaying && voiceSampleCount > 0
+                        ? totalCharacters * (lineVoice.timeSamples / (float)voiceSampleCount)
+                        : totalCharacters;
+                }
+                else
+                {
+                    visibleCharacters += charactersPerSecond * Time.unscaledDeltaTime;
+                }
                 dialogueText.maxVisibleCharacters = Mathf.Min(
                     totalCharacters,
                     Mathf.FloorToInt(visibleCharacters));
-                PlayTypingSound(previouslyVisible, dialogueText.maxVisibleCharacters);
+                if (!hasVoice)
+                    PlayTypingSound(previouslyVisible, dialogueText.maxVisibleCharacters);
                 yield return null;
             }
 

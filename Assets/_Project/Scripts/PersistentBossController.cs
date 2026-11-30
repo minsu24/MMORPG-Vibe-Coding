@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 // Runtime defeat sets are captured/restored by the per-character save system.
@@ -21,6 +21,13 @@ public abstract partial class PersistentBossController : EnemyController
     }
 
     public static void BeginDungeonRun() => dungeonDefeats.Clear();
+
+    public static bool HasDefeatedEncounter(string id)
+    {
+        foreach (string key in sessionDefeats)
+            if (key.EndsWith(":" + id, System.StringComparison.Ordinal)) return true;
+        return false;
+    }
 
     protected override void Awake()
     {

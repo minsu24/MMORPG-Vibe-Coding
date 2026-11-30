@@ -1065,6 +1065,7 @@ GameObject:
   - component: {fileID: 751033156}
   - component: {fileID: 751033155}
   - component: {fileID: 751033158}
+  - component: {fileID: 751033159}
   m_Layer: 7
   m_Name: Skull
   m_TagString: Untagged
@@ -1194,7 +1195,7 @@ MonoBehaviour:
   patrolMinWait: 0.3
   patrolMaxWait: 1.5
   patrolMinSpeedFactor: 0.7
-  _reward_EXP: 0
+  _reward_EXP: 12000
   _rewardYeopjeon: 5
   currencyPickupPrefab: {fileID: 0}
   _playerLayer:
@@ -1210,6 +1211,24 @@ MonoBehaviour:
   encounterId: Chapter1.SkullMonk
   dashMaxRange: 14
   dashStopDistance: 2.8
+  dashSound: {fileID: 8300000, guid: 184433328dadad143900cde5d7018e61, type: 3}
+  deathFrames:
+  - {fileID: -1141538343, guid: d6252271365bdc34b840397c947d3b2a, type: 3}
+  - {fileID: 1772891815, guid: d6252271365bdc34b840397c947d3b2a, type: 3}
+  - {fileID: 246083381, guid: d6252271365bdc34b840397c947d3b2a, type: 3}
+  - {fileID: -355152719, guid: d6252271365bdc34b840397c947d3b2a, type: 3}
+  - {fileID: -205857248, guid: d6252271365bdc34b840397c947d3b2a, type: 3}
+  - {fileID: -1769348414, guid: d6252271365bdc34b840397c947d3b2a, type: 3}
+  - {fileID: -787756898, guid: d6252271365bdc34b840397c947d3b2a, type: 3}
+  - {fileID: -169011462, guid: d6252271365bdc34b840397c947d3b2a, type: 3}
+  - {fileID: -1727376084, guid: d6252271365bdc34b840397c947d3b2a, type: 3}
+  - {fileID: 737119827, guid: d6252271365bdc34b840397c947d3b2a, type: 3}
+  - {fileID: -1450952641, guid: d6252271365bdc34b840397c947d3b2a, type: 3}
+  deathDialogue: {fileID: 11400000, guid: 76648d93256acff4d9b79a2168dbb1c5, type: 2}
+  deathChime: {fileID: 8300000, guid: 92bf5390ed2f185429e13d5e28ff131b, type: 3}
+  deathBurnSound: {fileID: 8300000, guid: 88a157d3b96a46a3aa727acc26fffc92, type: 3}
+  deathAshSound: {fileID: 8300000, guid: 38b66a988a7dc0145945e4de7efc47a1, type: 3}
+  chapterEndFont: {fileID: 11400000, guid: aec78bd27f8f1144aa2a71cbb8069158, type: 2}
   giantStaffFallFrames:
   - {fileID: -1176461951, guid: a4cc75d1b06e55147a1db3c2b69defe4, type: 3}
   - {fileID: 899916759, guid: a4cc75d1b06e55147a1db3c2b69defe4, type: 3}
@@ -1225,15 +1244,22 @@ MonoBehaviour:
   - {fileID: -1900275491, guid: fa10b80847809a64cb98d68e0ab6ec99, type: 3}
   - {fileID: -473456898, guid: fa10b80847809a64cb98d68e0ab6ec99, type: 3}
   giantStaffHighResolutionSprite: {fileID: -1717688383, guid: 2df568504f392b846a2ce0a0df8225c2, type: 3}
+  giantStaffRiseSound: {fileID: 8300000, guid: 6ab406c64abf489b8971c2fc793230c3, type: 3}
+  giantStaffDescentSound: {fileID: 8300000, guid: 480cf966dab34bce88ee787c6f9ac1b5, type: 3}
+  giantStaffImpactSound: {fileID: 8300000, guid: 7ad3164cc308421c95277b7bfbb3b5da, type: 3}
+  giantStaffRegenerateSound: {fileID: 8300000, guid: d2fc3522208844969cbbc4db0d02d19f, type: 3}
   giantStaffImpactHeight: 2.4
   giantStaffCooldown: 24
   giantStaffWarningSeconds: 2.5
   giantStaffEdgeSafety: 5
   giantStaffMaxWidth: 26
   giantStaffGroundVisualOffset: 0.4
+  hitEffectMaterial: {fileID: 2100000, guid: 2f0d9209680340d3a905cc5d8103c186, type: 2}
   requireIntroDialogue: 1
   introDialogue: {fileID: 11400000, guid: b6da9737287c0784e83c635a6aa619dc, type: 2}
   introDialogueUiPrefab: {fileID: 125018391400522474, guid: 36619939b13d43c458c3b1b4979b2501, type: 3}
+  encounterMusic: {fileID: 1568912491}
+  riseSound: {fileID: 8300000, guid: 38a2cb9ce680b67478e5605b527ed376, type: 3}
   prayerExplosionFrames:
   - {fileID: -2096575090, guid: 57f48249469aa5847b558fc3cefe0ae2, type: 3}
   - {fileID: 1062841366, guid: 57f48249469aa5847b558fc3cefe0ae2, type: 3}
@@ -1249,6 +1275,9 @@ MonoBehaviour:
   - {fileID: 718171498, guid: fdb171fbb84430c499df71a3e70568b6, type: 3}
   - {fileID: -808973616, guid: fdb171fbb84430c499df71a3e70568b6, type: 3}
   - {fileID: 343017656, guid: fdb171fbb84430c499df71a3e70568b6, type: 3}
+  prayerLandingSound: {fileID: 8300000, guid: b9748a24c8a841539a87a4d0b8b94b02, type: 3}
+  prayerChantSound: {fileID: 8300000, guid: 309d4f5d20384075b2e7d16a80489549, type: 3}
+  prayerExplosionSound: {fileID: 8300000, guid: fb89abc3dd4d45d2b6ce52dd33178308, type: 3}
   prayerLeftWall: {fileID: 1584826980}
   prayerRightWall: {fileID: 1265372691}
   prayerCooldown: 18
@@ -1277,6 +1306,10 @@ MonoBehaviour:
   ringCooldown: 12
   ringLaunchInterval: 0.55
   ringTrackingSeconds: 0.4
+  ringChargeSound: {fileID: 8300000, guid: 49f0c5cacb1fbd646ba2d609f954cafb, type: 3}
+  ringLiftSound: {fileID: 8300000, guid: 278f2b5b8458cb7438671cff1485c690, type: 3}
+  ringFlightSound: {fileID: 8300000, guid: 3562f0b93e73b044493f229e3f5520e6, type: 3}
+  ringImpactSound: {fileID: 8300000, guid: afffd226033731c4bbc6da32ac963674, type: 3}
   waveCooldown: 10
   waveSpeed: 12
   waveHeight: 0.45
@@ -1288,11 +1321,15 @@ MonoBehaviour:
   - {fileID: 1521718073, guid: 21c7828888cab4e43b0c6fb6407783b1, type: 3}
   - {fileID: -1748412295, guid: 21c7828888cab4e43b0c6fb6407783b1, type: 3}
   plantedStaffOffset: 0.65
+  staffPlantSound: {fileID: 8300000, guid: 75728c4d1bdb64348abfd867e94a9531, type: 3}
+  groundWaveSound: {fileID: 8300000, guid: cadb18c27d86e8e40879074349f864ff, type: 3}
   defeatQuest: {fileID: 11400000, guid: c1e3f54d75a14bbc9b648a272a3f4954, type: 2}
   attackRange: 3.8
   attackVerticalRange: 2
   attackDownwardRange: 3.5
   attackCooldown: 1.8
+  meleeStepSound: {fileID: 8300000, guid: 19a39293beb474c429916162585cdc8f, type: 3}
+  staffThrustSound: {fileID: 8300000, guid: ca4729256a788fe42aae0300d60c9f0a, type: 3}
   meleeWeight: 35
   waveWeight: 20
   ringWeight: 20
@@ -1307,7 +1344,6 @@ MonoBehaviour:
   thrustTravel: 0.95
   hitOffset: {x: 3.5, y: -0.85}
   hitSize: {x: 5.2, y: 4.4}
-  hitEffectMaterial: {fileID: 2100000, guid: 2f0d9209680340d3a905cc5d8103c186, type: 2}
 --- !u!70 &751033156
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -1387,6 +1423,41 @@ MonoBehaviour:
   prefab: {fileID: 2136741122967023908, guid: 357980ba31c29eb40ac0c24f391172ce, type: 3}
   encounterPortals:
   - {fileID: 1616281543}
+--- !u!114 &751033159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 751033151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2fafb4a9592654409b21c10f4575cec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.Inventory.EnemyLootDrop
+  pickupPrefab: {fileID: 1989097639827239875, guid: 554de1e741f28c1438da42f16684da6a, type: 3}
+  floorCollider: {fileID: 0}
+  drops:
+  - item: {fileID: 11400000, guid: 0ca7e92e788895e478e427bcc79d612b, type: 2}
+    dropChance: 1
+    minimumQuantity: 1
+    maximumQuantity: 1
+    stopDroppingAfterQuest: {fileID: 0}
+  - item: {fileID: 11400000, guid: 2185850b557929a47b263159fa1b3090, type: 2}
+    dropChance: 1
+    minimumQuantity: 1
+    maximumQuantity: 1
+    stopDroppingAfterQuest: {fileID: 0}
+  - item: {fileID: 11400000, guid: 144760c1f8d2bb741be3606f3a1e45a4, type: 2}
+    dropChance: 1
+    minimumQuantity: 1
+    maximumQuantity: 1
+    stopDroppingAfterQuest: {fileID: 0}
+  spawnHeight: 0.35
+  horizontalScatter: 0.65
+  firstDropOffset: 0
+  overridesCommonLoot: 0
+  filterWeaponsByPlayerClass: 0
 --- !u!1 &803705027
 GameObject:
   m_ObjectHideFlags: 0
@@ -1734,7 +1805,7 @@ Transform:
   m_GameObject: {fileID: 1172537850}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 23.974651, y: -4.21, z: 0}
+  m_LocalPosition: {x: 20.83, y: -4.21, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2107,8 +2178,8 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 5231bedbbf4bdac46b5585b312f9bc76, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 0.25
+  m_PlayOnAwake: 0
+  m_Volume: 0.2023
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -2475,6 +2546,63 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6253001548875009346, guid: 12a317f2a7fb43849834d9075fdd8cd5, type: 3}
   m_PrefabInstance: {fileID: 1616281541}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1875331428
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1204456496188430941, guid: 5591aab7639bf7249a2a454dc826a382, type: 3}
+      propertyPath: m_Name
+      value: ChapterOneEndingPortal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8139720540942303710, guid: 5591aab7639bf7249a2a454dc826a382, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 34.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8139720540942303710, guid: 5591aab7639bf7249a2a454dc826a382, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -6.6192174
+      objectReference: {fileID: 0}
+    - target: {fileID: 8139720540942303710, guid: 5591aab7639bf7249a2a454dc826a382, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8139720540942303710, guid: 5591aab7639bf7249a2a454dc826a382, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8139720540942303710, guid: 5591aab7639bf7249a2a454dc826a382, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8139720540942303710, guid: 5591aab7639bf7249a2a454dc826a382, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8139720540942303710, guid: 5591aab7639bf7249a2a454dc826a382, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8139720540942303710, guid: 5591aab7639bf7249a2a454dc826a382, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8139720540942303710, guid: 5591aab7639bf7249a2a454dc826a382, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8139720540942303710, guid: 5591aab7639bf7249a2a454dc826a382, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5591aab7639bf7249a2a454dc826a382, type: 3}
 --- !u!1 &1935733180
 GameObject:
   m_ObjectHideFlags: 0
@@ -3160,6 +3288,7 @@ MonoBehaviour:
   progressDialogue: {fileID: 0}
   completionDialogue: {fileID: 0}
   RegularDialogue: {fileID: 0}
+  ambientDialogues: []
   unavailableDialogue: {fileID: 0}
   allowQuestOffer: 0
   allowQuestTurnIn: 1
@@ -3327,3 +3456,4 @@ SceneRoots:
   - {fileID: 2062104002}
   - {fileID: 2105000002}
   - {fileID: 1568912492}
+  - {fileID: 1875331428}

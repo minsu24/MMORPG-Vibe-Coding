@@ -165,9 +165,9 @@ namespace EasternFantasy.EditorTools
             Text("Grade",board.transform,"일반",new Rect(1280,195,91,35),22,Ink);
             Text("Level",board.transform,"미소환",new Rect(994,253,160,35),27,Ink,false,TextAlignmentOptions.Left);
             Picture("AffinityBar",board.transform,"GoldBar",new Rect(989,293,385,33));
-            Text("BarLabel",board.transform,"도깨비의 영혼 1개로 소환",new Rect(989,297,385,23),15,Cream);
+            Text("BarLabel",board.transform,"도깨비의 영혼 1개로 소환",new Rect(989,326,385,15),15,Ink);
             Picture("DescriptionPanel",board.transform,"Description",new Rect(971,341,421,137));
-            Text("Description",board.transform,"장난을 좋아하지만 의리가 깊은\n작은 도깨비. 인연을 맺은 자를\n스스로의 친구로 여긴다.",new Rect(998,375,358,76),17.5f,Ink,false,TextAlignmentOptions.TopLeft);
+            Text("Description",board.transform,"장난을 좋아하지만 의리가 깊은\n작은 도깨비. 인연을 맺은 자를\n스스로의 친구로 여긴다.",new Rect(1018,375,338,76),17.5f,Ink,false,TextAlignmentOptions.TopLeft);
             Text("StatsHeader",board.transform,"능력치",new Rect(995,495,181,39),31,Ink,true,TextAlignmentOptions.Left);
             Text("SkillsHeader",board.transform,"혼령 기술",new Rect(1227,495,150,39),28,Ink,true,TextAlignmentOptions.Left);
             var divider=Picture("StatsDivider",board.transform,null,new Rect(1194,542,1,180));divider.color=new Color(.35f,.22f,.12f,.3f);

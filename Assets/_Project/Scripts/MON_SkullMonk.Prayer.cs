@@ -6,6 +6,7 @@ public sealed partial class MON_SkullMonk
     [Header("Central prayer eruptions")]
     [SerializeField] private Sprite[] prayerExplosionFrames;
     [SerializeField] private Sprite[] prayerDissolveFrames;
+    [SerializeField] private AudioClip prayerLandingSound, prayerChantSound, prayerExplosionSound;
     [SerializeField] private Collider2D prayerLeftWall, prayerRightWall;
     [SerializeField, Min(5f)] private float prayerCooldown = 18f;
     [SerializeField, Min(.5f)] private float prayerWarningSeconds = .95f;
@@ -17,6 +18,7 @@ public sealed partial class MON_SkullMonk
     private float nextPrayerAt, prayerAge, prayerGravity;
     private Vector2 prayerJumpStart, prayerLanding;
     private bool prayerLanded;
+    private GiantAudioCue prayerChantCue;
     public const float PrayerTakeoffTime = .12f;
     public const float PrayerTransferTime = .34f;
     public const float PrayerDropTime = .40f;
@@ -95,6 +97,7 @@ public sealed partial class MON_SkullMonk
             {
                 prayerLanded = true; rb.position = prayerLanding; rb.gravityScale = prayerGravity;
                 GiantAttackVisual.CreateDust(PrayerArenaCenter, staffSmokeFrames, spriteRenderer, 0, 2f);
+                GiantAudioCue.Play(gameObject, prayerLandingSound, .85f, useDistanceFalloff: false);
                 CombatImpactFeedback.Play(PrayerArenaCenter, true, null, 0f);
             }
             if (prayerAge >= PrayerSettleTime)
@@ -104,6 +107,7 @@ public sealed partial class MON_SkullMonk
                 scale.x = -Mathf.Abs(scale.x) * (playerEntity.transform.position.x >= transform.position.x ? 1 : -1);
                 transform.localScale = scale;
                 animator.Play("SkullMonkPrayerPrepare", 0, 0);
+                prayerChantCue = GiantAudioCue.Play(gameObject, prayerChantSound, .65f, useDistanceFalloff: false);
             }
         }
         else if (prayerStage == PrayerStage.Preparing && prayerAge >= .74f)
@@ -138,7 +142,7 @@ public sealed partial class MON_SkullMonk
             prayerBlasts.Add(SkullMonkPrayerBlast.Create(this,
                 new Vector2(min + (i + .5f) * spacing, waveFloor.bounds.max.y), width, prayerExplosionHeight,
                 prayerWarningSeconds, prayerMaxHealthDamageFraction, _playerLayer,
-                prayerExplosionFrames, prayerDissolveFrames, spriteRenderer));
+                prayerExplosionFrames, prayerDissolveFrames, spriteRenderer, i == 0 ? prayerExplosionSound : null));
     }
 
     private void RestorePrayerCollisions()
@@ -157,6 +161,8 @@ public sealed partial class MON_SkullMonk
             rb.linearVelocity = Vector2.zero;
         }
         RestorePrayerCollisions();
+        if (prayerChantCue != null) prayerChantCue.Stop();
+        prayerChantCue = null;
         foreach (var blast in prayerBlasts) if (blast != null) blast.Cancel();
         prayerBlasts.Clear(); prayerStage = PrayerStage.None;
         nextPrayerAt = Time.time + prayerCooldown;

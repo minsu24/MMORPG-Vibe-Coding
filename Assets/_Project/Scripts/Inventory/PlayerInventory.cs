@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using EasternFantasy.Player;
 using EasternFantasy.EquipmentUpgrade;
@@ -86,6 +86,7 @@ namespace EasternFantasy.Inventory
 
         public float EquippedHealthRegeneration => GetEquippedAccessoryBonus(AccessoryAbility.HealthRegeneration);
         public float EquippedManaRegeneration => GetEquippedAccessoryBonus(AccessoryAbility.ManaRegeneration);
+        public float EquippedDamageReduction => GetEquippedAccessoryBonus(AccessoryAbility.DamageReduction);
 
         private void Update() => UpdateRegeneration(Time.deltaTime);
 

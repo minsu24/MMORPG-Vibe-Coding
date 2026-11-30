@@ -1,4 +1,4 @@
-﻿using EasternFantasy.Dialogue;
+using EasternFantasy.Dialogue;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -23,6 +23,7 @@ namespace EasternFantasy.UI
         }
         private void Update()
         {
+            if (SettingsMenuController.BlocksGameplayShortcuts) return;
             if (SoulstoneWindowUI.IsOpen || SoulstoneTutorialUI.IsRunning) return;
             if (IsOpen) Fit();
             if (MapTutorialUI.IsRunning) return;

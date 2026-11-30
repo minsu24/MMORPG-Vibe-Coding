@@ -1,6 +1,7 @@
 using System;
 using EasternFantasy.CharacterSelection;
 using EasternFantasy.Player;
+using EasternFantasy.Quest;
 using UnityEngine;
 
 namespace EasternFantasy.Inventory
@@ -12,11 +13,15 @@ namespace EasternFantasy.Inventory
         [SerializeField, Range(0f, 1f)] private float dropChance = 1f;
         [SerializeField, Min(1)] private int minimumQuantity = 1;
         [SerializeField, Min(1)] private int maximumQuantity = 1;
+        [SerializeField] private QuestDefinition stopDroppingAfterQuest;
 
         public ItemDefinition Item => item;
         public float DropChance => dropChance;
         public int MinimumQuantity => minimumQuantity;
         public int MaximumQuantity => maximumQuantity;
+
+        internal bool IsBlockedByQuest(QuestManager quests) => stopDroppingAfterQuest != null && quests != null
+            && quests.FindProgress(stopDroppingAfterQuest)?.Status == QuestStatus.Completed;
     }
 
     [DisallowMultipleComponent]
@@ -75,7 +80,8 @@ namespace EasternFantasy.Inventory
             int dropIndex = 0;
             foreach (EnemyDropEntry drop in drops)
             {
-                if (drop == null || !CanDropForClass(drop.Item, playerClass) || !FirstDropProgress.CanDrop(drop.Item) ||
+                if (drop == null || drop.IsBlockedByQuest(QuestManager.Instance)
+                    || !CanDropForClass(drop.Item, playerClass) || !FirstDropProgress.CanDrop(drop.Item) ||
                     UnityEngine.Random.value > drop.DropChance)
                     continue;
 

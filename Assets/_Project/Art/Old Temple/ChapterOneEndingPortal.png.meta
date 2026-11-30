@@ -1,0 +1,344 @@
+fileFormatVersion: 2
+guid: c69e87f76914bad46b66b4293643f7e5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7559706971327058159
+    second: ChapterOneEndingPortal_0
+  - first:
+      213: 2081532837520458181
+    second: ChapterOneEndingPortal_1
+  - first:
+      213: 5973465299804039667
+    second: ChapterOneEndingPortal_2
+  - first:
+      213: 7315353935406212299
+    second: ChapterOneEndingPortal_3
+  - first:
+      213: -3187461676098057795
+    second: ChapterOneEndingPortal_4
+  - first:
+      213: 3320282813228911513
+    second: ChapterOneEndingPortal_5
+  - first:
+      213: -1467757805156829223
+    second: ChapterOneEndingPortal_6
+  - first:
+      213: -216070322847294182
+    second: ChapterOneEndingPortal_7
+  - first:
+      213: 5429731117805074575
+    second: ChapterOneEndingPortal_8
+  - first:
+      213: -4566628905776981212
+    second: ChapterOneEndingPortal_9
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ChapterOneEndingPortal_00
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 621
+        width: 354
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024498885}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b8f852a7719e214bb47f412ae1a9e7a
+      internalID: 1141943183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChapterOneEndingPortal_01
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 621
+        width: 354
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024498885}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45f15d426db7a6245b3430651ddddfdc
+      internalID: 701990146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChapterOneEndingPortal_02
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 621
+        width: 354
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024498885}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8863affbc1a46fb409770cfa2a7a66e4
+      internalID: 822812358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChapterOneEndingPortal_03
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 621
+        width: 354
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024498885}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d941837c1a4a6ad4d9d419867286443e
+      internalID: 904014982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChapterOneEndingPortal_04
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 78
+        width: 354
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024498885}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7173bf60162e36e42b68776311c3eab0
+      internalID: 1377605409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChapterOneEndingPortal_05
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 78
+        width: 354
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024498885}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 553785b2a4a915e469ccfb62c0ef36cf
+      internalID: -1374159431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChapterOneEndingPortal_06
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 78
+        width: 354
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024498885}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcdc7ad28e3c9c44d888d4adba0da872
+      internalID: -778481195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChapterOneEndingPortal_07
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 78
+        width: 354
+        height: 449
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024498885}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d86771b0622c42498a8a8ccec2b4843
+      internalID: -678085069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c0ac6b78b30ef55409b355c028b48ff8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ChapterOneEndingPortal_00: 1141943183
+      ChapterOneEndingPortal_01: 701990146
+      ChapterOneEndingPortal_02: 822812358
+      ChapterOneEndingPortal_03: 904014982
+      ChapterOneEndingPortal_04: 1377605409
+      ChapterOneEndingPortal_05: -1374159431
+      ChapterOneEndingPortal_06: -778481195
+      ChapterOneEndingPortal_07: -678085069
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

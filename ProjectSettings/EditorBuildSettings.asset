@@ -68,6 +68,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/OldTemple/RemoteMountainPath.unity
     guid: 5f8a0d9a9af483444bd9fea3920ec14a
+  - enabled: 1
+    path: Assets/_Project/Scenes/Ending Credit.unity
+    guid: 790424d4725b33a47b2e28118f439dc1
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

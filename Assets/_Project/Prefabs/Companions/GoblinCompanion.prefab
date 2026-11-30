@@ -60,7 +60,7 @@ MonoBehaviour:
   - {fileID: 4647083015207278956, guid: 5ddbb5f4ca4a3d0489f68717b66c7af9, type: 3}
   previewFrameRate: 5
   activeSkill: {fileID: 11400000, guid: 3647757a24af2cd4c87f564126d39fec, type: 2}
-  skillDamageMultiplier: 5
+  skillDamageMultiplier: 8
   growDuration: 0.72
   skillStrikeDuration: 0.72
   shrinkDuration: 0.72

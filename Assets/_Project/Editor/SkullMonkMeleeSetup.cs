@@ -89,6 +89,7 @@ namespace EasternFantasy.Editor
             data.FindProperty("encounterId").stringValue = "Chapter1.SkullMonk";
             data.FindProperty("_maxHP").floatValue = 3000;
             data.FindProperty("_attackPower").floatValue = 30;
+            data.FindProperty("_reward_EXP").floatValue = 12000;
             data.FindProperty("_moveSpeed").floatValue = 1.5f;
             data.FindProperty("_detectRange").floatValue = 14;
             data.FindProperty("_playerLayer").intValue = LayerMask.GetMask("Player");

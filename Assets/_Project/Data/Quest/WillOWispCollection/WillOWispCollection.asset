@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: WillOWispCollection
   m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.Quest.QuestDefinition
   questId: temple_gate_wisp_fragment
-  questType: 1
+  questType: 0
   title: "\ub098\uadf8\ub124\uc758 \ud478\ub978 \ubd88\uc528"
   objectiveDescription: "\uc0ac\ucc30 \uac00\ub294 \uae38\uc758 \ub3c4\uae68\ube44\ubd88\uc5d0\uac8c\uc11c \ub3c4\uae68\ube44 \ubd88 \uc870\uac01 1\uac1c\ub97c \uad6c\ud574 \ub098\uadf8\ub124\uc5d0\uac8c \uac00\uc838\uac00\uae30"
   requiredAmount: 1
   requiredItem: {fileID: 11400000, guid: 145840b188d040bea10a2464755e5a34, type: 2}
   rewardYeopjeon: 20
-  rewardEXP: 100
+  rewardEXP: 6500
   rewardItems:
   - item: {fileID: 11400000, guid: b5b2959ae4ff4b74b8ba215a764ecc69, type: 2}
     quantity: 1
@@ -29,7 +29,8 @@ MonoBehaviour:
     quantity: 5
   prerequisiteQuest: {fileID: 11400000, guid: 190b112972ce8ff458d43496baa56b23, type: 2}
   turnInDescription: "\uc0ac\ucc30 \uc785\uad6c\uc758 \ub098\uadf8\ub124\uc5d0\uac8c \ub3c4\uae68\ube44 \ubd88 \uc870\uac01 1\uac1c \uc804\ub2ec"
-  revealedMapScenes: []
+  revealedMapScenes:
+  - TempleRoad
   mapOfferScene: TempleGate
   mapObjectiveScene: TempleRoad
   mapTurnInScene: TempleGate

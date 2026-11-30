@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SkullMonkHunt
   m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.Quest.QuestDefinition
   questId: temple_center_skull_monk
-  questType: 1
+  questType: 0
   title: "\uc0ac\ucc30 \uc911\uc2ec\ubd80\uc758 \ud574\uace8 \uc2b9\ub824"
   objectiveDescription: "\uc0ac\ucc30 \uc911\uc2ec\ubd80\uc5d0\uc11c \ud574\uace8 \uc2b9\ub824 \ucc98\uce58"
   requiredAmount: 1
@@ -21,9 +21,10 @@ MonoBehaviour:
   requiredCollectionAmount: 0
   countObjectiveLabel: "\ud574\uace8 \uc2b9\ub824 \ucc98\uce58"
   rewardYeopjeon: 0
-  rewardEXP: 0
+  rewardEXP: 5000
   rewardItems: []
   prerequisiteQuest: {fileID: 11400000, guid: c30f36bd9e4a81341bdfcd929cd60760, type: 2}
+  completeAfterTurnInDialogue: 1
   turnInDescription: "\uc0ac\ucc30 \uc911\uc2ec\ubd80 \uc624\ub978\ucabd \uc911\uac04\uc5d0 \uc788\ub294 \ub098\uadf8\ub124\uc5d0\uac8c \ub3cc\uc544\uac00\uae30"
   revealedMapScenes:
   - OldTemple - Center

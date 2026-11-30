@@ -16,7 +16,7 @@ MonoBehaviour:
   media: 0
   artwork: {fileID: 21300000, guid: 714a7abda22842f46a063a332a1f424d, type: 3}
   video: {fileID: 0}
-  duration: 11
+  duration: 12.55
   motion: 0
   zoom: 1.12
   motionStart: 0
@@ -27,23 +27,21 @@ MonoBehaviour:
   exitSeconds: 1
   fadeIn: 0.45
   fadeOut: 0.7
-  subtitle: "\uC804\uC7C1\uC774 \uB05D\uB098\uC790, \uB0A8\uACA8\uC9C4 \uB2A5\uB825\uC790\uB4E4\uC740
-    \uB2E4\uC2DC\uB294 \uAC19\uC740 \uBE44\uADF9\uC774\n\uB418\uD480\uC774\uB418\uC9C0
-    \uC54A\uB3C4\uB85D \uC2A4\uC2A4\uB85C\uC758 \uD798\uC744 \uAC10\uCD94\uC5C8\uB2E4."
-  subtitleStart: 0.9
-  subtitleEnd: 9.8
-  narration: {fileID: 8300000, guid: b8a10e3db91123644905c23bbbd61cff, type: 3}
+  subtitle: "\uac15\ub300\ud55c \ud798\uc744 \uc9c0\ub2cc \uc790\ub4e4\ub3c4\n\uc2a4\uc2a4\ub85c\uc758 \ub2a5\ub825\uc744 \ubd09\uc778\ud588\uc9c0.\n\uadf8 \ud798\uc774 \ub2e4\uc2dc \uc138\uc0c1\uc744 \uc704\ud611\ud560\uae4c \ub450\ub824\uc6e0\uc73c\ub2c8."
+  subtitleStart: 0.92
+  subtitleEnd: 11.33
+  narration: {fileID: 8300000, guid: 56c888e79534452481066dd5e4b71f63, type: 3}
   narrationAt: 1.05
   subtitleCues:
-  - text: "\uC804\uC7C1\uC774 \uB05D\uB098\uC790, \uB0A8\uACA8\uC9C4 \uB2A5\uB825\uC790\uB4E4\uC740"
-    start: 0.9
-    end: 4.4
-  - text: "\uB2E4\uC2DC\uB294 \uAC19\uC740 \uBE44\uADF9\uC774 \uB418\uD480\uC774\uB418\uC9C0
-      \uC54A\uB3C4\uB85D\n\uC2A4\uC2A4\uB85C\uC758 \uD798\uC744 \uAC10\uCD94\uC5C8\uB2E4."
-    start: 4.46
-    end: 9.8
-  keepBgm: 1
-  newBgm: {fileID: 0}
+  - text: "\uac15\ub300\ud55c \ud798\uc744 \uc9c0\ub2cc \uc790\ub4e4\ub3c4\n\uc2a4\uc2a4\ub85c\uc758 \ub2a5\ub825\uc744 \ubd09\uc778\ud588\uc9c0."
+    start: 0.92
+    end: 6.29
+  - text: "\uadf8 \ud798\uc774 \ub2e4\uc2dc \uc138\uc0c1\uc744 \uc704\ud611\ud560\uae4c \ub450\ub824\uc6e0\uc73c\ub2c8."
+    start: 6.60
+    end: 11.33
+  keepBgm: 0
+  newBgm: {fileID: 8300000, guid: 3ee157dce0c64c38aa531f339768acff, type: 3}
+  newBgmVolume: 0.32
   enableSfx: 1
-  sfx: {fileID: 8300000, guid: f1498b3005e10514c9c396fb8df56630, type: 3}
-  sfxAt: 10
+  sfx: {fileID: 8300000, guid: c3fc3a9337fe483f8b1cf67e14266c8f, type: 3}
+  sfxAt: 11.55

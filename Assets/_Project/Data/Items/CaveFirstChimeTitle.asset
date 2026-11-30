@@ -25,7 +25,8 @@ MonoBehaviour:
   allowedClasses: 
   equipmentSet: {fileID: 0}
   attackBonus: 0
-  titleAttackBonusRate: 0.05
+  titleAttackBonusRate: 0
+  titleCooldownReductionRate: 0.1
   titleBanner: {fileID: 21300000, guid: 7f9f81aac7078504482e62397d48cf1b, type: 3}
   defenseBonus: 0
   specialAbility: 0

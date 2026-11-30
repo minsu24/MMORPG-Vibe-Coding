@@ -75,6 +75,8 @@ namespace EasternFantasy.UI
                 + (item.CanSell ? "" : " · 판매불가");
             descriptionText.text = item.Description;
             effectText.text = BuildEffectText(item, inventory, shop);
+            if (!string.IsNullOrWhiteSpace(item.AcquisitionSource))
+                effectText.text += $"\n획득처: {item.AcquisitionSource}";
             if (shop)
                 effectText.text += selling
                     ? (item.CanSell ? $"\n판매 가격: {item.SellPrice} 엽전\n더블클릭하여 판매" : "\n판매할 수 없는 아이템입니다.")
@@ -94,9 +96,7 @@ namespace EasternFantasy.UI
                 if (item.IsAccessory && !string.IsNullOrEmpty(item.SpecialAbilityDescription))
                     value = item.SpecialAbilityDescription;
                 if (item.EquipmentSlot == EquipmentSlot.Title)
-                    value = item.TitleAttackBonusRate > 0f
-                        ? $"공격력 +{item.TitleAttackBonusRate * 100f:0.##}%"
-                        : "능력치 효과 없음";
+                    value = item.TitleEffectDescription;
                 string state = inventory.IsEquipped(item) ? "장착 중 · 더블클릭하여 해제" : "더블클릭하여 장착";
                 if (!inventory.CanEquip(item) && !inventory.IsEquipped(item))
                     state = "<color=#EF8888>현재 직업은 장착할 수 없습니다.</color>";

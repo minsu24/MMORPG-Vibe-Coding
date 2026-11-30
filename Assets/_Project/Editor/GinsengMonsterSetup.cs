@@ -91,10 +91,10 @@ public static class GinsengMonsterSetup
             data.FindProperty("patrolMinWait").floatValue = 1.3f;
             data.FindProperty("patrolMaxWait").floatValue = 2.5f;
             data.FindProperty("_playerLayer").intValue = LayerMask.GetMask("Player");
-            data.FindProperty("_reward_EXP").floatValue = 25;
+            data.FindProperty("_reward_EXP").floatValue = 600;
             data.FindProperty("_rewardYeopjeon").intValue = 5;
             data.FindProperty("currencyPickupPrefab").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/WorldCurrencyPickup.prefab").GetComponent<EasternFantasy.Inventory.WorldCurrencyPickup>();
-            data.FindProperty("hitFlashMaterial").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Material/HitFlashMaterial.mat");
+            data.FindProperty("hitFlashMaterial").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Material/GinsengHitFlash.mat");
             data.FindProperty("damageTextPrefab").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Text (TMP).prefab");
             var text = new GameObject("DamageTextAnchor");
             text.transform.SetParent(go.transform, false);

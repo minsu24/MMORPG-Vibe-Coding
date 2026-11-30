@@ -35,7 +35,9 @@ namespace EasternFantasy.EditorTools
                 var ui=content.GetComponent<MonsterCodexUI>();
                 if(!ui) ui=content.gameObject.AddComponent<MonsterCodexUI>();
                 ui.Configure(catalog,AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/_Project/Fonts/GowunBatang-Bold SDF.asset"),
-                    sprites["Description"],sprites["Nameplate"],sprites["Track"],sprites["Handle"]);
+                    sprites["Description"],sprites["Track"],sprites["Handle"],
+                    AssetDatabase.LoadAssetAtPath<Sprite>(Art+"CodexDescriptionScrollTrack.png"),
+                    AssetDatabase.LoadAssetAtPath<Sprite>(Art+"CodexDescriptionScrollThumb.png"));
                 // Keep clicks on the parchment from reaching the close backdrop.
                 root.transform.Find("Window/ScrollCodexRoot/Unrolled/PaperViewport/Paper").GetComponent<Image>().raycastTarget=true;
                 PrefabUtility.SaveAsPrefabAsset(root,ScrollCodexSetup.PrefabPath);

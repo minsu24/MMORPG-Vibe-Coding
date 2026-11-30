@@ -1226,9 +1226,6 @@ MonoBehaviour:
   - sceneName: TempleGate
     displayName: "\uB098\uADF8\uB124"
     portraitSprite: {fileID: -2695791624035038285, guid: ea88034b2c359b74ca4139824ad0af9d, type: 3}
-  - sceneName: ""
-    displayName: "\uB098\uADF8\uB124"
-    portraitSprite: {fileID: -2695791624035038285, guid: ea88034b2c359b74ca4139824ad0af9d, type: 3}
     travelerRelocationQuest: {fileID: 11400000, guid: c30f36bd9e4a81341bdfcd929cd60760, type: 2}
     travelerFinalQuest: {fileID: 11400000, guid: c1e3f54d75a14bbc9b648a272a3f4954, type: 2}
 --- !u!114 &4558220242985735795
@@ -1252,6 +1249,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 60c83731829d76749a21f2aef8916d29, type: 2}
   - {fileID: 11400000, guid: 676382dbbc00ac04fb36ce9ed427182d, type: 2}
   - {fileID: 11400000, guid: 1e8f52c2dabbec24085f8da748ce1f7b, type: 2}
+  - {fileID: 11400000, guid: 190b112972ce8ff458d43496baa56b23, type: 2}
+  - {fileID: 11400000, guid: 6324dfa94f7e4de2963efcd8da645389, type: 2}
+  - {fileID: 11400000, guid: c30f36bd9e4a81341bdfcd929cd60760, type: 2}
+  - {fileID: 11400000, guid: c1e3f54d75a14bbc9b648a272a3f4954, type: 2}
 --- !u!1 &2656092857772910662
 GameObject:
   m_ObjectHideFlags: 0

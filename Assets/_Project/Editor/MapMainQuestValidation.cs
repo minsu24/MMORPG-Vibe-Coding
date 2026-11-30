@@ -48,6 +48,7 @@ namespace EasternFantasy.EditorTools
                 {
                     var data=new SerializedObject(quest);
                     data.FindProperty("rewardYeopjeon").intValue=0;data.FindProperty("rewardEXP").intValue=0;
+                    data.FindProperty("rewardItems").ClearArray();
                     if(quest==spider)data.FindProperty("prerequisiteQuest").objectReferenceValue=first;
                     data.ApplyModifiedPropertiesWithoutUndo();
                 }
@@ -66,7 +67,7 @@ namespace EasternFantasy.EditorTools
                 Check(!MapRegionDiscovery.IsSceneVisited("Cemetery"),"Quest marker revealed scenery");
                 manager.AddProgress(first,first.RequiredAmount);
                 Expect(ui,"PrologueVilage",MapMainQuestUI.Stage.ReadyToTurnIn);
-                manager.CompleteQuest(first);
+                Check(manager.CompleteQuest(first),"First quest turn-in failed");
                 Expect(ui,"PrologueVilage",MapMainQuestUI.Stage.Available);
                 Check(manager.AcceptQuest(spider),"Spider quest prerequisite did not unlock");
                 Expect(ui,"SpiderCave",MapMainQuestUI.Stage.Active);
@@ -78,7 +79,8 @@ namespace EasternFantasy.EditorTools
                 Expect(ui,"SpiderCave",MapMainQuestUI.Stage.Active);
                 manager.AddProgress(spider,1);
                 Expect(ui,"SpiderCave",MapMainQuestUI.Stage.ReadyToTurnIn);
-                manager.CompleteQuest(spider);Expect(ui,null,MapMainQuestUI.Stage.None);
+                Check(manager.CompleteQuest(spider),"Spider quest turn-in failed");
+                Expect(ui,null,MapMainQuestUI.Stage.None);
                 return "PASS: main quest prerequisites, offer/objective/turn-in regions, partial and ready progress, spider village-to-cave transfer, completion hiding, fog preservation, and overview hiding.";
             }
             finally

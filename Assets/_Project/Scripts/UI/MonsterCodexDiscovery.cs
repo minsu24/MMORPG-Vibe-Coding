@@ -9,6 +9,7 @@ namespace EasternFantasy.UI
     {
         private static readonly HashSet<string> discoveriesThisSession = new HashSet<string>();
         public const string GiantFarmRegionId = "giant-farm";
+        public const string OldTempleRegionId = MapRegionDiscovery.OldTemple;
         public static event Action Changed;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -33,6 +34,8 @@ namespace EasternFantasy.UI
         {
             if (sceneName == "GiantFarm_01" || sceneName == "GiantFarm_02" || sceneName == "GiantFarm_03_Boss")
                 Unlock("Region." + GiantFarmRegionId);
+            else if (MapRegionDiscovery.RegionForScene(sceneName) == OldTempleRegionId)
+                Unlock("Region." + OldTempleRegionId);
         }
 
         public static bool IsRegionDiscovered(CodexRegion region) =>
@@ -50,6 +53,11 @@ namespace EasternFantasy.UI
             if (enemy is FarmCartAttack) return "farm-cart";
             if (enemy is MON_Boar) return "boar";
             if (enemy is MON_Giant) return "giant";
+            if (enemy is MON_WildCat) return "wildcat";
+            if (enemy is MON_SkullMonk) return "skull-monk";
+            if (enemy is MON_HumanFacedBird) return "human-faced-bird";
+            if (enemy is MON_WillOWisp) return "will-o-wisp";
+            if (enemy is MON_Ginseng) return "ginseng";
             return null;
         }
 

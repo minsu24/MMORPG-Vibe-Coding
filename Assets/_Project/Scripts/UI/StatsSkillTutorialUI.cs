@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using EasternFantasy.CharacterSelection;
 using EasternFantasy.Dialogue;
 using EasternFantasy.Player;
@@ -189,6 +189,7 @@ namespace EasternFantasy.UI
         }
         private void Update()
         {
+            if (SettingsMenuController.BlocksGameplayShortcuts) return;
             if (SoulstoneTutorialUI.IsRunning || EasternFantasy.Saving.SaveGameService.IsRestoring) return;
             BindDialogue();
             if (!running)

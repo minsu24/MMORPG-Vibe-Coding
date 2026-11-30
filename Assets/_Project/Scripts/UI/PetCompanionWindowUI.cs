@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using EasternFantasy.CharacterSelection;
 using EasternFantasy.Dialogue;
 using EasternFantasy.Inventory;
@@ -271,6 +271,7 @@ namespace EasternFantasy.UI
 
         private void Update()
         {
+            if (SettingsMenuController.BlocksGameplayShortcuts) return;
             if (SoulstoneWindowUI.IsOpen || SoulstoneTutorialUI.IsRunning) return;
             if (EasternFantasy.Saving.SaveGameService.IsRestoring) return;
             BindDialogue();
@@ -443,22 +444,24 @@ namespace EasternFantasy.UI
             var prefab = EquippedPrefab;
             var characterClass = CharacterSelectionState.SelectedClass;
             string scene = SceneManager.GetActiveScene().name;
+            bool hideCompanion = scene == "MainScreen" || scene == "ChooseCharactor" || scene == EndingCreditExit.SceneName;
             if (actor != null && (prefab == null || actorClass != characterClass || actor.CompanionId != prefab.CompanionId
                 || actor.gameObject.scene != SceneManager.GetActiveScene()
-                || scene == "MainScreen" || scene == "ChooseCharactor")) DestroyActor();
-            if (prefab == null || scene == "MainScreen" || scene == "ChooseCharactor") return;
+                || hideCompanion)) DestroyActor();
+            if (prefab == null || hideCompanion) return;
             var currentPlayer = FindFirstObjectByType<PlayerEntity>();
             RefreshCompanionSkills(currentPlayer);
+            if (currentPlayer != null)
+                currentPlayer.GetComponent<PlayerSkillSystem>()?.SyncCompanionQuickSlot(prefab.ActiveSkill);
             var progress = GetProgress(prefab);
             if (actor != null) { actor.BindProgress(progress); return; }
             if (Time.unscaledTime < nextPlayerSearch) return;
             nextPlayerSearch = Time.unscaledTime + .5f;
-            var player = FindFirstObjectByType<PlayerEntity>();
-            if (player == null || player.IsDead) return;
+            if (currentPlayer == null || currentPlayer.IsDead) return;
             actor = Instantiate(prefab);
             // Keep the companion in the map, rather than the player's DontDestroyOnLoad scene.
             SceneManager.MoveGameObjectToScene(actor.gameObject, SceneManager.GetActiveScene());
-            actor.Initialize(player, progress);
+            actor.Initialize(currentPlayer, progress);
             actorClass = characterClass;
         }
 

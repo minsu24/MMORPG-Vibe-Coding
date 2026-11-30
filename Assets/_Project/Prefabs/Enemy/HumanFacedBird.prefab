@@ -233,7 +233,7 @@ MonoBehaviour:
   patrolMinWait: 1
   patrolMaxWait: 1.5
   patrolMinSpeedFactor: 0.7
-  _reward_EXP: 250
+  _reward_EXP: 1100
   _rewardYeopjeon: 50
   currencyPickupPrefab: {fileID: 2418306721129126886, guid: 829c1feb6fac8ac4797d80cee72e4053, type: 3}
   _playerLayer:

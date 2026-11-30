@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec1556faa70b3ce43862d54865c7f42e, type: 3}
+  m_Name: SkullMonkFarewell
+  m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.Dialogue.DialogueSequence
+  playerCharacter: {fileID: 11400000, guid: 2758d9b9772cd2441bb27040af28cb98, type: 2}
+  partnerCharacter: {fileID: 11400000, guid: 0abbbb2c85491304295d70be8d41bfe2, type: 2}
+  lines:
+  - speaker: 0
+    text: "\uC544\uC9C1\uB3C4 \uC2F8\uC6B8 \uD798\uC774 \uB0A8\uC544 \uC788\uB098?"
+    classOverrides: []
+    firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0
+  - speaker: 1
+    text: "\uC544\uB2C8\u2026 \uC790\uB124 \uB355\uC5D0 \uAE34 \uAFC8\uC5D0\uC11C
+      \uAE68\uC5B4\uB0AC\uB124. \uB0B4\uAC00 \uC774 \uC808\uC744 \uC9C0\uD0A4\uB358
+      \uC0AC\uB78C\uC774\uC5C8\uB2E4\uB294 \uAC83\uB3C4\u2026 \uC774\uC81C\uC57C
+      \uAE30\uC5B5\uC774 \uB098\uB294\uAD6C\uBA3C."
+    classOverrides: []
+    firstAdvancementText: 
+    voiceClip: {fileID: 8300000, guid: 86460c1fcbc09f24891ba709c553c0b1, type: 3}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0
+  - speaker: 1
+    text: "\uD5C8\uB098 \uC870\uC2EC\uD558\uAC8C. \uC55E\uC73C\uB85C \uB9C8\uC8FC\uD560
+      \uC694\uAD34\uB4E4\uC740 \uC774 \uB299\uC740 \uBAB8\uACFC\uB294 \uACAC\uC904
+      \uC218 \uC5C6\uC774 \uAC15\uD560 \uD14C\uB2C8."
+    classOverrides: []
+    firstAdvancementText: 
+    voiceClip: {fileID: 8300000, guid: a26ae1436eb6fef48ace5de884e7f3f7, type: 3}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0
+  - speaker: 1
+    text: "\uB098\uB294 \uC774\uB9CC \uC26C\uC5B4\uC57C\uACA0\uB124. \uBD80\uB514\u2026
+      \uC774 \uB545\uC5D0 \uB2E4\uC2DC \uD3C9\uD654\uB97C \uAC00\uC838\uB2E4\uC8FC\uAC8C."
+    classOverrides: []
+    firstAdvancementText: 
+    voiceClip: {fileID: 8300000, guid: e24cdb702b74eee4c9b9b3a7c7aae068, type: 3}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0
+  - speaker: 1
+    text: "\uC544\uBBF8\uD0C0\uBD88\u2026\u2026"
+    classOverrides: []
+    firstAdvancementText: 
+    voiceClip: {fileID: 8300000, guid: b4adba7378174b847be50ae77ddd927d, type: 3}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0
+  useDefaultTypingSpeedForVoice: 0
+  completionExperience: 0

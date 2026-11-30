@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using EasternFantasy.Advancement;
 using EasternFantasy.Player;
@@ -34,14 +34,18 @@ namespace EasternFantasy.Skill
             bool changed = unlocked ? companionSkills.Add(skill) : companionSkills.Remove(skill);
             if (changed) SkillsChanged?.Invoke();
         }
-        public void BindCompanion(PetCompanionActor actor) => companion = actor;
+        public void BindCompanion(PetCompanionActor actor)
+        {
+            companion = actor;
+            if (actor != null) SyncCompanionQuickSlot(actor.ActiveSkill);
+        }
         public void UnbindCompanion(PetCompanionActor actor) { if (companion == actor) companion = null; }
 
         public string GetCompanionSkillUnavailableReason(SkillDefinition skill)
         {
             if (skill == null || !skill.IsCompanionSkill) return string.Empty;
             if (!companionSkills.Contains(skill)) return "동행요괴를 먼저 소환해 주세요";
-            if (companion == null || companion.CompanionId != skill.CompanionId) return "도깨비를 장착해 주세요";
+            if (companion == null || companion.CompanionId != skill.CompanionId) return "해당 동행요괴를 장착해 주세요";
             return companion.GetActiveSkillUnavailableReason();
         }
 
@@ -60,6 +64,17 @@ namespace EasternFantasy.Skill
             if (!companion.TryUseActiveSkill(skill)) return false;
             companionCooldownEnds[skill] = Time.time + skill.CooldownSeconds;
             return true;
+        }
+
+        public float GetCooldownSeconds(SkillDefinition skill)
+        {
+            if (skill == null) return 0f;
+            if (skill.IsCompanionSkill) return skill.CooldownSeconds;
+            float cooldown = skill.GetCooldownSeconds(GetSkillLevel(skill));
+            if (skill.ActivationType != SkillActivationType.Active) return cooldown;
+            var inventory = GetComponent<EasternFantasy.Inventory.PlayerInventory>();
+            var title = inventory != null ? inventory.GetEquipped(EasternFantasy.Inventory.EquipmentSlot.Title) : null;
+            return cooldown * (1f - (title != null ? title.TitleCooldownReductionRate : 0f));
         }
 
         public float GetCooldownRemaining(SkillDefinition skill)
@@ -87,6 +102,7 @@ namespace EasternFantasy.Skill
         private void Awake()
         {
             EnsureSkillState();
+            NormalizeCompanionQuickSlots();
         }
 
         private void EnsureSkillState()
@@ -182,12 +198,38 @@ namespace EasternFantasy.Skill
             if (index < 0 || index >= quickSlots.Length || !CanPlaceInQuickSlot(skill))
                 return false;
 
+            if (skill.IsCompanionSkill && companion != null && CanPlaceInQuickSlot(companion.ActiveSkill))
+                skill = companion.ActiveSkill;
             for (int i = 0; i < quickSlots.Length; i++)
-                if (quickSlots[i] == skill)
+                if (quickSlots[i] == skill || (skill.IsCompanionSkill && quickSlots[i] != null && quickSlots[i].IsCompanionSkill))
                     quickSlots[i] = null;
             quickSlots[index] = skill;
             QuickSlotsChanged?.Invoke();
             return true;
+        }
+
+        internal void SyncCompanionQuickSlot(SkillDefinition equippedSkill)
+        {
+            if (equippedSkill != null && equippedSkill.IsCompanionSkill && NormalizeCompanionQuickSlots(equippedSkill))
+                QuickSlotsChanged?.Invoke();
+        }
+
+        private bool NormalizeCompanionQuickSlots(SkillDefinition replacement = null)
+        {
+            // Preserve the first registered position when loading saves with multiple pet skills.
+            bool keptSlot = false;
+            bool changed = false;
+            for (int i = 0; i < quickSlots.Length; i++)
+            {
+                SkillDefinition existing = quickSlots[i];
+                if (existing == null || !existing.IsCompanionSkill) continue;
+                SkillDefinition desired = keptSlot ? null : (replacement != null ? replacement : existing);
+                keptSlot = true;
+                if (existing == desired) continue;
+                quickSlots[i] = desired;
+                changed = true;
+            }
+            return changed;
         }
 
         public void ClearQuickSlot(int index)

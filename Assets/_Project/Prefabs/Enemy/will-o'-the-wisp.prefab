@@ -240,7 +240,7 @@ MonoBehaviour:
   patrolMinWait: 1.3
   patrolMaxWait: 2.5
   patrolMinSpeedFactor: 0.7
-  _reward_EXP: 225
+  _reward_EXP: 300
   _rewardYeopjeon: 5
   currencyPickupPrefab: {fileID: 2418306721129126886, guid: 829c1feb6fac8ac4797d80cee72e4053, type: 3}
   _playerLayer:
@@ -287,6 +287,7 @@ MonoBehaviour:
     dropChance: 0.05
     minimumQuantity: 1
     maximumQuantity: 1
+    stopDroppingAfterQuest: {fileID: 11400000, guid: 6324dfa94f7e4de2963efcd8da645389, type: 2}
   spawnHeight: 0.35
   horizontalScatter: 0.65
   firstDropOffset: 0

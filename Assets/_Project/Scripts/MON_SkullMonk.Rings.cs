@@ -9,10 +9,15 @@ public sealed partial class MON_SkullMonk
     [SerializeField, Min(1f)] private float ringCooldown = 12f;
     [SerializeField, Min(.1f)] private float ringLaunchInterval = .55f;
     [SerializeField, Min(0f)] private float ringTrackingSeconds = .4f;
+    [SerializeField] private AudioClip ringChargeSound;
+    [SerializeField] private AudioClip ringLiftSound;
+    [SerializeField] private AudioClip ringFlightSound;
+    [SerializeField] private AudioClip ringImpactSound;
     private enum RingStage { None, Charging, Lifting, Holding, Recovering }
     private RingStage ringStage;
     private float nextRingAt, ringAge, liftStarted, holdingAge, nextLaunchAge, lastRingLaunchAge;
     private bool ringsLifted;
+    private GiantAudioCue ringChargeCue;
     private readonly SkullMonkStaffRing[] heldRings = new SkullMonkStaffRing[4];
     private readonly List<SkullMonkStaffRing> ringShots = new List<SkullMonkStaffRing>();
     public bool IsRingAttacking => ringStage != RingStage.None;
@@ -40,6 +45,7 @@ public sealed partial class MON_SkullMonk
         isAttacking=true;emitted=true;endsAt=Time.time+10f;
         rb.linearVelocity=new Vector2(0,rb.linearVelocity.y);animator.SetBool("isMoving",false);
         animator.Play("SkullMonkRingCharge",0,0);
+        ringChargeCue = GiantAudioCue.Play(gameObject, ringChargeSound, .42f, useDistanceFalloff: false);
     }
     // Replace the four baked rings exactly when moving to the sheet without those rings.
     public void SkullMonkRingChargeFinished()
@@ -48,7 +54,8 @@ public sealed partial class MON_SkullMonk
         ringShots.RemoveAll(r=>r==null);
         for(int i=0;i<4;i++)
         {
-            var ring=SkullMonkStaffRing.Create(this,rotatingRingFrames,flyingRingFrames,i,spriteRenderer);
+            var ring=SkullMonkStaffRing.Create(this,rotatingRingFrames,flyingRingFrames,i,spriteRenderer,
+                ringFlightSound,ringImpactSound);
             heldRings[i]=ring;ringShots.Add(ring);
         }
         ringStage=RingStage.Lifting;
@@ -58,11 +65,16 @@ public sealed partial class MON_SkullMonk
     {
         if(ringStage!=RingStage.Lifting||ringsLifted)return;
         ringsLifted=true;liftStarted=ringAge;
+        GiantAudioCue.Play(gameObject, ringLiftSound, .62f, useDistanceFalloff: false);
     }
     public void SkullMonkRingHoldReady()
     {
         if(ringStage!=RingStage.Lifting)return;
-        if(!ringsLifted){ringsLifted=true;liftStarted=ringAge-.65f;}
+        if(!ringsLifted)
+        {
+            SkullMonkLiftRings();
+            liftStarted=ringAge-.65f;
+        }
         ringStage=RingStage.Holding;holdingAge=0;nextLaunchAge=.25f;
         animator.Play("SkullMonkRingHold",0,0);
     }
@@ -99,6 +111,8 @@ public sealed partial class MON_SkullMonk
     {
         if(!IsRingAttacking)return;
         ringStage=RingStage.None;nextRingAt=Time.time+ringCooldown;
+        if (ringChargeCue != null) ringChargeCue.Stop();
+        ringChargeCue = null;
         foreach(var ring in heldRings)if(ring!=null&&!ring.HasLaunched)ring.Cancel();
         System.Array.Clear(heldRings,0,heldRings.Length);
     }

@@ -135,14 +135,12 @@ namespace EasternFantasy.UI
         {
             if (entry.travelerRelocationQuest == null) return entry.sceneName;
 
-            // This entry adds the quest destination while the gate keeps its own NPC icon.
             var manager = QuestManager.Instance;
-            if (manager == null) return null;
-            var finalStatus = manager.FindProgress(entry.travelerFinalQuest)?.Status;
-            if (finalStatus == QuestStatus.ReadyToTurnIn) return "OldTemple - Center";
-            if (finalStatus != QuestStatus.Completed && manager.FindProgress(entry.travelerRelocationQuest) != null)
-                return "OldTemple - Outer Grounds";
-            return null;
+            var finalStatus = manager?.FindProgress(entry.travelerFinalQuest)?.Status;
+            if (finalStatus == QuestStatus.ReadyToTurnIn) return entry.travelerFinalQuest.MapTurnInScene;
+            if (finalStatus != QuestStatus.Completed && manager?.FindProgress(entry.travelerRelocationQuest) != null)
+                return entry.travelerRelocationQuest.MapTurnInScene;
+            return entry.sceneName;
         }
     }
 }

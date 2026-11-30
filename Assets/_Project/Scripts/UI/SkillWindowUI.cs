@@ -1,4 +1,4 @@
-﻿using EasternFantasy.Dialogue;
+using EasternFantasy.Dialogue;
 using EasternFantasy.CharacterSelection;
 using EasternFantasy.Player;
 using EasternFantasy.Skill;
@@ -113,6 +113,7 @@ namespace EasternFantasy.UI
 
         private void Update()
         {
+            if (SettingsMenuController.BlocksGameplayShortcuts) return;
             if (SoulstoneWindowUI.IsOpen || SoulstoneTutorialUI.IsRunning) return;
             if (MapTutorialUI.IsRunning || StatsSkillTutorialUI.IsRunning || InventoryEquipmentTutorialUI.IsRunning || DungeonWindowUI.IsTutorialRunning || EquipmentUpgradeWindowUI.IsTutorialRunning || ShopWindowUI.IsTutorialRunning) return;
             Keyboard keyboard = Keyboard.current;

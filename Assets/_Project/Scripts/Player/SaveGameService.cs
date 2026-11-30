@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.IO;
 using EasternFantasy.Advancement;
@@ -224,7 +224,7 @@ namespace EasternFantasy.Saving
             if (IsAdminSession) { message = "관리자 테스트 중에는 저장하지 않습니다. 캐릭터를 다시 불러오면 정상 저장이 재개됩니다."; return false; }
             if (IsDemoSession) { message = "시연 중에는 기존 기록을 보호하기 위해 저장하지 않습니다."; return false; }
             var service = Instance;
-            if (service == null || !service.ready || IsRestoring || PortalSceneTransition.IsTransitioning || SceneLoadingScreen.IsVisible
+            if (service == null || !service.ready || IsRestoring || MON_SkullMonk.IsDeathCinematicActive || PortalSceneTransition.IsTransitioning || SceneLoadingScreen.IsVisible
                 || service.player == null || service.player.IsDead || !IsGameplayScene(SceneManager.GetActiveScene().name))
             { message = "지금은 저장할 수 없습니다."; return false; }
             if (service.protectedSave)
@@ -310,7 +310,7 @@ namespace EasternFantasy.Saving
         private static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
         private static bool IsGameplayScene(string scene) =>
             !string.IsNullOrEmpty(scene) && scene != "MainScreen" && scene != "ChooseCharactor" &&
-            scene != Opening.OpeningCutsceneManager.SceneName;
+            scene != Opening.OpeningCutsceneManager.SceneName && scene != EndingCreditExit.SceneName;
         public static void ResetForDemo()
         {
             if (Instance == null || IsRestoring || PortalSceneTransition.IsTransitioning) return;

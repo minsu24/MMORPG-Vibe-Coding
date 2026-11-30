@@ -13,6 +13,8 @@ public sealed partial class MON_SkullMonk : PersistentBossController
     [SerializeField, Min(.1f)] private float attackVerticalRange = 2f;
     [SerializeField, Min(.1f)] private float attackDownwardRange = 3.5f;
     [SerializeField, Min(0f)] private float attackCooldown = 1.8f;
+    [SerializeField] private AudioClip meleeStepSound;
+    [SerializeField] private AudioClip staffThrustSound;
     [Header("Pattern selection weights (0 disables a pattern)")]
     [SerializeField, Min(0)] private int meleeWeight = 35;
     [SerializeField, Min(0)] private int waveWeight = 20;
@@ -163,8 +165,9 @@ public sealed partial class MON_SkullMonk : PersistentBossController
     {
         if (!isAttacking || stepPlanted || isKnockback || !CanDealContactDamage) return;
         stepPlanted = true;
-        GiantAudioCue.Play(gameObject, "Audio/GiantFootstepSource", .12f);
-        GiantAudioCue.Play(gameObject, "Audio/GoblinSwing", .38f);
+        if (meleeStepSound != null) GiantAudioCue.Play(gameObject, meleeStepSound, .45f, startSeconds: .025f);
+        else GiantAudioCue.Play(gameObject, "Audio/GiantFootstepSource", .12f);
+        if (staffThrustSound == null) GiantAudioCue.Play(gameObject, "Audio/GoblinSwing", .38f);
     }
 
     // Fired exactly once at the fully extended staff frame, after the 60 ms drive.
@@ -172,6 +175,7 @@ public sealed partial class MON_SkullMonk : PersistentBossController
     {
         if (!isAttacking || emitted || isKnockback || !CanDealContactDamage || !HasLivingPlayer) return;
         emitted = true;
+        GiantAudioCue.Play(gameObject, staffThrustSound, .44f);
         ClearEffect();
         if (thrustEffectFrames != null && thrustEffectFrames.Length > 0)
         {
@@ -229,7 +233,10 @@ public sealed partial class MON_SkullMonk : PersistentBossController
     private void LateUpdate()
     {
         // All supplied monk art faces right; shared enemy locomotion expects left-facing art.
-        if (spriteRenderer != null) spriteRenderer.flipX = true;
+        if (spriteRenderer != null)
+            spriteRenderer.flipX = deathRunning && player != null
+                ? (transform.lossyScale.x > 0f) != (player.transform.position.x > transform.position.x)
+                : true;
         UpdateHitEffect();
         UpdateThrustEffect(Time.time - effectStarted);
         UpdateStaffRings();
@@ -271,11 +278,11 @@ public sealed partial class MON_SkullMonk : PersistentBossController
         FinishAttack();
         CancelGroundWaves();
         CancelStaffRings();
-        base.OnDefeated();
-        EasternFantasy.Quest.QuestManager.Instance?.AddProgress(defeatQuest);
+        if (!TryStartDeathSequence()) GrantDeathRewards();
     }
     protected override void OnDisable()
     {
+        RestoreDeathSequence();
         HideHitEffect();
         UnbindIntroDialogue();
         FinishAttack();

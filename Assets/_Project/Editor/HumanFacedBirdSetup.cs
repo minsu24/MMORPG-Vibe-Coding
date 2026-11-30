@@ -120,10 +120,19 @@ namespace EasternFantasy.Editor
 
         private static AnimationClip MakeClip(string action, string sheet, bool loop)
         {
+            var frames = Frames(sheet);
+            int originalFrameCount = frames.Length;
+            if (action == "Dead")
+            {
+                var continuation = Frames("HumanFacedBirdDeathContinuation");
+                if (continuation.Length != 3)
+                    throw new InvalidOperationException("Expected three human-faced bird death continuation sprites.");
+                frames = frames.Concat(continuation).ToArray();
+            }
+
             string path = AnimationFolder + "HumanFacedBird" + action + ".anim";
             var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
             if (clip == null) { clip = new AnimationClip(); AssetDatabase.CreateAsset(clip, path); }
-            var frames = Frames(sheet);
             clip.frameRate = 8f;
             AnimationUtility.SetObjectReferenceCurve(clip, EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite"),
                 frames.Select((sprite, i) => new ObjectReferenceKeyframe { time = i / 8f, value = sprite }).ToArray());
@@ -133,10 +142,35 @@ namespace EasternFantasy.Editor
             // Common enemy facing assumes left-facing art. Idle/death source art faces right.
             AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve("", typeof(SpriteRenderer), "m_FlipX"),
                 AnimationCurve.Constant(0f, settings.stopTime, action == "Idle" || action == "Dead" ? 1f : 0f));
-            AnimationUtility.SetAnimationEvents(clip, action == "Attack" ? new[] {
-                new AnimationEvent { time = 4f / 8f, functionName = "HumanFacedBirdClawHit" },
-                new AnimationEvent { time = settings.stopTime - .01f, functionName = "HumanFacedBirdAttackFinished" }
-            } : Array.Empty<AnimationEvent>());
+            var events = Array.Empty<AnimationEvent>();
+            if (action == "Attack")
+            {
+                events = new[] {
+                    new AnimationEvent { time = 4f / 8f, functionName = "HumanFacedBirdClawHit" },
+                    new AnimationEvent { time = settings.stopTime - .01f, functionName = "HumanFacedBirdAttackFinished" }
+                };
+            }
+            else if (action == "Walk")
+            {
+                var footstep = AssetDatabase.LoadAssetAtPath<AudioClip>(
+                    "Assets/_Project/Audio/SoundEffects/Footsteps/Grass_SoftStep.wav");
+                events = new[] {
+                    new AnimationEvent { time = 1f / 8f, functionName = nameof(MON_HumanFacedBird.HumanFacedBirdFootstep), objectReferenceParameter = footstep },
+                    new AnimationEvent { time = 4f / 8f, functionName = nameof(MON_HumanFacedBird.HumanFacedBirdFootstep), objectReferenceParameter = footstep }
+                };
+            }
+            else if (action == "Dead")
+            {
+                var impact = AssetDatabase.LoadAssetAtPath<AudioClip>(
+                    "Assets/_Project/Audio/SoundEffects/Impacts/Player_Death_BodyFall.wav");
+                // The second continuation pose is the first one with the torso on the ground.
+                events = new[] { new AnimationEvent {
+                    time = (originalFrameCount + 1) / 8f,
+                    functionName = nameof(MON_HumanFacedBird.PlayDeathGroundImpact),
+                    objectReferenceParameter = impact
+                } };
+            }
+            AnimationUtility.SetAnimationEvents(clip, events);
             EditorUtility.SetDirty(clip);
             return clip;
         }

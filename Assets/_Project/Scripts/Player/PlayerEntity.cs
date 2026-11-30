@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Collections;
@@ -112,7 +112,8 @@ namespace EasternFantasy.Player
             (advancementSystem != null ? advancementSystem.DefenseBonus : 0f));
         public float AttackPower => Attack_Power * (1f + (attackPotion != null ? attackPotion.UseAmount : 0f));
         public float DamageReduction => Mathf.Clamp(baseDamageReduction +
-            (activeDamageReduction + (reductionPotion != null ? reductionPotion.UseAmount : 0f)) * 100f, 0f, 100f);
+            (activeDamageReduction + (reductionPotion != null ? reductionPotion.UseAmount : 0f)
+                + (playerInventory != null ? playerInventory.EquippedDamageReduction : 0f)) * 100f, 0f, 100f);
         public float LifeStealRate => lifeStealRate;
         public float CriticalChance => criticalChance;
         public float CriticalDamageMultiplier => criticalDamageMultiplier;
@@ -122,6 +123,7 @@ namespace EasternFantasy.Player
         public bool IsCrowdControlImmune => playerController != null && playerController.IsDashing;
         public bool IsDamageImmune => isInvincible || IsCrowdControlImmune;
         public bool AdminInvulnerability { get; internal set; }
+        public bool AdminOnePunchEnabled { get; internal set; }
         public bool HasInfiniteMana { get; internal set; }
         // Attackers use accepted hits, rather than HP loss, to apply reactions.
         public uint HitReactionVersion { get; private set; }
@@ -498,6 +500,11 @@ namespace EasternFantasy.Player
             }
             isInvincible = false;
         }
+        public void ClearHitTransparency()
+        {
+            SetVisualAlpha(1f);
+        }
+
         private void SetVisualAlpha(float alpha)
         {
             foreach (SpriteRenderer renderer in spriteRenderers)

@@ -48,7 +48,7 @@ namespace EasternFantasy.UI
             titleText.text = $"{skill.DisplayName}   Lv. {level} / {skill.MaximumLevel}";
 
             string requirement = skillSystem.GetRequirementText(skill);
-            float cooldown = skill.GetCooldownSeconds(level);
+            float cooldown = skillSystem.GetCooldownSeconds(skill);
             string typeText = skill.ActivationType == SkillActivationType.Passive
                 ? "패시브"
                 : cooldown > 0f

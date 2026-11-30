@@ -9,6 +9,7 @@ public sealed class MountainJumpPad : MonoBehaviour
     [SerializeField, Min(.5f)] private float apexClearance = 2.2f;
     [SerializeField] private LineRenderer windRing;
     [SerializeField] private MeshRenderer lotusGlow;
+    [SerializeField] private AudioSource launchAudio;
     private BoxCollider2D surface;
     private float nextLaunchAt;
     private float effectAge = 1f;
@@ -45,6 +46,7 @@ public sealed class MountainJumpPad : MonoBehaviour
         }
         if (!onTop || !movement.LaunchFromPad(landingTarget.position, apexClearance)) return;
         nextLaunchAt = Time.time + .3f;
+        if (launchAudio != null && launchAudio.clip != null) launchAudio.Play();
         effectAge = 0f;
         if (windRing != null) windRing.enabled = true;
     }

@@ -1622,6 +1622,7 @@ MonoBehaviour:
   bgm: {fileID: 1728543398}
   narration: {fileID: 2106961558}
   sfx: {fileID: 1411498597}
+  nextSceneClip: {fileID: 8300000, guid: f35604d06ef44ee8b265acd689536642, type: 3}
 --- !u!328 &1279431839
 VideoPlayer:
   m_ObjectHideFlags: 0
@@ -2585,7 +2586,7 @@ AudioSource:
   m_PlayOnAwake: 0
   m_Volume: 0.28
   m_Pitch: 1
-  Loop: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0

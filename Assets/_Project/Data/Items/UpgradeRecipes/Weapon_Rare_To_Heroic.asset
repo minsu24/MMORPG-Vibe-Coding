@@ -15,7 +15,9 @@ MonoBehaviour:
   configured: 1
   equipmentKind: 0
   sourceGrade: 1
-  costYeopjeon: 5
+  costYeopjeon: 500
   materials:
   - item: {fileID: 11400000, guid: a8187da46ff350145b329f1397a40e7e, type: 2}
+    quantity: 30
+  - item: {fileID: 11400000, guid: 2185850b557929a47b263159fa1b3090, type: 2}
     quantity: 1

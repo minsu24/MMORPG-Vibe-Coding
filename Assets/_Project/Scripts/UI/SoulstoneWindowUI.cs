@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using EasternFantasy.Dialogue;
 using EasternFantasy.Player;
 using EasternFantasy.Saving;
@@ -103,6 +103,7 @@ namespace EasternFantasy.UI
 
         private void Update()
         {
+            if (SettingsMenuController.BlocksGameplayShortcuts) return;
             if (catalog == null || GameplayHudVisibility.IsMenuScene) return;
             if (stone == null) LocateStone();
             if (SoulstoneTutorialUI.IsRunning)

@@ -1,0 +1,754 @@
+fileFormatVersion: 2
+guid: b81351c46d608d64e82d085c6be75ac0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3656835375941627804
+    second: WillOWispVolleyIcon_0
+  - first:
+      213: 2749721662407176662
+    second: WillOWispVolleyIcon_1
+  - first:
+      213: 1597014107294079071
+    second: WillOWispVolleyIcon_2
+  - first:
+      213: 1498116006445373492
+    second: WillOWispVolleyIcon_3
+  - first:
+      213: 3258001363490850057
+    second: WillOWispVolleyIcon_4
+  - first:
+      213: 2064685281005517320
+    second: WillOWispVolleyIcon_5
+  - first:
+      213: 1979600855685791834
+    second: WillOWispVolleyIcon_6
+  - first:
+      213: -2111787279733432458
+    second: WillOWispVolleyIcon_7
+  - first:
+      213: -3786424444685491531
+    second: WillOWispVolleyIcon_8
+  - first:
+      213: -8366224953313333528
+    second: WillOWispVolleyIcon_9
+  - first:
+      213: 9179191953350437357
+    second: WillOWispVolleyIcon_10
+  - first:
+      213: 1264821357350908005
+    second: WillOWispVolleyIcon_11
+  - first:
+      213: -7016003389561711631
+    second: WillOWispVolleyIcon_12
+  - first:
+      213: -2330649658033897747
+    second: WillOWispVolleyIcon_13
+  - first:
+      213: 4424166945229643703
+    second: WillOWispVolleyIcon_14
+  - first:
+      213: -2777464800903200323
+    second: WillOWispVolleyIcon_15
+  - first:
+      213: 9046014225684363728
+    second: WillOWispVolleyIcon_16
+  - first:
+      213: -2683404229400431699
+    second: WillOWispVolleyIcon_17
+  - first:
+      213: -3593231475199363225
+    second: WillOWispVolleyIcon_18
+  - first:
+      213: 6958306401654691064
+    second: WillOWispVolleyIcon_19
+  - first:
+      213: -8231398344578076603
+    second: WillOWispVolleyIcon_20
+  - first:
+      213: -9107065260976481542
+    second: WillOWispVolleyIcon_21
+  - first:
+      213: -655183139944969444
+    second: WillOWispVolleyIcon_22
+  - first:
+      213: 4559146760262554808
+    second: WillOWispVolleyIcon_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1310
+        height: 1199
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9f25115660bfb230800000000000000
+      internalID: 3656835375941627804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1048
+        width: 147
+        height: 151
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1f9f68849f82620800000000000000
+      internalID: 2749721662407176662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_2
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 1172
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f581d868edbb92610800000000000000
+      internalID: 1597014107294079071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_3
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 1174
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 438d08c02906ac410800000000000000
+      internalID: 1498116006445373492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_4
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 1182
+        width: 29
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9054c9c7afeb63d20800000000000000
+      internalID: 3258001363490850057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_5
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 1187
+        width: 29
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80abf4be25c37ac10800000000000000
+      internalID: 2064685281005517320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_6
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 1180
+        width: 63
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5006386d74f87b10800000000000000
+      internalID: 1979600855685791834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_7
+      rect:
+        serializedVersion: 2
+        x: 1237
+        y: 1190
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67fdc4668ac61b2e0800000000000000
+      internalID: -2111787279733432458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_8
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 1163
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b26aa5670be37bc0800000000000000
+      internalID: -3786424444685491531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_9
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 1172
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eeefba2bb235eb80800000000000000
+      internalID: -8366224953313333528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_10
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 1163
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de9a398b27a036f70800000000000000
+      internalID: 9179191953350437357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_11
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 1027
+        width: 135
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5607a3db25c8d8110800000000000000
+      internalID: 1264821357350908005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1060
+        width: 6
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f3dc3ee61622ae90800000000000000
+      internalID: -7016003389561711631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_13
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 300
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deef00dfb7ed7afd0800000000000000
+      internalID: -2330649658033897747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 5
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bf107d756cc56d30800000000000000
+      internalID: 4424166945229643703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_15
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 188
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db1830eaa767479d0800000000000000
+      internalID: -2777464800903200323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_16
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 181
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d9fb0ba206e98d70800000000000000
+      internalID: 9046014225684363728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_17
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 17
+        width: 137
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da37ec51212a2cad0800000000000000
+      internalID: -2683404229400431699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_18
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 133
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7673df4d207422ec0800000000000000
+      internalID: -3593231475199363225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_19
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 129
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f454fc3eced09060800000000000000
+      internalID: 6958306401654691064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_20
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 86
+        width: 45
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5407fa241d234cd80800000000000000
+      internalID: -8231398344578076603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_21
+      rect:
+        serializedVersion: 2
+        x: 1098
+        y: 29
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afa523d75643d9180800000000000000
+      internalID: -9107065260976481542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_22
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 41
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1b41c0d76258e6f0800000000000000
+      internalID: -655183139944969444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WillOWispVolleyIcon_23
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 43
+        width: 43
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b49254b2d7554f30800000000000000
+      internalID: 4559146760262554808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      WillOWispVolleyIcon_0: 3656835375941627804
+      WillOWispVolleyIcon_1: 2749721662407176662
+      WillOWispVolleyIcon_10: 9179191953350437357
+      WillOWispVolleyIcon_11: 1264821357350908005
+      WillOWispVolleyIcon_12: -7016003389561711631
+      WillOWispVolleyIcon_13: -2330649658033897747
+      WillOWispVolleyIcon_14: 4424166945229643703
+      WillOWispVolleyIcon_15: -2777464800903200323
+      WillOWispVolleyIcon_16: 9046014225684363728
+      WillOWispVolleyIcon_17: -2683404229400431699
+      WillOWispVolleyIcon_18: -3593231475199363225
+      WillOWispVolleyIcon_19: 6958306401654691064
+      WillOWispVolleyIcon_2: 1597014107294079071
+      WillOWispVolleyIcon_20: -8231398344578076603
+      WillOWispVolleyIcon_21: -9107065260976481542
+      WillOWispVolleyIcon_22: -655183139944969444
+      WillOWispVolleyIcon_23: 4559146760262554808
+      WillOWispVolleyIcon_3: 1498116006445373492
+      WillOWispVolleyIcon_4: 3258001363490850057
+      WillOWispVolleyIcon_5: 2064685281005517320
+      WillOWispVolleyIcon_6: 1979600855685791834
+      WillOWispVolleyIcon_7: -2111787279733432458
+      WillOWispVolleyIcon_8: -3786424444685491531
+      WillOWispVolleyIcon_9: -8366224953313333528
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

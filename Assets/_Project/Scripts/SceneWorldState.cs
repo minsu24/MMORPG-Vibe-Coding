@@ -40,7 +40,8 @@ public sealed partial class SceneWorldState : MonoBehaviour
     public sealed class SpawnerState
     {
         public float RemainingDelay;
-        public readonly List<EnemyState> Monsters = new List<EnemyState>();
+        // Empty entries keep surviving monsters tied to their original spawn slots.
+        public readonly List<EnemyState> MonstersBySlot = new List<EnemyState>();
     }
 
     private sealed class MapState

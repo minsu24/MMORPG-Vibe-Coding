@@ -1,4 +1,4 @@
-﻿using EasternFantasy.Skill;
+using EasternFantasy.Skill;
 using EasternFantasy.Player;
 using TMPro;
 using UnityEngine;
@@ -160,8 +160,8 @@ namespace EasternFantasy.UI
             if (cooldownFill != null)
             {
                 cooldownFill.enabled = remaining > 0.05f && skill != null;
-                cooldownFill.fillAmount = skill != null && skill.CooldownSeconds > 0f
-                    ? Mathf.Clamp01(remaining / skill.CooldownSeconds) : 0f;
+                float cooldown = skillSystem != null ? skillSystem.GetCooldownSeconds(skill) : 0f;
+                cooldownFill.fillAmount = cooldown > 0f ? Mathf.Clamp01(remaining / cooldown) : 0f;
             }
             if (hovered)
                 RefreshHint();

@@ -240,13 +240,13 @@ MonoBehaviour:
   patrolMinWait: 1.3
   patrolMaxWait: 2.5
   patrolMinSpeedFactor: 0.7
-  _reward_EXP: 200
+  _reward_EXP: 600
   _rewardYeopjeon: 5
   currencyPickupPrefab: {fileID: 2418306721129126886, guid: 829c1feb6fac8ac4797d80cee72e4053, type: 3}
   _playerLayer:
     serializedVersion: 2
     m_Bits: 64
-  hitFlashMaterial: {fileID: 2100000, guid: d9c05dfd99bd6004291d1d4a8dc904bb, type: 2}
+  hitFlashMaterial: {fileID: 2100000, guid: e0f5745fcf074f9f9060799a2db79ae8, type: 2}
   hitFlashDuration: 0.08
   horizontalKnockbackPower: 2
   verticalKnockbackPower: 1

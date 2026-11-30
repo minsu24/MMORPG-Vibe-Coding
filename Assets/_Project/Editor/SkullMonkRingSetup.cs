@@ -14,6 +14,23 @@ namespace EasternFantasy.Editor
     {
         public const string Art=SkullMonkWaveSetup.Art;
         public const string Anim=SkullMonkWaveSetup.Anim;
+        private const int FlightSheetHeight = 724;
+        private const int FlightSheetWidth = 2172;
+        private const int FlightTop = 184;
+        private const int FlightBottom = 524;
+
+        // Cut along the gaps between the painted trails. Coordinates are measured from the top of the PNG.
+        private static readonly Vector2[][] FlightSeams =
+        {
+            new Vector2[] { new(373, 184), new(371, 196), new(136, 500), new(124, 524) },
+            new Vector2[] { new(631, 184), new(629, 196), new(394, 500), new(382, 524) },
+            new Vector2[] { new(891, 184), new(889, 196), new(829, 274), new(804, 298), new(793, 320), new(642, 516), new(642, 524) },
+            new Vector2[] { new(1179, 184), new(1177, 196), new(1107, 286), new(1098, 290), new(1086, 314), new(1046, 354), new(1023, 396), new(930, 516), new(930, 524) },
+            new Vector2[] { new(1461, 184), new(1459, 196), new(1224, 500), new(1212, 524) },
+            new Vector2[] { new(1728, 184), new(1726, 196), new(1644, 302), new(1643, 316), new(1631, 326), new(1627, 352), new(1610, 388), new(1593, 402), new(1573, 410), new(1547, 428), new(1479, 516), new(1479, 524) },
+            new Vector2[] { new(2007, 184), new(2005, 196), new(1900, 332), new(1899, 378), new(1892, 398), new(1884, 402), new(1880, 414), new(1856, 438), new(1804, 456), new(1758, 516), new(1758, 524) },
+        };
+
         public static void Apply()
         {
             if(Application.isPlaying)throw new InvalidOperationException("Stop Play Mode first.");
@@ -40,11 +57,7 @@ namespace EasternFantasy.Editor
             float[] cy={362,363,363,364,365,365,365,369};
             SkullMonkMeleeSetup.Slice(Art+"SkullMonkRingSpin.png",spinCells,400,
                 spinCells.Select((r,i)=>new Vector2(cx[i]/r.width,(724-cy[i]-r.y)/r.height)).ToArray());
-            var flyCells=cells.Select(r=>new Rect(r.x,200,r.width,340)).ToArray();
-            float[] fx={125,108,97,86,129,107,119,124};
-            float[] fy={365,359,353,346,325,336,349,353};
-            SkullMonkMeleeSetup.Slice(Art+"SkullMonkRingFlight.png",flyCells,300,
-                flyCells.Select((r,i)=>new Vector2(fx[i]/r.width,(724-fy[i]-r.y)/r.height)).ToArray());
+            SliceFlight();
             var charge=Frames("SkullMonkRingCharge.png");var gesture=Frames("SkullMonkRingGesture.png");
             MakeClip("SkullMonkRingCharge",charge,new[]{0,1,2,3,4,5,6,7},new[]{0f,.16f,.32f,.48f,.64f,.8f,.96f,1.12f},1.32f,false,
                 new AnimationEvent{time=1.31f,functionName="SkullMonkRingChargeFinished"});
@@ -75,6 +88,59 @@ namespace EasternFantasy.Editor
             EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
             Debug.Log("Four-ring pattern configured; gesture frame 4 excluded.");
         }
+        private static void SliceFlight()
+        {
+            string path = Art + "SkullMonkRingFlight.png";
+            int[] pivotX = { 125, 380, 640, 900, 1215, 1465, 1748, 2024 };
+            int[] pivotY = { 365, 359, 353, 346, 325, 336, 349, 353 };
+            var boundaries = new[] { FlightSheetEdge(0) }
+                .Concat(FlightSeams)
+                .Append(FlightSheetEdge(FlightSheetWidth))
+                .ToArray();
+            var cells = new Rect[pivotX.Length];
+            var pivots = new Vector2[pivotX.Length];
+            var masks = new Vector2[pivotX.Length][];
+            for (int i = 0; i < cells.Length; i++)
+            {
+                Vector2[] left = boundaries[i], right = boundaries[i + 1];
+                float xMin = left.Min(point => point.x);
+                float xMax = right.Max(point => point.x);
+                Rect cell = Rect.MinMaxRect(xMin, FlightSheetHeight - FlightBottom,
+                    xMax, FlightSheetHeight - FlightTop);
+                cells[i] = cell;
+                pivots[i] = new Vector2(
+                    (pivotX[i] - cell.xMin) / cell.width,
+                    (FlightSheetHeight - pivotY[i] - cell.yMin) / cell.height);
+                masks[i] = left.Concat(right.Reverse())
+                    .Select(point => new Vector2(point.x, FlightSheetHeight - point.y) - cell.center)
+                    .ToArray();
+            }
+
+            SkullMonkMeleeSetup.Slice(path, cells, 300f, pivots);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            var factory = new SpriteDataProviderFactories();
+            factory.Init();
+            var provider = factory.GetSpriteEditorDataProviderFromObject(importer);
+            provider.InitSpriteEditorDataProvider();
+            var outlines = provider.GetDataProvider<ISpriteOutlineDataProvider>();
+            var rects = provider.GetSpriteRects().OrderBy(rect => rect.name).ToArray();
+            for (int i = 0; i < rects.Length; i++)
+                outlines.SetOutlines(rects[i].spriteID, new List<Vector2[]> { masks[i] });
+
+            var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            settings.spriteMeshType = SpriteMeshType.Tight;
+            importer.SetTextureSettings(settings);
+            provider.Apply();
+            importer.SaveAndReimport();
+        }
+
+        private static Vector2[] FlightSheetEdge(int x) => new[]
+        {
+            new Vector2(x, FlightTop),
+            new Vector2(x, FlightBottom),
+        };
+
         static void Assign(SerializedObject obj,string field,Sprite[] frames)
         {
             var property=obj.FindProperty(field);property.arraySize=frames.Length;

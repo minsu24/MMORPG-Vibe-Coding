@@ -15,6 +15,13 @@ public sealed class MON_WildCat : EnemyController
     [SerializeField, Min(.1f)] private float jumpSpeed = 5.3f;
     [SerializeField, Min(0f)] private float attackCooldown = 1.3f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip moveSound;
+    [SerializeField] private AudioClip windupSound;
+    [SerializeField] private AudioClip dashSound;
+    [SerializeField] private AudioClip landingSound;
+    [SerializeField] private AudioClip deathSound;
+
     private enum AttackPhase { None, Crouch, Airborne, Landing, Rest }
 
     private readonly RaycastHit2D[] groundHits = new RaycastHit2D[8];
@@ -58,6 +65,7 @@ public sealed class MON_WildCat : EnemyController
         isAttacking = true;
         StopHorizontalMovement();
         animator.Play(AttackState, 0, 0f);
+        EnemyAttackAudio.PlayAt(gameObject, windupSound, .42f);
     }
 
     // The first airborne sprite launches the body.
@@ -74,6 +82,7 @@ public sealed class MON_WildCat : EnemyController
 
         phase = AttackPhase.Airborne;
         rb.linearVelocity = new Vector2(pounceDirection * pounceSpeed, jumpSpeed);
+        EnemyAttackAudio.PlayAt(gameObject, dashSound, .48f);
     }
 
     protected override void AttackFixedUpdate()
@@ -85,6 +94,7 @@ public sealed class MON_WildCat : EnemyController
 
             phase = AttackPhase.Landing;
             animator.Play(LandingState, 0, 0f);
+            EnemyAttackAudio.PlayAt(gameObject, landingSound, .45f);
         }
 
         StopHorizontalMovement();
@@ -99,6 +109,14 @@ public sealed class MON_WildCat : EnemyController
     {
         if (phase == AttackPhase.Landing && HP > 0f)
             ReturnToIdle();
+    }
+
+    public void WildCatFootstep()
+    {
+        if (HP <= 0f || isAttacking || isKnockback || Mathf.Abs(rb.linearVelocity.x) <= .05f || !HasGround())
+            return;
+
+        EnemyAttackAudio.PlayAt(gameObject, moveSound, .4f);
     }
 
     private void ReturnToIdle()
@@ -159,6 +177,7 @@ public sealed class MON_WildCat : EnemyController
 
     protected override void OnDefeated()
     {
+        EnemyDeathAudio.PlayFor(this, deathSound, .45f, .9f);
         base.OnDefeated();
         AnyDefeated?.Invoke(this);
     }

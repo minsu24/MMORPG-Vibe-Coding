@@ -79,6 +79,7 @@ namespace EasternFantasy.EditorTools
                 var actor = root.AddComponent<PetCompanionActor>();
                 var data = new SerializedObject(actor);
                 data.FindProperty("activeSkill").objectReferenceValue = skill;
+                data.FindProperty("skillDamageMultiplier").floatValue = 8f;
                 data.FindProperty("visual").objectReferenceValue = renderer;
                 data.FindProperty("animator").objectReferenceValue = animator;
                 data.FindProperty("summonItem").objectReferenceValue = AssetDatabase.LoadAssetAtPath<ItemDefinition>("Assets/_Project/Data/Items/SoulOfGoblin.asset");
@@ -124,8 +125,8 @@ namespace EasternFantasy.EditorTools
             data.FindProperty("skillId").stringValue = "goblin_giant_strike";
             data.FindProperty("companionId").stringValue = "goblin";
             data.FindProperty("displayName").stringValue = "도깨비 거대 방망이";
-            data.FindProperty("shortDescription").stringValue = "전투 대상에게 도깨비 공격력의 500% 피해";
-            data.FindProperty("detailedDescription").stringValue = "장착한 도깨비가 전투 중인 적에게 다가가 거대화한 뒤 방망이를 휘두릅니다. 타격 순간 도깨비 공격력의 500% 피해를 한 번 입히고 원래 크기로 돌아옵니다.\n재사용 대기: 15초 · 자원 소모 없음";
+            data.FindProperty("shortDescription").stringValue = "전투 대상에게 도깨비 공격력의 800% 피해";
+            data.FindProperty("detailedDescription").stringValue = "장착한 도깨비가 전투 중인 적에게 다가가 거대화한 뒤 방망이를 휘두릅니다. 타격 순간 도깨비 공격력의 800% 피해를 한 번 입히고 원래 크기로 돌아옵니다.\n재사용 대기: 15초 · 자원 소모 없음";
             data.FindProperty("activationType").enumValueIndex = (int)SkillActivationType.Active;
             data.FindProperty("maximumLevel").intValue = 1;
             data.FindProperty("cooldownSeconds").floatValue = 15f;

@@ -6,6 +6,7 @@ public sealed partial class MON_SkullMonk
     [SerializeField] private Sprite[] giantStaffFallFrames;
     [SerializeField] private Sprite[] giantStaffImpactFrames;
     [SerializeField] private Sprite giantStaffHighResolutionSprite;
+    [SerializeField] private AudioClip giantStaffRiseSound, giantStaffDescentSound, giantStaffImpactSound, giantStaffRegenerateSound;
     [SerializeField, Min(.1f)] private float giantStaffImpactHeight = 2.4f;
     [SerializeField, Min(5f)] private float giantStaffCooldown = 24f;
     [SerializeField, Min(1f)] private float giantStaffWarningSeconds = 2.5f;
@@ -16,6 +17,7 @@ public sealed partial class MON_SkullMonk
     private GiantStaffStage giantStaffStage;
     private float giantStaffAge, nextGiantStaffAt;
     private SkullMonkGiantStaff giantStaff;
+    private GiantAudioCue giantStaffRegenerateCue;
     private readonly System.Collections.Generic.List<Collider2D> giantStaffIgnoredColliders = new System.Collections.Generic.List<Collider2D>();
     public bool IsGiantStaffAttacking => giantStaffStage != GiantStaffStage.None;
     public const float GiantStaffReleaseTime = .50f;
@@ -61,7 +63,7 @@ public sealed partial class MON_SkullMonk
         giantStaff = SkullMonkGiantStaff.Create(this, ground, width, warning,
             _playerLayer, giantStaffFallFrames, giantStaffImpactFrames, spriteRenderer,
             (Vector2)transform.position + new Vector2(direction * 1.1f, 1.7f), giantStaffHighResolutionSprite,
-            giantStaffImpactHeight, giantStaffGroundVisualOffset);
+            giantStaffImpactHeight, giantStaffGroundVisualOffset, giantStaffRiseSound, giantStaffImpactSound, giantStaffDescentSound);
         endsAt = Time.time + warning + SkullMonkGiantStaff.ImpactLifetime + 4f;
     }
 
@@ -92,6 +94,7 @@ public sealed partial class MON_SkullMonk
         {
             giantStaffStage = GiantStaffStage.Regenerating;
             animator.Play("SkullMonkStaffRegenerate", 0, 0f);
+            giantStaffRegenerateCue = GiantAudioCue.Play(gameObject, giantStaffRegenerateSound, .6f, useDistanceFalloff: false);
         }
     }
 
@@ -99,6 +102,8 @@ public sealed partial class MON_SkullMonk
     {
         if (!IsGiantStaffAttacking) return;
         if (giantStaff != null) giantStaff.Cancel();
+        if (giantStaffRegenerateCue != null) giantStaffRegenerateCue.Stop();
+        giantStaffRegenerateCue = null;
         foreach (var collider in giantStaffIgnoredColliders)
             if (capsuleCollider2D != null && collider != null) Physics2D.IgnoreCollision(capsuleCollider2D, collider, false);
         giantStaffIgnoredColliders.Clear();

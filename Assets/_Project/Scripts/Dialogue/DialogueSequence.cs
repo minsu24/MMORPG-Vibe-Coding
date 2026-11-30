@@ -32,9 +32,18 @@ namespace EasternFantasy.Dialogue
             Array.Empty<ClassDialogueText>();
         [Tooltip("Optional text that takes priority over class overrides after first advancement.")]
         [SerializeField, TextArea(2, 6)] private string firstAdvancementText;
+        [Tooltip("Optional voice recording for the default line text.")]
+        [SerializeField] private AudioClip voiceClip;
+        [SerializeField] private AudioClip soundCue;
+        [SerializeField, Min(0f)] private float soundCueDelay;
+        [SerializeField, Range(0f, 1f)] private float soundCueVolume = 0.35f;
 
         public DialogueSpeakerSide Speaker => speaker;
         public string Text => text;
+        public AudioClip VoiceClip => voiceClip;
+        public AudioClip SoundCue => soundCue;
+        public float SoundCueDelay => soundCueDelay;
+        public float SoundCueVolume => soundCueVolume;
 
         public string GetText(CharacterClassId? characterClass,
             AdvancementRank advancementRank = AdvancementRank.Base)
@@ -68,6 +77,8 @@ namespace EasternFantasy.Dialogue
 
         [Header("Lines are played from top to bottom")]
         [SerializeField] private DialogueLine[] lines = Array.Empty<DialogueLine>();
+        [Tooltip("Use the dialogue UI typing speed even when a line has voice audio.")]
+        [SerializeField] private bool useDefaultTypingSpeedForVoice;
 
         [Tooltip("Experience granted once per game session, after the final line is completed.")]
         [SerializeField, Min(0)] private int completionExperience;
@@ -76,6 +87,7 @@ namespace EasternFantasy.Dialogue
         public DialogueCharacter PlayerCharacter => playerCharacter;
         public DialogueCharacter PartnerCharacter => partnerCharacter;
         public DialogueLine[] Lines => lines;
+        public bool UseDefaultTypingSpeedForVoice => useDefaultTypingSpeedForVoice;
         public bool HasLines => lines != null && lines.Length > 0;
     }
 }

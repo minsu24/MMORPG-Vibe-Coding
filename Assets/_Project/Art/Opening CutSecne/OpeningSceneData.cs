@@ -50,6 +50,10 @@ namespace EasternFantasy.Opening
         [Header("배경음과 효과음")]
         public bool keepBgm = true;
         public AudioClip newBgm;
+        [Range(0f, 1f)] public float newBgmVolume = 0.28f;
+        public AudioClip entrySfx;
+        public AudioClip transitionSfx;
+        [Min(0f)] public float transitionSfxAt;
         public bool enableSfx;
         public AudioClip sfx;
         [Min(0f)] public float sfxAt;

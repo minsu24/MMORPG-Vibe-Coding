@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using EasternFantasy.Dialogue;
 using EasternFantasy.Player;
 using EasternFantasy.Saving;
@@ -75,6 +75,7 @@ namespace EasternFantasy.UI
         }
         private void Update()
         {
+            if (SettingsMenuController.BlocksGameplayShortcuts) return;
             if (!running) return;
             if (input == null || input.GetComponent<PlayerEntity>()?.IsDead == true || SaveGameService.IsRestoring
                 || (DialogueManager.Instance != null && DialogueManager.Instance.IsDialogueActive)) { Cancel(); return; }

@@ -7,12 +7,14 @@ public sealed partial class MON_SkullMonk
     [Header("Distant melee approach")]
     [SerializeField, Min(1f)] private float dashMaxRange = 14f;
     [SerializeField, Min(.5f)] private float dashStopDistance = 2.8f;
+    [SerializeField] private AudioClip dashSound;
     private const float DashWindup = .10f;
     private const float DashTravelTime = .26f;
     private const float DashStrikeTime = .48f;
     private readonly RaycastHit2D[] dashHits = new RaycastHit2D[16];
     private float dashAge, dashDirection, dashDestinationX, dashSpeed;
     private bool dashArrived;
+    private bool dashSoundPlayed;
     private bool lastApproachFront;
     private int repeatedApproaches;
     private readonly List<Collider2D> dashIgnoredPlayerColliders = new List<Collider2D>();
@@ -84,6 +86,7 @@ public sealed partial class MON_SkullMonk
         dashDirection = Mathf.Sign(destination - rb.position.x);
         dashSpeed = Mathf.Abs(dashDestinationX - rb.position.x) / DashTravelTime;
         dashAge = 0f; dashArrived = false; IsDashing = true;
+        dashSoundPlayed = false;
         isAttacking = true; emitted = true; stepPlanted = false;
         attackDirection = dashDirection;
         var scale = transform.localScale; scale.x = -Mathf.Abs(scale.x) * dashDirection;
@@ -146,6 +149,11 @@ public sealed partial class MON_SkullMonk
                 return;
             }
             dashArrived = true;
+        }
+        if (!dashSoundPlayed && step > 0f)
+        {
+            dashSoundPlayed = true;
+            GiantAudioCue.Play(gameObject, dashSound, .62f, startSeconds: .64f);
         }
         rb.linearVelocity = new Vector2(dashDirection * step / Time.fixedDeltaTime, rb.linearVelocity.y);
     }

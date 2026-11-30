@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using DG.Tweening;
 using System.Collections.Generic;
 using EasternFantasy.CharacterSelection;
@@ -210,6 +210,7 @@ namespace EasternFantasy.UI
         }
         private void Update()
         {
+            if (SettingsMenuController.BlocksGameplayShortcuts) return;
             if (!IsOpen) return;
             if (committing) { TickUpgradePresentation(Time.unscaledDeltaTime); return; }
             if (IsTutorialRunning) { if (Keyboard.current?.spaceKey.wasPressedThisFrame == true) tutorial.Advance(); return; }
@@ -360,22 +361,31 @@ namespace EasternFantasy.UI
             ItemGradeVisual.CenterInUpgradeFrame(targetIcon, targetIcon.transform.parent.GetComponent<Image>());
             targetText.text = target != null ? target.GradedDisplayName : "승급 대상 장비";
             targetText.color = target != null ? target.GradeColor : Color.white;
+            const string armorCapLabel = "1장 승급 상한";
+            bool isArmor = target != null && target.Category == ItemCategory.Equipment &&
+                EquipmentUpgradeRecipe.IsArmorSlot(target.EquipmentSlot);
             nextGradeText.text = target == null ? "장비를 클릭하거나 상단 칸으로 끌어 놓으세요." :
+                isArmor && target.Grade >= ItemGrade.Rare ? armorCapLabel :
                 target.Grade == ItemGrade.Mythic ? "최고 등급" :
                 configError ?? (currentRecipe == null ? "승급 조건 없음" :
-                    target.GradeName + " → " + ItemGradeUtility.GetName(currentRecipe.TargetGrade));
+                    target.GradeName + " → " + ItemGradeUtility.GetName(currentRecipe.TargetGrade) +
+                    (isArmor && currentRecipe.TargetGrade == ItemGrade.Rare ? " · " + armorCapLabel : ""));
             for (int i = 0; i < materialFrames.Length; i++)
             {
-                bool used = i < requirements.Count;
-                bool filled = used && insertedMaterials.Contains(requirements[i].Key) && inventory.GetMaterialQuantity(requirements[i].Key) > 0;
-                bool enough = filled && inventory.GetMaterialQuantity(requirements[i].Key) >= requirements[i].Value;
+                var material = i < requirements.Count ? requirements[i].Key : null;
+                int quantity = material != null && insertedMaterials.Contains(material) ? inventory.GetMaterialQuantity(material) : 0;
+                bool filled = quantity > 0;
+                bool enough = filled && quantity >= requirements[i].Value;
                 materialFrames[i].sprite = enough ? readyMaterialFrame : filled ? filledMaterialFrame : emptyMaterialFrame;
                 ItemGradeVisual.CenterInUpgradeFrame(materialIcons[i], materialFrames[i]);
-                materialIcons[i].enabled = used;
-                materialIcons[i].sprite = used ? requirements[i].Key.Icon : null;
+                materialIcons[i].enabled = material != null;
+                materialIcons[i].sprite = material != null ? material.Icon : null;
                 materialIcons[i].color = new Color(1, 1, 1, filled ? 1f : .2f);
-                materialTexts[i].text = used ? requirements[i].Key.DisplayName + "\n" +
-                    (filled ? inventory.GetMaterialQuantity(requirements[i].Key) : 0) + " / " + requirements[i].Value : "재료 없음";
+                materialTexts[i].text = material != null
+                    ? $"{material.DisplayName} · {quantity} / {requirements[i].Value}"
+                    : "재료 없음";
+                if (material != null && !string.IsNullOrWhiteSpace(material.AcquisitionSource))
+                    materialTexts[i].text += $"\n<size=15>획득처: {material.AcquisitionSource}</size>";
                 materialTexts[i].color = enough ? new Color(.7f, .95f, .7f) : Color.white;
             }
             bool configured = currentRecipe != null && currentRecipe.TryGetRequirements(out _, out _);

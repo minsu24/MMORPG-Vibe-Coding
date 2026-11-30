@@ -16,7 +16,7 @@ namespace EasternFantasy.UI
             {
                 string scene = SceneManager.GetActiveScene().name;
                 return scene == "MainScreen" || scene == "ChooseCharactor" || scene == "ChooseCharacter" ||
-                       scene == Opening.OpeningCutsceneManager.SceneName;
+                       scene == Opening.OpeningCutsceneManager.SceneName || scene == EndingCreditExit.SceneName;
             }
         }
         public static void Attach(GameObject root)

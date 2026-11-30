@@ -27,11 +27,12 @@ namespace EasternFantasy.UI
             public Stage State;
             public bool Visible;
         }
-        // Destination metadata lives on quests so map markers do not depend on loaded NPC scenes.
+        // The configured route includes main and temple story quests, regardless of their journal category.
+        // Destination metadata keeps markers independent of loaded NPC scenes.
         public static bool TryGetMarker(QuestDefinition quest,QuestManager manager,out Stage stage,out string scene)
         {
             stage=Stage.None;scene=null;
-            if(quest==null || quest.Type!=QuestType.Main || manager==null)return false;
+            if(quest==null || manager==null)return false;
             var progress=manager.FindProgress(quest);
             if(progress==null)
             {

@@ -42,6 +42,7 @@ namespace EasternFantasy.Player
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            if (scene.name == EasternFantasy.UI.EndingCreditExit.SceneName) return;
             string targetName = MapTransferData.TargetSpawnPointName;
             if (string.IsNullOrWhiteSpace(targetName))
             {

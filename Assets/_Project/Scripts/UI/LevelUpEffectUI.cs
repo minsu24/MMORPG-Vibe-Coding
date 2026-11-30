@@ -17,7 +17,7 @@ namespace EasternFantasy.UI
         [SerializeField] private CanvasGroup effectGroup;
         [SerializeField] private Image effectImage;
         [SerializeField] private AudioClip levelUpSound;
-        [SerializeField, Range(0f, 1f)] private float soundVolume = 0.65f;
+        [SerializeField, Range(0f, 1f)] private float soundVolume = 0.5525f;
 
         [Header("Timing (uses unscaled time)")]
         [SerializeField, Min(0.01f)] private float flashInDuration = 0.08f;

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using EasternFantasy.Player;
 using UnityEngine;
@@ -110,7 +110,7 @@ namespace EasternFantasy.Skill
             {
                 return false;
             }
-            cooldownEnds[skill] = Time.time + skill.GetCooldownSeconds(skills.GetSkillLevel(skill));
+            cooldownEnds[skill] = Time.time + skills.GetCooldownSeconds(skill);
             return true;
         }
 

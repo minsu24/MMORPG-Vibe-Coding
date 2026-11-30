@@ -1,4 +1,5 @@
 ﻿using EasternFantasy.Player;
+using EasternFantasy.Dialogue;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using EasternFantasy.Quest;
@@ -8,6 +9,7 @@ public sealed class PortalManager : MonoBehaviour
 {
     [SerializeField] private string sceneName;
     [SerializeField] private string targetPointName;
+    [SerializeField] private bool arriveWithoutSpawnPoint;
 
     [SerializeField] private bool startsLocked;
     [SerializeField] private bool requiresToadNecklace;
@@ -15,6 +17,10 @@ public sealed class PortalManager : MonoBehaviour
     [SerializeField] private QuestDefinition requiredCompletedQuest;
     [SerializeField] private QuestDefinition gateDuringQuest;
     [SerializeField] private string questBlockedMessage;
+    [SerializeField] private bool hideUntilQuestReported;
+    private SpriteRenderer portalVisual;
+    private Collider2D portalTrigger;
+    private bool revealed;
     private bool isLocked;
     private bool NecklaceBlocked => requiresToadNecklace &&
         (EasternFantasy.Quest.ToadHuntQuestController.Instance == null ||
@@ -34,13 +40,25 @@ public sealed class PortalManager : MonoBehaviour
     }
     public bool IsLocked => isLocked || NecklaceBlocked || QuestBlocked;
     public void SetLocked(bool locked) => isLocked = locked;
-    private void Awake() => isLocked = startsLocked;
+    private void Awake()
+    {
+        isLocked = startsLocked;
+        if (!hideUntilQuestReported) return;
+        portalVisual = GetComponent<SpriteRenderer>();
+        portalTrigger = GetComponent<Collider2D>();
+        RefreshAppearance();
+    }
 
     private PlayerMovement2D playerInPortal;
     private bool isLoadingScene;
 
     private void Update()
     {
+        if (hideUntilQuestReported)
+        {
+            RefreshAppearance();
+            if (!revealed) return;
+        }
         if (EasternFantasy.UI.SoulstoneWindowUI.IsOpen || EasternFantasy.UI.SoulstoneTutorialUI.IsRunning) return;
         if (EasternFantasy.Dungeon.DungeonRunController.Instance != null
             && EasternFantasy.Dungeon.DungeonRunController.Instance.IsExitPromptOpen) return;
@@ -78,7 +96,7 @@ public sealed class PortalManager : MonoBehaviour
             return;
         }
 
-        if (string.IsNullOrWhiteSpace(targetPointName))
+        if (!arriveWithoutSpawnPoint && string.IsNullOrWhiteSpace(targetPointName))
         {
             Debug.LogError($"Portal '{name}' has no target portal name.", this);
             return;
@@ -87,8 +105,16 @@ public sealed class PortalManager : MonoBehaviour
         if (!playerInPortal.TryGetComponent<PlayerLocationSetter>(out _))
             playerInPortal.gameObject.AddComponent<PlayerLocationSetter>();
 
-        isLoadingScene = PortalSceneTransition.TryLoad(sceneName, targetPointName,
+        isLoadingScene = PortalSceneTransition.TryLoad(sceneName, arriveWithoutSpawnPoint ? null : targetPointName,
             success => { if (this != null) isLoadingScene = false; }, playPortalAudio: true);
+    }
+
+    private void RefreshAppearance()
+    {
+        revealed = !IsLocked && (revealed || DialogueManager.Instance?.IsDialogueActive != true);
+        if (portalVisual != null) portalVisual.enabled = revealed;
+        portalTrigger.enabled = revealed;
+        if (!revealed) playerInPortal = null;
     }
 
     private void OnTriggerEnter2D(Collider2D other)

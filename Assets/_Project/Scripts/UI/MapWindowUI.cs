@@ -1,4 +1,4 @@
-﻿using EasternFantasy.Dialogue;
+using EasternFantasy.Dialogue;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -101,6 +101,7 @@ namespace EasternFantasy.UI
 
         private void Update()
         {
+            if (SettingsMenuController.BlocksGameplayShortcuts) return;
             if (SoulstoneWindowUI.IsOpen || SoulstoneTutorialUI.IsRunning) return;
             if (MapTutorialUI.IsRunning) return;
             var keyboard = Keyboard.current;

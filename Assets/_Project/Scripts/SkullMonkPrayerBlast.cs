@@ -7,6 +7,7 @@ public sealed class SkullMonkPrayerBlast : MonoBehaviour
     private MON_SkullMonk owner;
     private SpriteRenderer visual;
     private Sprite[] explosion, dissolve;
+    private AudioClip eruptionSound;
     private Vector2 explosionReferenceSize, dissolveReferenceSize;
     private LineRenderer warningRing;
     private Material ringMaterial;
@@ -21,7 +22,8 @@ public sealed class SkullMonkPrayerBlast : MonoBehaviour
     public float ExplosionHeight => height;
 
     public static SkullMonkPrayerBlast Create(MON_SkullMonk owner, Vector2 position, float width, float height,
-        float warningSeconds, float maxHealthDamageFraction, LayerMask layers, Sprite[] explosion, Sprite[] dissolve, SpriteRenderer source)
+        float warningSeconds, float maxHealthDamageFraction, LayerMask layers, Sprite[] explosion, Sprite[] dissolve,
+        SpriteRenderer source, AudioClip eruptionSound)
     {
         var go = new GameObject("Skull Monk Prayer Eruption");
         UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go, owner.gameObject.scene);
@@ -30,6 +32,7 @@ public sealed class SkullMonkPrayerBlast : MonoBehaviour
         blast.owner = owner; blast.width = width; blast.height = height; blast.warningSeconds = warningSeconds;
         blast.maxHealthDamageFraction = Mathf.Clamp01(maxHealthDamageFraction); blast.groundY = position.y; blast.playerLayers = layers;
         blast.explosion = explosion; blast.dissolve = dissolve;
+        blast.eruptionSound = eruptionSound;
         blast.explosionReferenceSize = ReferenceSize(explosion);
         blast.dissolveReferenceSize = ReferenceSize(dissolve);
         var artwork = new GameObject("Eruption artwork"); artwork.transform.SetParent(go.transform, false);
@@ -56,8 +59,11 @@ public sealed class SkullMonkPrayerBlast : MonoBehaviour
     {
         if (IsFinished) return;
         if (owner == null || !owner.isActiveAndEnabled || owner.HP <= 0) { Cancel(); return; }
+        bool wasWarning = IsWarning;
         age += Mathf.Max(0, deltaTime);
         float attackAge = age - warningSeconds;
+        if (wasWarning && attackAge >= 0f)
+            GiantAudioCue.Play(gameObject, eruptionSound, .75f, useDistanceFalloff: false);
         if (attackAge >= .12f && attackAge <= .70f) DamagePlayers(attackAge);
         if (attackAge >= 1.22f) { Cancel(); return; }
         Draw();

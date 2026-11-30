@@ -111,10 +111,10 @@ public sealed partial class MON_WillOWisp : EnemyController
         base.OnDefeated();
     }
 
-    // Animation event on the frame where the face dissolves into scattered flame.
+    // Cue the sound just before the face dissolves into scattered flame.
     public void PlayWispDisappearanceSound()
     {
-        EnemyDeathAudio.PlayFor(this, "Audio/WispDeath", .45f);
+        EnemyDeathAudio.PlayFor(this, "Audio/WispDeath", .38f);
     }
 
     protected override void OnDisable()

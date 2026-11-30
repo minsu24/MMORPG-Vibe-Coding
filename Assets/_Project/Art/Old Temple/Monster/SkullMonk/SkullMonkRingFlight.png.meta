@@ -796,13 +796,19 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 200
-        width: 272
+        width: 373
         height: 340
       alignment: 9
-      pivot: {x: 0.4595588, y: 0.46764705}
+      pivot: {x: 0.33512065, y: 0.46764705}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
-      outline: []
+      outline:
+      - - {x: -186.5, y: 170}
+        - {x: -186.5, y: -170}
+        - {x: -62.5, y: -170}
+        - {x: -50.5, y: -146}
+        - {x: 184.5, y: 158}
+        - {x: 186.5, y: 170}
       physicsShape: []
       tessellationDetail: 0
       bones: []
@@ -816,15 +822,23 @@ TextureImporter:
       name: Frame_01
       rect:
         serializedVersion: 2
-        x: 272
+        x: 124
         y: 200
-        width: 271
+        width: 507
         height: 340
       alignment: 9
-      pivot: {x: 0.398524, y: 0.4852941}
+      pivot: {x: 0.504931, y: 0.4852941}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
-      outline: []
+      outline:
+      - - {x: -4.5, y: 170}
+        - {x: -6.5, y: 158}
+        - {x: -241.5, y: -146}
+        - {x: -253.5, y: -170}
+        - {x: 4.5, y: -170}
+        - {x: 16.5, y: -146}
+        - {x: 251.5, y: 158}
+        - {x: 253.5, y: 170}
       physicsShape: []
       tessellationDetail: 0
       bones: []
@@ -838,15 +852,26 @@ TextureImporter:
       name: Frame_02
       rect:
         serializedVersion: 2
-        x: 543
+        x: 382
         y: 200
-        width: 271
+        width: 509
         height: 340
       alignment: 9
-      pivot: {x: 0.35793358, y: 0.5029412}
+      pivot: {x: 0.50687623, y: 0.5029412}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
-      outline: []
+      outline:
+      - - {x: -5.5, y: 170}
+        - {x: -7.5, y: 158}
+        - {x: -242.5, y: -146}
+        - {x: -254.5, y: -170}
+        - {x: 5.5, y: -170}
+        - {x: 5.5, y: -162}
+        - {x: 156.5, y: 34}
+        - {x: 167.5, y: 56}
+        - {x: 192.5, y: 80}
+        - {x: 252.5, y: 158}
+        - {x: 254.5, y: 170}
       physicsShape: []
       tessellationDetail: 0
       bones: []
@@ -860,15 +885,31 @@ TextureImporter:
       name: Frame_03
       rect:
         serializedVersion: 2
-        x: 814
+        x: 642
         y: 200
-        width: 272
+        width: 537
         height: 340
       alignment: 9
-      pivot: {x: 0.31617647, y: 0.5235294}
+      pivot: {x: 0.48044693, y: 0.5235294}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
-      outline: []
+      outline:
+      - - {x: -19.5, y: 170}
+        - {x: -21.5, y: 158}
+        - {x: -81.5, y: 80}
+        - {x: -106.5, y: 56}
+        - {x: -117.5, y: 34}
+        - {x: -268.5, y: -162}
+        - {x: -268.5, y: -170}
+        - {x: 19.5, y: -170}
+        - {x: 19.5, y: -162}
+        - {x: 112.5, y: -42}
+        - {x: 135.5, y: 0}
+        - {x: 175.5, y: 40}
+        - {x: 187.5, y: 64}
+        - {x: 196.5, y: 68}
+        - {x: 266.5, y: 158}
+        - {x: 268.5, y: 170}
       physicsShape: []
       tessellationDetail: 0
       bones: []
@@ -882,15 +923,28 @@ TextureImporter:
       name: Frame_04
       rect:
         serializedVersion: 2
-        x: 1086
+        x: 930
         y: 200
-        width: 272
+        width: 531
         height: 340
       alignment: 9
-      pivot: {x: 0.4742647, y: 0.5852941}
+      pivot: {x: 0.53672314, y: 0.5852941}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
-      outline: []
+      outline:
+      - - {x: -16.5, y: 170}
+        - {x: -18.5, y: 158}
+        - {x: -88.5, y: 68}
+        - {x: -97.5, y: 64}
+        - {x: -109.5, y: 40}
+        - {x: -149.5, y: 0}
+        - {x: -172.5, y: -42}
+        - {x: -265.5, y: -162}
+        - {x: -265.5, y: -170}
+        - {x: 16.5, y: -170}
+        - {x: 28.5, y: -146}
+        - {x: 263.5, y: 158}
+        - {x: 265.5, y: 170}
       physicsShape: []
       tessellationDetail: 0
       bones: []
@@ -904,15 +958,31 @@ TextureImporter:
       name: Frame_05
       rect:
         serializedVersion: 2
-        x: 1358
+        x: 1212
         y: 200
-        width: 271
+        width: 516
         height: 340
       alignment: 9
-      pivot: {x: 0.39483395, y: 0.5529412}
+      pivot: {x: 0.49031007, y: 0.5529412}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
-      outline: []
+      outline:
+      - - {x: -9, y: 170}
+        - {x: -11, y: 158}
+        - {x: -246, y: -146}
+        - {x: -258, y: -170}
+        - {x: 9, y: -170}
+        - {x: 9, y: -162}
+        - {x: 77, y: -74}
+        - {x: 103, y: -56}
+        - {x: 123, y: -48}
+        - {x: 140, y: -34}
+        - {x: 157, y: 2}
+        - {x: 161, y: 28}
+        - {x: 173, y: 38}
+        - {x: 174, y: 52}
+        - {x: 256, y: 158}
+        - {x: 258, y: 170}
       physicsShape: []
       tessellationDetail: 0
       bones: []
@@ -926,15 +996,38 @@ TextureImporter:
       name: Frame_06
       rect:
         serializedVersion: 2
-        x: 1629
+        x: 1479
         y: 200
-        width: 271
+        width: 528
         height: 340
       alignment: 9
-      pivot: {x: 0.4391144, y: 0.5147059}
+      pivot: {x: 0.5094697, y: 0.5147059}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
-      outline: []
+      outline:
+      - - {x: -15, y: 170}
+        - {x: -17, y: 158}
+        - {x: -99, y: 52}
+        - {x: -100, y: 38}
+        - {x: -112, y: 28}
+        - {x: -116, y: 2}
+        - {x: -133, y: -34}
+        - {x: -150, y: -48}
+        - {x: -170, y: -56}
+        - {x: -196, y: -74}
+        - {x: -264, y: -162}
+        - {x: -264, y: -170}
+        - {x: 15, y: -170}
+        - {x: 15, y: -162}
+        - {x: 61, y: -102}
+        - {x: 113, y: -84}
+        - {x: 137, y: -60}
+        - {x: 141, y: -48}
+        - {x: 149, y: -44}
+        - {x: 156, y: -24}
+        - {x: 157, y: 22}
+        - {x: 262, y: 158}
+        - {x: 264, y: 170}
       physicsShape: []
       tessellationDetail: 0
       bones: []
@@ -948,15 +1041,28 @@ TextureImporter:
       name: Frame_07
       rect:
         serializedVersion: 2
-        x: 1900
+        x: 1758
         y: 200
-        width: 272
+        width: 414
         height: 340
       alignment: 9
-      pivot: {x: 0.45588234, y: 0.5029412}
+      pivot: {x: 0.6425121, y: 0.5029412}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
-      outline: []
+      outline:
+      - - {x: 42, y: 170}
+        - {x: 40, y: 158}
+        - {x: -65, y: 22}
+        - {x: -66, y: -24}
+        - {x: -73, y: -44}
+        - {x: -81, y: -48}
+        - {x: -85, y: -60}
+        - {x: -109, y: -84}
+        - {x: -161, y: -102}
+        - {x: -207, y: -162}
+        - {x: -207, y: -170}
+        - {x: 207, y: -170}
+        - {x: 207, y: 170}
       physicsShape: []
       tessellationDetail: 0
       bones: []

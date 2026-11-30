@@ -53,6 +53,7 @@ namespace EasternFantasy.UI
         }
         private void Update()
         {
+            if (SettingsMenuController.BlocksGameplayShortcuts) return;
             if (IsOpen)
             {
                 if (Keyboard.current?.escapeKey.wasPressedThisFrame == true) Dismiss();

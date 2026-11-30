@@ -7,13 +7,14 @@ public sealed class EnemyDeathAudio : MonoBehaviour
     private bool played;
 
     public static void PlayFor(EnemyController enemy, string resource, float volume = .3f)
+        => PlayFor(enemy, Resources.Load<AudioClip>(resource), volume);
+
+    public static void PlayFor(EnemyController enemy, AudioClip clip, float volume, float pitch = 1f)
     {
-        if (enemy == null || enemy.HP > 0f) return;
+        if (enemy == null || enemy.HP > 0f || clip == null) return;
         var feedback = enemy.GetComponent<EnemyDeathAudio>();
         if (feedback == null) feedback = enemy.gameObject.AddComponent<EnemyDeathAudio>();
         if (feedback.played) return;
-        var clip = Resources.Load<AudioClip>(resource);
-        if (clip == null) return;
         feedback.played = true;
         if (LocalAmbientAudio2D.GetPlayerVolumeAt(enemy.transform.position, volume) <= 0f) return;
 
@@ -29,7 +30,8 @@ public sealed class EnemyDeathAudio : MonoBehaviour
         var distanceAudio = root.AddComponent<LocalAmbientAudio2D>();
         distanceAudio.PrepareOneShot(volume, 1.5f, 10f);
         source.clip = clip;
+        source.pitch = Mathf.Clamp(pitch, .01f, 3f);
         source.Play();
-        Destroy(root, clip.length + .1f);
+        Destroy(root, clip.length / source.pitch + .1f);
     }
 }

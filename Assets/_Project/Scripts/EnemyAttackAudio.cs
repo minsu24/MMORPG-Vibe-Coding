@@ -13,7 +13,18 @@ public static class EnemyAttackAudio
     {
         if (context == null) return;
         if (LocalAmbientAudio2D.GetPlayerVolumeAt(context.transform.position, volume) <= 0f) return;
-        var clip = Resources.Load<AudioClip>(resource);
+        PlayOneShotAt(context, Resources.Load<AudioClip>(resource), volume, startSeconds);
+    }
+
+    public static void PlayAt(GameObject context, AudioClip clip, float volume)
+    {
+        if (context == null || clip == null) return;
+        if (LocalAmbientAudio2D.GetPlayerVolumeAt(context.transform.position, volume) <= 0f) return;
+        PlayOneShotAt(context, clip, volume, 0f);
+    }
+
+    private static void PlayOneShotAt(GameObject context, AudioClip clip, float volume, float startSeconds)
+    {
         if (clip == null) return;
         var root = new GameObject(context.name + " " + clip.name + " Audio");
         SceneManager.MoveGameObjectToScene(root, context.scene);

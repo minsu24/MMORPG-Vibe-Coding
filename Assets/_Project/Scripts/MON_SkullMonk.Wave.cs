@@ -11,6 +11,8 @@ public sealed partial class MON_SkullMonk
     [SerializeField] private Collider2D waveFloor;
     [SerializeField] private Sprite[] staffSmokeFrames;
     [SerializeField] private float plantedStaffOffset = .65f;
+    [SerializeField] private AudioClip staffPlantSound;
+    [SerializeField] private AudioClip groundWaveSound;
     private enum WaveStage { None, Raising, Pulsing, Recovering }
     private WaveStage waveStage;
     private float nextWaveAt;
@@ -51,6 +53,7 @@ public sealed partial class MON_SkullMonk
     {
         if (waveStage != WaveStage.Raising || staffPlanted || !CanDealContactDamage) return;
         staffPlanted = true;
+        GiantAudioCue.Play(gameObject, staffPlantSound, .72f, useDistanceFalloff: false);
         GiantAttackVisual.CreateDust(plantedStaff, staffSmokeFrames, spriteRenderer, 0f, 1.7f);
     }
     public void SkullMonkBeginWavePulses()
@@ -66,8 +69,10 @@ public sealed partial class MON_SkullMonk
             || !CanDealContactDamage || !HasLivingPlayer) return;
         pulseFired = true; WavesReleased++;
         groundWaves.RemoveAll(w => w == null);
-        groundWaves.Add(SkullMonkGroundWave.Create(this, plantedStaff, waveArenaBounds.bounds.min.x,
-            waveArenaBounds.bounds.max.x, waveSpeed, waveHeight, _playerLayer, spriteRenderer));
+        var wave = SkullMonkGroundWave.Create(this, plantedStaff, waveArenaBounds.bounds.min.x,
+            waveArenaBounds.bounds.max.x, waveSpeed, waveHeight, _playerLayer, spriteRenderer);
+        groundWaves.Add(wave);
+        GiantAudioCue.Play(wave.gameObject, groundWaveSound, .42f, useDistanceFalloff: false);
     }
     public void SkullMonkWaveCycleFinished()
     {

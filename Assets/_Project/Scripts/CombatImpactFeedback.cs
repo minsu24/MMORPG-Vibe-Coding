@@ -6,6 +6,29 @@ public sealed class CombatImpactFeedback : MonoBehaviour
 {
     private static CombatImpactFeedback instance;
     private CinemachineImpulseSource impulseSource;
+    private const float HeavyGroundImpulseDuration = .52f;
+    private readonly CinemachineImpulseDefinition heavyGroundImpulse = new CinemachineImpulseDefinition
+    {
+        ImpulseType = CinemachineImpulseDefinition.ImpulseTypes.Uniform,
+        ImpulseShape = CinemachineImpulseDefinition.ImpulseShapes.Explosion,
+        ImpulseDuration = HeavyGroundImpulseDuration,
+        ImpulseChannel = 1
+    };
+    private readonly CinemachineImpulseDefinition heavyGroundRebound = new CinemachineImpulseDefinition
+    {
+        ImpulseType = CinemachineImpulseDefinition.ImpulseTypes.Uniform,
+        ImpulseShape = CinemachineImpulseDefinition.ImpulseShapes.Custom,
+        CustomImpulseShape = new AnimationCurve(
+            new Keyframe(0f, 0f),
+            new Keyframe(.15f, 0f),
+            new Keyframe(.30f, -1f),
+            new Keyframe(.50f, .65f),
+            new Keyframe(.70f, -.25f),
+            new Keyframe(.85f, 0f),
+            new Keyframe(1f, 0f)),
+        ImpulseDuration = HeavyGroundImpulseDuration,
+        ImpulseChannel = 1
+    };
     private AudioSource impactAudio;
     private CombatImpactSounds impactSounds;
     private int lastSoundIndex = -1;
@@ -17,6 +40,12 @@ public sealed class CombatImpactFeedback : MonoBehaviour
     }
 
     public static void Play(Vector3 hitPosition, bool critical, AudioClip soundOverride, float soundVolume)
+        => Play(hitPosition, critical, soundOverride, soundVolume, false);
+
+    public static void PlayHeavyGroundImpact(Vector3 hitPosition)
+        => Play(hitPosition, true, null, 0f, true);
+
+    private static void Play(Vector3 hitPosition, bool critical, AudioClip soundOverride, float soundVolume, bool heavyGroundImpact)
     {
         if (Time.timeScale <= 0f)
             return;
@@ -29,7 +58,7 @@ public sealed class CombatImpactFeedback : MonoBehaviour
             DontDestroyOnLoad(controller);
         }
         instance.PlayImpactSound(critical, soundOverride, soundVolume, hitPosition);
-        instance.Shake(hitPosition, critical);
+        instance.Shake(hitPosition, critical, heavyGroundImpact);
     }
 
     private void Awake()
@@ -98,7 +127,7 @@ public sealed class CombatImpactFeedback : MonoBehaviour
             Mathf.Clamp01(impactSounds.Volume * (critical ? 1.15f : 1f)) * distanceGain);
     }
 
-    private void Shake(Vector3 hitPosition, bool critical)
+    private void Shake(Vector3 hitPosition, bool critical, bool heavyGroundImpact)
     {
         CinemachineCamera camera = FindFirstObjectByType<CinemachineCamera>();
         if (camera == null)
@@ -113,6 +142,12 @@ public sealed class CombatImpactFeedback : MonoBehaviour
             listener.Use2DDistance = true;
         }
 
+        if (heavyGroundImpact)
+        {
+            heavyGroundImpulse.CreateEvent(hitPosition, Vector3.up * 1.2f);
+            heavyGroundRebound.CreateEvent(hitPosition, Vector3.right * .38f);
+            return;
+        }
         float strength = critical ? 0.14f : 0.07f;
         impulseSource.GenerateImpulseAtPositionWithVelocity(hitPosition,
             new Vector3(Random.Range(-1f, 1f), 1f, 0f).normalized * strength);

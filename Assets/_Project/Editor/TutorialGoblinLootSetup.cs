@@ -53,7 +53,7 @@ namespace EasternFantasy.EditorTools
             fragmentData.FindProperty("sellPrice").intValue = 1;
             fragmentData.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(fragment);
-            var drops = new List<ItemDefinition> { Bound(Item("SoulOfGoblin")), Bound(fragment), club };
+            var drops = new List<ItemDefinition> { Bound(Item("SoulOfGoblin")), Bound(fragment, "튜토리얼 도깨비 드롭"), club };
             foreach (string name in EquipmentNames)
             {
                 var original = Item(name);
@@ -115,7 +115,7 @@ namespace EasternFantasy.EditorTools
             Debug.Log("Tutorial goblin: class-specific common weapon plus 3 guaranteed unsellable materials; all-class weapon upgrade: club + fragment, one each.");
         }
 
-        private static ItemDefinition Bound(ItemDefinition source)
+        private static ItemDefinition Bound(ItemDefinition source, string acquisitionSource = null)
         {
             string path = Folder + "/" + source.name + ".asset";
             var result = AssetDatabase.LoadAssetAtPath<ItemDefinition>(path);
@@ -128,6 +128,8 @@ namespace EasternFantasy.EditorTools
             var data = new SerializedObject(result);
             data.FindProperty("itemId").stringValue = id;
             data.FindProperty("cannotSell").boolValue = true;
+            if (acquisitionSource != null)
+                data.FindProperty("acquisitionSource").stringValue = acquisitionSource;
             data.FindProperty("materialSource").objectReferenceValue = source.Category == ItemCategory.Miscellaneous ? source : null;
             data.ApplyModifiedPropertiesWithoutUndo(); EditorUtility.SetDirty(result);
             return result;

@@ -13,12 +13,13 @@ public sealed class SkullMonkGiantStaff : MonoBehaviour
     // Courtyard artwork is ordered 2–6; player sprites are 10/29 and the boss is 111.
     private const int FallenStaffOrder = 8;
     private const int GroundEffectOrder = FallenStaffOrder - 1;
-    private const float StaffMaxHeight = 2.6f;
     private MON_SkullMonk owner;
     private Sprite[] fallFrames, impactFrames;
     private Sprite highResolutionStaff;
     private SpriteRenderer staff, shadow, crack, thrown;
     private Material shadowMaterial;
+    private AudioClip riseSound, descentSound, impactSound;
+    private GiantAudioCue flightCue;
     private float age, width, warningSeconds, impactHeight, groundVisualOffset;
     private bool released, impacted;
     private Vector2 throwOrigin;
@@ -35,7 +36,8 @@ public sealed class SkullMonkGiantStaff : MonoBehaviour
 
     public static SkullMonkGiantStaff Create(MON_SkullMonk owner, Vector2 ground, float width, float warningSeconds,
         LayerMask layers, Sprite[] fallFrames, Sprite[] impactFrames, SpriteRenderer source, Vector2 throwOrigin,
-        Sprite highResolutionStaff = null, float impactHeight = 5.5f, float groundVisualOffset = .4f)
+        Sprite highResolutionStaff = null, float impactHeight = 5.5f, float groundVisualOffset = .4f,
+        AudioClip riseSound = null, AudioClip impactSound = null, AudioClip descentSound = null)
     {
         var go = new GameObject("Skull Monk Giant Staff Judgment");
         UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go, owner.gameObject.scene);
@@ -47,6 +49,9 @@ public sealed class SkullMonkGiantStaff : MonoBehaviour
         attack.highResolutionStaff = highResolutionStaff;
         attack.impactHeight = impactHeight;
         attack.groundVisualOffset = groundVisualOffset;
+        attack.riseSound = riseSound;
+        attack.descentSound = descentSound;
+        attack.impactSound = impactSound;
         attack.shadow = attack.MakeVisual("Black staff landing shadow", source, 1);
         attack.shadow.sortingOrder = GroundEffectOrder;
         attack.shadowMaterial = new Material(Shader.Find("Sprites/Default"));
@@ -69,7 +74,12 @@ public sealed class SkullMonkGiantStaff : MonoBehaviour
         return visual;
     }
 
-    public void Release() { released = true; }
+    public void Release()
+    {
+        if (released || IsFinished) return;
+        released = true;
+        flightCue = GiantAudioCue.Play(gameObject, riseSound, .65f, useDistanceFalloff: false);
+    }
     private void FixedUpdate() => Advance(Time.fixedDeltaTime);
     public void Advance(float deltaTime)
     {
@@ -79,11 +89,18 @@ public sealed class SkullMonkGiantStaff : MonoBehaviour
         if (!released) return;
         float previousAge = age;
         age += Mathf.Max(0f, deltaTime);
+        float descentStart = warningSeconds - MON_SkullMonk.GiantStaffCommandDropTime;
+        if (previousAge < descentStart && age >= descentStart && ImpactAge < 0f)
+        {
+            StopFlightCue();
+            flightCue = GiantAudioCue.Play(gameObject, descentSound, .8f, useDistanceFalloff: false);
+        }
         if (!impacted && ImpactAge >= 0f)
         {
             impacted = true;
-            // Silent impact: preserve the boss's existing no-hit-sound direction.
-            CombatImpactFeedback.Play(transform.position, true, null, 0f);
+            StopFlightCue();
+            GiantAudioCue.Play(gameObject, impactSound, .85f, useDistanceFalloff: false);
+            CombatImpactFeedback.PlayHeavyGroundImpact(transform.position);
         }
         // Crossing the impact boundary still registers a hit on a slow frame.
         if (impacted && (ImpactAge <= .16f || previousAge < warningSeconds + FallSeconds)) DamagePlayers();
@@ -110,10 +127,8 @@ public sealed class SkullMonkGiantStaff : MonoBehaviour
         float drop = Mathf.Clamp01((age - warningSeconds) / FallSeconds);
         int frame = Mathf.Clamp(Mathf.FloorToInt(drop * 4f), 0, 3);
         staff.sprite = highResolutionStaff != null ? highResolutionStaff : fallFrames[frame];
-        float size = width / staff.sprite.bounds.size.x;
-        // Extend horizontally while keeping the head above the foreground railing.
-        float heightScale = Mathf.Min(size, StaffMaxHeight / staff.sprite.bounds.size.y);
-        staff.transform.localScale = new Vector3(size, heightScale, 1f);
+        float staffScale = width / staff.sprite.bounds.size.x;
+        staff.transform.localScale = new Vector3(staffScale, staffScale, 1f);
         // Rotate a full-width native-resolution drawing rather than magnifying four small atlas cells.
         staff.transform.localRotation = Quaternion.Euler(0f, 0f, highResolutionStaff != null ? Mathf.Lerp(-42f, 0f, drop) : 0f);
         // Set the artwork back onto the courtyard; keep the damage box at the playable floor.
@@ -151,5 +166,13 @@ public sealed class SkullMonkGiantStaff : MonoBehaviour
         if (IsFinished) return;
         IsFinished = true; gameObject.SetActive(false); Destroy(gameObject);
     }
+    private void OnDisable() => StopFlightCue();
+
+    private void StopFlightCue()
+    {
+        if (flightCue != null) flightCue.Stop();
+        flightCue = null;
+    }
+
     private void OnDestroy() { if (shadowMaterial != null) Destroy(shadowMaterial); }
 }

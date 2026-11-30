@@ -16,6 +16,7 @@ public sealed class WillOWispProjectile : MonoBehaviour
     private float duration, elapsed, impactElapsed, damage;
     private bool launched, impacted;
     private bool fromCompanion;
+    private bool homesToEnemy;
     private EnemyController enemyTarget;
     private RaycastHit2D[] castHits = new RaycastHit2D[16];
 
@@ -33,13 +34,22 @@ public sealed class WillOWispProjectile : MonoBehaviour
     public void Launch(Vector2 targetPosition, float seconds, float height, float attackDamage, EnemyController owner)
     {
         fromCompanion = false;
+        homesToEnemy = false;
         enemyTarget = null;
         BeginFlight(targetPosition, seconds, height, attackDamage, owner.GetComponent<SpriteRenderer>());
     }
 
-    public void LaunchAtEnemy(Vector2 targetPosition, float attackDamage, SpriteRenderer source, EnemyController target)
+    public void StageCompanionVolleyOrb(SpriteRenderer source)
+    {
+        hitbox.enabled = false;
+        SetFlightArtwork(source);
+    }
+
+    public void LaunchAtEnemy(Vector2 targetPosition, float attackDamage, SpriteRenderer source, EnemyController target,
+        bool homeToTarget = false)
     {
         fromCompanion = true;
+        homesToEnemy = homeToTarget;
         enemyTarget = target;
         float seconds = Vector2.Distance(body.position, targetPosition) / 10f;
         BeginFlight(targetPosition, seconds, 0f, attackDamage, source);
@@ -58,6 +68,11 @@ public sealed class WillOWispProjectile : MonoBehaviour
         launched = true;
         hitbox.enabled = true;
         body.gravityScale = 0f;
+        SetFlightArtwork(source);
+    }
+
+    private void SetFlightArtwork(SpriteRenderer source)
+    {
         artwork.sortingLayerID = source.sortingLayerID;
         artwork.sortingOrder = source.sortingOrder + 1;
         if (flightFrames != null && flightFrames.Length > 0) artwork.sprite = flightFrames[0];
@@ -75,16 +90,17 @@ public sealed class WillOWispProjectile : MonoBehaviour
             return;
         }
         elapsed += Time.fixedDeltaTime;
+        if (homesToEnemy)
+        {
+            AdvanceHomingFlight();
+            return;
+        }
         float t = Mathf.Clamp01(elapsed / duration);
         Vector2 next = fromCompanion
             ? Vector2.Lerp(origin, destination, t)
             : (1f - t) * (1f - t) * origin + 2f * (1f - t) * t * control + t * t * destination;
         Vector2 step = next - body.position;
-        travelDirection = step.sqrMagnitude > .000001f ? step.normalized : Vector2.down;
-        if (flightFrames != null && flightFrames.Length > 0)
-            artwork.sprite = flightFrames[Mathf.FloorToInt(elapsed * framesPerSecond) % flightFrames.Length];
-        // The fireball artwork points down-left. Follow the tangent without mirroring its art.
-        transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(travelDirection.y, travelDirection.x) * Mathf.Rad2Deg + 135f);
+        AnimateFlight(step);
         var filter = new ContactFilter2D();
         filter.SetLayerMask(~LayerMask.GetMask(fromCompanion ? "Player" : "Enemy", "Ignore Raycast"));
         filter.useTriggers = false;
@@ -118,8 +134,41 @@ public sealed class WillOWispProjectile : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!launched || impacted || !CanImpact(other)) return;
+        if (!launched || impacted || homesToEnemy || !CanImpact(other)) return;
         Impact(other);
+    }
+
+    private void AdvanceHomingFlight()
+    {
+        if (enemyTarget == null || !enemyTarget.isActiveAndEnabled || enemyTarget.HP <= 0f
+            || enemyTarget.gameObject.scene != gameObject.scene || elapsed >= 2f)
+        {
+            Impact(null);
+            return;
+        }
+
+        var collider = enemyTarget.GetComponent<Collider2D>();
+        destination = collider != null ? collider.bounds.center : enemyTarget.transform.position;
+        Vector2 next = Vector2.MoveTowards(body.position, destination, 10f * Time.fixedDeltaTime);
+        AnimateFlight(next - body.position);
+        if (next != destination)
+        {
+            body.MovePosition(next);
+            return;
+        }
+
+        body.position = destination;
+        enemyTarget.TakeDamage(damage, false, true, null, 0f);
+        Impact(null);
+    }
+
+    private void AnimateFlight(Vector2 step)
+    {
+        travelDirection = step.sqrMagnitude > .000001f ? step.normalized : Vector2.down;
+        if (flightFrames != null && flightFrames.Length > 0)
+            artwork.sprite = flightFrames[Mathf.FloorToInt(elapsed * framesPerSecond) % flightFrames.Length];
+        // The fireball artwork points down-left. Follow the tangent without mirroring its art.
+        transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(travelDirection.y, travelDirection.x) * Mathf.Rad2Deg + 135f);
     }
 
     private bool CanImpact(Collider2D collider)
@@ -139,6 +188,8 @@ public sealed class WillOWispProjectile : MonoBehaviour
         impacted = true;
         if (!fromCompanion)
             EnemyAttackAudio.PlayAt(gameObject, "Audio/WispProjectileDissolve", .18f);
+        else if (homesToEnemy)
+            EnemyAttackAudio.PlayAt(gameObject, "Audio/WispProjectileDissolve", .09f);
         hitbox.enabled = false;
         body.linearVelocity = Vector2.zero;
         transform.rotation = Quaternion.identity;

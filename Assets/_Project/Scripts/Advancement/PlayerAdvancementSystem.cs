@@ -95,6 +95,7 @@ namespace EasternFantasy.Advancement
         private void EvaluateAutomaticAdvancement()
         {
             if (EasternFantasy.Saving.SaveGameService.IsRestoring) return;
+            if (MON_SkullMonk.IsDeathCinematicActive || MON_SkullMonk.IsChapterOneComplete) return;
             if (!startAutomatically || !CanAdvance(automaticAdvancement) || automaticRoutine != null)
                 return;
 
@@ -105,6 +106,9 @@ namespace EasternFantasy.Advancement
         {
             while (CanAdvance(automaticAdvancement))
             {
+                // A queued level-up must not interrupt or follow the chapter ending.
+                if (MON_SkullMonk.IsDeathCinematicActive || MON_SkullMonk.IsChapterOneComplete)
+                    break;
                 DialogueManager manager = DialogueManager.Instance;
                 if (manager != null && !manager.IsDialogueActive && !CaveBellInteraction.IsViewing)
                 {

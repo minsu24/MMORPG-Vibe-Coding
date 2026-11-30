@@ -1,6 +1,8 @@
 using EasternFantasy.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
 using EasternFantasy.Saving;
@@ -24,14 +26,20 @@ namespace EasternFantasy.UI
         [SerializeField] private PlayerInputReader playerInput;
 
         private bool playerInputWasEnabled;
-        private Button saveButton;
+        private GameObject settingsPanel;
+        private Button closeButton, controlsButton;
+        private SettingsControlsPage controlsPage;
+        private static SettingsMenuController controlsOwner;
+        private static int controlsDismissedFrame = -1;
         private TMP_Text saveStatus;
 
         public bool IsOpen { get; private set; }
+        internal static bool BlocksGameplayShortcuts => controlsOwner != null
+            || controlsDismissedFrame == Time.frameCount;
 
         private void Awake()
         {
-            BuildSaveControls();
+            BuildSettingsActions();
             float savedVolume = PlayerPrefs.GetFloat(MasterVolumeKey, 1f);
             bool savedFullscreen = PlayerPrefs.GetInt(
                 FullscreenKey,
@@ -50,7 +58,10 @@ namespace EasternFantasy.UI
         private void Update()
         {
             if (IsOpen && Keyboard.current?.escapeKey.wasPressedThisFrame == true)
-                Close();
+            {
+                if (controlsOwner == this) CloseControls();
+                else Close();
+            }
         }
 
         // Connect this to both the main-menu Settings button and an in-game gear button.
@@ -74,10 +85,11 @@ namespace EasternFantasy.UI
             settingsRoot.SetActive(true);
         }
 
-        private void BuildSaveControls()
+        private void BuildSettingsActions()
         {
             if (masterVolumeSlider == null) return;
             var parent = masterVolumeSlider.transform.parent;
+            settingsPanel = parent.gameObject;
             var volumeRect = masterVolumeSlider.GetComponent<RectTransform>();
             volumeRect.anchoredPosition = new Vector2(volumeRect.anchoredPosition.x, -78f);
             var label = parent.Find("VolumeLabel") as RectTransform;
@@ -89,30 +101,82 @@ namespace EasternFantasy.UI
                 saveStatus.rectTransform.anchoredPosition = new Vector2(0f, -133f);
                 saveStatus.fontSize = 20f;
             }
-            var close = parent.Find("CloseButton")?.GetComponent<Button>();
-            var root = new GameObject("SaveButton", typeof(RectTransform), typeof(Image), typeof(Button));
+            closeButton = parent.Find("CloseButton")?.GetComponent<Button>();
+            var save = CreateSettingsButton(parent, closeButton, "SaveButton", "저장",
+                new Vector2(-128f, 92f), new Vector2(232f, 56f), Save);
+            UIButtonClickAudio.ConfigureConfirmation(save);
+            controlsButton = CreateSettingsButton(parent, closeButton, "ControlsButton", "조작법",
+                new Vector2(128f, 92f), new Vector2(232f, 56f), OpenControls);
+        }
+
+        internal static Button CreateSettingsButton(Transform parent, Button style, string name, string label,
+            Vector2 position, Vector2 size, UnityAction onClick)
+        {
+            var root = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+            root.layer = parent.gameObject.layer;
             root.transform.SetParent(parent, false);
             var rect = root.GetComponent<RectTransform>();
-            rect.sizeDelta = new Vector2(290f, 56f);
-            rect.anchoredPosition = new Vector2(0f, 92f);
+            rect.sizeDelta = size;
+            rect.anchoredPosition = position;
             var image = root.GetComponent<Image>();
-            var source = close != null ? close.targetGraphic as Image : null;
+            var source = style != null ? style.targetGraphic as Image : null;
             image.sprite = source != null ? source.sprite : null;
             image.type = source != null ? source.type : Image.Type.Simple;
             image.color = source != null ? source.color : new Color(.2f, .23f, .19f, 1f);
-            saveButton = root.GetComponent<Button>(); saveButton.targetGraphic = image;
-            if (close != null) saveButton.colors = close.colors;
-            saveButton.onClick.AddListener(Save);
-            UIButtonClickAudio.ConfigureConfirmation(saveButton);
+            var button = root.GetComponent<Button>();
+            button.targetGraphic = image;
+            if (style != null) button.colors = style.colors;
+            button.onClick.AddListener(onClick);
             var textObject = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+            textObject.layer = root.layer;
             textObject.transform.SetParent(root.transform, false);
             var text = textObject.GetComponent<TextMeshProUGUI>();
-            var sourceText = close != null ? close.GetComponentInChildren<TMP_Text>(true) : null;
+            var sourceText = style != null ? style.GetComponentInChildren<TMP_Text>(true) : null;
             if (sourceText != null) { text.font = sourceText.font; text.color = sourceText.color; }
-            text.text = "저장"; text.fontSize = 28f; text.alignment = TextAlignmentOptions.Center; text.raycastTarget = false;
-            text.rectTransform.anchorMin = Vector2.zero; text.rectTransform.anchorMax = Vector2.one;
+            text.text = label;
+            text.fontSize = size.y * .5f;
+            text.alignment = TextAlignmentOptions.Center;
+            text.raycastTarget = false;
+            text.rectTransform.anchorMin = Vector2.zero;
+            text.rectTransform.anchorMax = Vector2.one;
             text.rectTransform.offsetMin = text.rectTransform.offsetMax = Vector2.zero;
+            return button;
         }
+
+        private void OpenControls()
+        {
+            if (!IsOpen || controlsOwner == this) return;
+            if (controlsPage == null)
+            {
+                var bodyStyle = controlsButton.GetComponentInChildren<TMP_Text>();
+                var titleStyle = settingsPanel.transform.Find("SettingsTitle")?.GetComponent<TMP_Text>();
+                controlsPage = SettingsControlsPage.Create(settingsRoot.transform, bodyStyle, titleStyle, closeButton, CloseControls);
+            }
+            controlsOwner = this;
+            settingsPanel.SetActive(false);
+            controlsPage.gameObject.SetActive(true);
+            controlsPage.BackButton.Select();
+        }
+
+        private void CloseControls()
+        {
+            if (controlsOwner != this) return;
+            ResetControlsPage();
+            controlsButton.Select();
+        }
+
+        private void ResetControlsPage()
+        {
+            if (controlsOwner != this) return;
+            controlsOwner = null;
+            controlsDismissedFrame = Time.frameCount;
+            if (EventSystem.current != null && controlsPage != null
+                && EventSystem.current.currentSelectedGameObject == controlsPage.BackButton.gameObject)
+                EventSystem.current.SetSelectedGameObject(null);
+            if (controlsPage != null) controlsPage.gameObject.SetActive(false);
+            if (settingsPanel != null) settingsPanel.SetActive(true);
+        }
+
 
         public void Save()
         {
@@ -127,6 +191,7 @@ namespace EasternFantasy.UI
                 return;
 
             IsOpen = false;
+            ResetControlsPage();
             settingsRoot.SetActive(false);
             GameTimeController.SetPaused(this, false);
             RestorePlayerInput();

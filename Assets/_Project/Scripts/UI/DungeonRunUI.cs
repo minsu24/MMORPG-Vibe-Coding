@@ -50,6 +50,7 @@ namespace EasternFantasy.UI
 
         private void Update()
         {
+            if (SettingsMenuController.BlocksGameplayShortcuts) return;
             if (promptRoot.activeSelf && Keyboard.current?.escapeKey.wasPressedThisFrame == true) HidePrompt();
         }
     }

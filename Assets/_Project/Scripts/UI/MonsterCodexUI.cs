@@ -7,23 +7,27 @@ namespace EasternFantasy.UI
     public sealed class MonsterCodexUI : MonoBehaviour
     {
         [SerializeField] private MonsterCodexCatalog catalog;
-        [SerializeField] private Sprite descriptionFrame, nameFrame, scrollTrack, scrollHandle;
+        [SerializeField] private Sprite descriptionFrame, scrollTrack, scrollHandle;
+        [SerializeField] private Sprite descriptionScrollTrack, descriptionScrollThumb;
         [SerializeField] private TMP_FontAsset font;
         private readonly HashSet<int> expanded = new HashSet<int>();
         private readonly List<GameObject> rows = new List<GameObject>();
         private RectTransform listContent;
         private ScrollRect listScroll, descriptionScroll;
         private Image portrait;
-        private TMP_Text monsterName, description;
+        private TMP_Text description;
         private int selectedRegion, selectedMonster;
         private bool built;
         public MonsterCodexCatalog Catalog => catalog;
-        public string DisplayedName => monsterName ? monsterName.text : "";
         public string DisplayedDescription => description ? description.text : "";
         public bool PortraitVisible => portrait && portrait.enabled;
         public int VisibleRowCount => rows.Count;
-        public void Configure(MonsterCodexCatalog data, TMP_FontAsset typeface, Sprite frame, Sprite nameplate, Sprite track, Sprite handle)
-        { catalog=data; font=typeface; descriptionFrame=frame; nameFrame=nameplate; scrollTrack=track; scrollHandle=handle; }
+        public void Configure(MonsterCodexCatalog data, TMP_FontAsset typeface, Sprite frame, Sprite track, Sprite handle,
+            Sprite descriptionTrack, Sprite descriptionThumb)
+        {
+            catalog=data; font=typeface; descriptionFrame=frame; scrollTrack=track; scrollHandle=handle;
+            descriptionScrollTrack=descriptionTrack; descriptionScrollThumb=descriptionThumb;
+        }
         private void Awake() => Build();
         private void Build()
         {
@@ -36,41 +40,55 @@ namespace EasternFantasy.UI
             Text("Title",transform,"몬스터 도감",new Vector2(0,240),new Vector2(1100,42),32,TextAlignmentOptions.Center);
             var divider=Picture("Divider",transform,null,new Vector2(95,-10),new Vector2(2,455));
             divider.color=new Color(.39f,.28f,.16f,.28f);
-            // Portrait keeps its original aspect ratio and fills the available height.
-            portrait=Picture("MonsterPortrait",transform,null,new Vector2(-365,95),new Vector2(440,320));
+            portrait=Picture("MonsterPortrait",transform,null,new Vector2(-265,48),new Vector2(600,338));
             portrait.preserveAspect=true;
-            var plate=Picture("MonsterNameplate",transform,nameFrame,new Vector2(-30,75),new Vector2(210,52));
-            plate.type=Image.Type.Sliced; plate.pixelsPerUnitMultiplier=5f;
-            monsterName=Text("MonsterName",plate.transform,"",Vector2.zero,new Vector2(170,34),22,TextAlignmentOptions.Center);
-            var frame=Picture("DescriptionFrame",transform,descriptionFrame,new Vector2(-265,-144),new Vector2(620,148));
+            var frame=Picture("DescriptionFrame",transform,descriptionFrame,new Vector2(-265,-191),new Vector2(620,124));
+            frame.type=Image.Type.Sliced;
+            frame.pixelsPerUnitMultiplier=4f;
+            frame.raycastTarget=true;
             descriptionScroll=frame.gameObject.AddComponent<ScrollRect>();
             descriptionScroll.horizontal=false;
             descriptionScroll.movementType=ScrollRect.MovementType.Clamped;
             descriptionScroll.scrollSensitivity=26;
-            var descriptionView=Rect("DescriptionViewport",frame.transform,new Vector2(-8,0),new Vector2(500,98));
+            var descriptionView=Rect("DescriptionViewport",frame.transform,Vector2.zero,Vector2.zero);
+            descriptionView.anchorMin=Vector2.zero;
+            descriptionView.anchorMax=Vector2.one;
+            descriptionView.offsetMin=new Vector2(44,30);
+            descriptionView.offsetMax=new Vector2(-62,-30);
             descriptionView.gameObject.AddComponent<RectMask2D>();
-            var descriptionHit=descriptionView.gameObject.AddComponent<Image>();
-            descriptionHit.color=Color.clear;
-            description=Text("Description",descriptionView,"",Vector2.zero,new Vector2(500,98),20,TextAlignmentOptions.TopLeft);
+            description=Text("Description",descriptionView,"",Vector2.zero,Vector2.zero,20,TextAlignmentOptions.TopLeft);
             description.textWrappingMode=TextWrappingModes.Normal;
             var descriptionRect=description.rectTransform;
             descriptionRect.anchorMin=new Vector2(0,1); descriptionRect.anchorMax=new Vector2(1,1);
-            descriptionRect.pivot=new Vector2(.5f,1); descriptionRect.sizeDelta=new Vector2(0,98);
+            descriptionRect.pivot=new Vector2(.5f,1); descriptionRect.sizeDelta=Vector2.zero;
             descriptionRect.anchoredPosition=Vector2.zero;
             var descriptionFit=description.gameObject.AddComponent<ContentSizeFitter>();
             descriptionFit.verticalFit=ContentSizeFitter.FitMode.PreferredSize;
             descriptionScroll.viewport=descriptionView; descriptionScroll.content=descriptionRect;
-            var descriptionTrack=Picture("DescriptionScrollTrack",frame.transform,null,new Vector2(268,0),new Vector2(8,98));
-            descriptionTrack.color=new Color(.23f,.15f,.095f,.13f);
+            var descriptionTrack=Picture("DescriptionScrollTrack",frame.transform,descriptionScrollTrack,Vector2.zero,Vector2.zero);
+            var descriptionTrackRect=descriptionTrack.rectTransform;
+            descriptionTrackRect.anchorMin=new Vector2(1,0);
+            descriptionTrackRect.anchorMax=Vector2.one;
+            descriptionTrackRect.offsetMin=new Vector2(-52,30);
+            descriptionTrackRect.offsetMax=new Vector2(-36,-30);
+            descriptionTrack.type=Image.Type.Sliced;
+            descriptionTrack.pixelsPerUnitMultiplier=2f;
             descriptionTrack.raycastTarget=true;
             var descriptionBar=descriptionTrack.gameObject.AddComponent<Scrollbar>();
             descriptionBar.direction=Scrollbar.Direction.BottomToTop;
-            var descriptionHandle=Picture("Handle",descriptionTrack.transform,null,Vector2.zero,Vector2.zero);
-            descriptionHandle.color=new Color(.46f,.32f,.15f,.8f); descriptionHandle.raycastTarget=true;
+            var descriptionSlide=Rect("SlidingArea",descriptionTrackRect,Vector2.zero,Vector2.zero);
+            descriptionSlide.anchorMin=Vector2.zero;
+            descriptionSlide.anchorMax=Vector2.one;
+            descriptionSlide.offsetMin=new Vector2(2,7);
+            descriptionSlide.offsetMax=new Vector2(-2,-7);
+            // Give the thumb a minimum height while leaving the end caps visible.
+            var descriptionHandle=Picture("Handle",descriptionSlide,descriptionScrollThumb,Vector2.zero,new Vector2(0,10));
+            descriptionHandle.type=Image.Type.Sliced;
+            descriptionHandle.pixelsPerUnitMultiplier=2.5f;
+            descriptionHandle.raycastTarget=true;
             descriptionBar.handleRect=descriptionHandle.rectTransform; descriptionBar.targetGraphic=descriptionHandle;
             descriptionScroll.verticalScrollbar=descriptionBar;
             descriptionScroll.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.AutoHide;
-            frame.type=Image.Type.Sliced; frame.pixelsPerUnitMultiplier=4f;
             Text("ListTitle",transform,"지역 · 몬스터 목록",new Vector2(354,192),new Vector2(450,40),25,TextAlignmentOptions.Center);
             var list=Rect("RegionScroll",transform,new Vector2(335,-48),new Vector2(438,425));
             listScroll=list.gameObject.AddComponent<ScrollRect>(); listScroll.horizontal=false;
@@ -115,12 +133,11 @@ namespace EasternFantasy.UI
         }
         public void SelectMonster(int region,int monster)
         {
-            Build(); if(!monsterName || region<0 || region>=catalog.regions.Count || monster<0 || monster>=catalog.regions[region].monsters.Count) return;
+            Build(); if(!portrait || region<0 || region>=catalog.regions.Count || monster<0 || monster>=catalog.regions[region].monsters.Count) return;
             if(!MonsterCodexDiscovery.IsRegionDiscovered(catalog.regions[region])) return;
             selectedRegion=region; selectedMonster=monster;
             var entry=catalog.regions[region].monsters[monster];
             bool discovered=MonsterCodexDiscovery.IsMonsterDiscovered(entry);
-            monsterName.text=discovered ? entry.name : "미확인 요괴";
             portrait.sprite=discovered ? entry.portrait : null;
             portrait.enabled=discovered && entry.portrait;
             description.text=discovered ? entry.description : "아직 발견하지 못한 요괴입니다.\n이름과 모습, 기록이 밝혀지지 않았습니다.";

@@ -34,7 +34,7 @@ public sealed class MON_HumanFacedBird : EnemyController
     private Vector2 diveDirection;
     private float nextAttackAt, attackStartedAt, attackEndsAt, attackDirection, takeoffY, savedGravity;
     private float phaseStartedAt, savedAnimatorSpeed;
-    private bool gravityChanged, clawEmitted;
+    private bool gravityChanged, clawEmitted, deathImpactPlayed;
     private static readonly int WalkCycleSpeed = Animator.StringToHash("walkCycleSpeed");
 
     public bool IsAttacking => isAttacking;
@@ -77,6 +77,7 @@ public sealed class MON_HumanFacedBird : EnemyController
         savedAnimatorSpeed = animator.speed;
         animator.speed = .45f / attackDuration;
         animator.Play("HumanFacedBirdAttack", 0, 0f);
+        EnemyAttackAudio.PlayFor(this, "Audio/HumanFacedBirdTakeoff", .28f);
     }
 
     private ContactFilter2D TerrainFilter()
@@ -94,6 +95,15 @@ public sealed class MON_HumanFacedBird : EnemyController
         for (int i = 0; i < count; i++)
             if (groundHits[i].normal.y > .5f) return true;
         return false;
+    }
+
+    public void HumanFacedBirdFootstep(AudioClip clip)
+    {
+        if (HP <= 0f || isAttacking || isKnockback || Time.timeScale <= 0f
+            || rb == null || !rb.simulated || Mathf.Abs(rb.linearVelocity.x) <= .1f || !IsGrounded())
+            return;
+
+        EnemyAttackAudio.PlayAt(gameObject, clip, .13f);
     }
 
     protected override void AttackFixedUpdate()
@@ -256,8 +266,17 @@ public sealed class MON_HumanFacedBird : EnemyController
         if (questDefinition != null) QuestManager.Instance?.AddProgress(questDefinition);
         FinishAttack(false);
         if (animator != null) animator.SetBool("isMoving", false);
+        EnemyAttackAudio.PlayAt(gameObject, "Audio/HumanFacedBirdDeath", .075f);
         base.OnDefeated();
     }
+
+    public void PlayDeathGroundImpact(AudioClip clip)
+    {
+        if (HP > 0f || deathImpactPlayed) return;
+        deathImpactPlayed = true;
+        EnemyAttackAudio.PlayAt(gameObject, clip, .06f);
+    }
+
     protected override void OnDisable()
     {
         FinishAttack(false);

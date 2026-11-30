@@ -115,6 +115,7 @@ namespace EasternFantasy.Skill
             quickSlots = new SkillDefinition[QuickSlotCount];
             for (int i = 0; i < quickSlots.Length && i < (data.quickSlots?.Length ?? 0); i++)
                 quickSlots[i] = SaveAssetCatalog.Resolve<SkillDefinition>(data.quickSlots[i]);
+            NormalizeCompanionQuickSlots();
             SkillsChanged?.Invoke(); QuickSlotsChanged?.Invoke();
         }
     }
@@ -156,7 +157,9 @@ namespace EasternFantasy.Quest
             foreach (var entry in data.quests)
             {
                 var definition = SaveAssetCatalog.Resolve<QuestDefinition>(entry.id);
-                if (definition != null) quests.Add(new QuestProgress(definition) { CurrentAmount = Mathf.Clamp(entry.amount, 0, definition.RequiredAmount), Status = (QuestStatus)Mathf.Clamp(entry.status, 0, 2) });
+                if (definition == null) continue;
+                quests.Add(new QuestProgress(definition) { CurrentAmount = Mathf.Clamp(entry.amount, 0, definition.RequiredAmount), Status = (QuestStatus)Mathf.Clamp(entry.status, 0, 2) });
+                EasternFantasy.UI.MapRegionDiscovery.RevealQuestDestinations(definition);
             }
             BindCollectionInventory();
             RefreshCollectionProgress();

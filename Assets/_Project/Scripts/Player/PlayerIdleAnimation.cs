@@ -273,6 +273,13 @@ namespace EasternFantasy.Player
                 Debug.LogWarning($"Death animation state '{statePath}' was not found.", animator);
         }
 
+        public void SetCinematicMovement(float direction, bool walking)
+        {
+            ApplyFacingDirection(direction, walking);
+            SetJumping(false);
+            if (hasMovingParameter) animator.SetBool(IsMovingParameter, walking);
+        }
+
         public void PlayIdle()
         {
             wasMoving = false;

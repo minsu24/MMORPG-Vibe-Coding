@@ -16,32 +16,38 @@ MonoBehaviour:
   media: 0
   artwork: {fileID: 21300000, guid: 8461cfc45882bcf4fa5a73ce13e559ce, type: 3}
   video: {fileID: 0}
-  duration: 10
+  duration: 13.7
   motion: 1
   zoom: 1.095
   motionStart: 0
   focus: {x: 0.6, y: 0.55}
   effect: 4
-  effectStart: 7.9
+  effectStart: 11.75
   revealSeconds: 1.05
   exitSeconds: 0
   fadeIn: 0.45
   fadeOut: 0.7
-  subtitle: "\uD5C8\uB098 \uC601\uC6D0\uD560 \uAC83\uB9CC \uAC19\uC558\uB358 \uBD09\uC778\uC5D0\uB3C4,\n\uC138\uC6D4\uC740
-    \uC5B4\uAE40\uC5C6\uC774 \uADE0\uC5F4\uC744 \uB0A8\uACBC\uB2E4."
-  subtitleStart: 0.70000005
-  subtitleEnd: 7.85
-  narration: {fileID: 8300000, guid: 8327f8594af0df140ac51ef53a6a8d44, type: 3}
+  subtitle: "\uadf8 \ubd09\uc778\uc740 \uc601\uc6d0\ud788 \ubc84\ud2f8 \uac83\ub9cc \uac19\uc558\ub2e8\ub2e4.\n\ud5c8\ub098 \uc624\ub79c \uc138\uc6d4\uc774 \ud750\ub974\uace0 \ub098\ub2c8,\n\ubd09\uc778\uc5d0\ub3c4 \uae08\uc774 \uac00\uae30 \uc2dc\uc791\ud588\uc9c0."
+  subtitleStart: 0.72
+  subtitleEnd: 12.01
+  narration: {fileID: 8300000, guid: 750a6546cb354912875f10324f7da01c, type: 3}
   narrationAt: 0.85
   subtitleCues:
-  - text: "\uD5C8\uB098 \uC601\uC6D0\uD560 \uAC83\uB9CC \uAC19\uC558\uB358 \uBD09\uC778\uC5D0\uB3C4,"
-    start: 0.70000005
-    end: 4
-  - text: "\uC138\uC6D4\uC740 \uC5B4\uAE40\uC5C6\uC774 \uADE0\uC5F4\uC744 \uB0A8\uACBC\uB2E4."
-    start: 4.06
-    end: 7.85
-  keepBgm: 1
-  newBgm: {fileID: 0}
+  - text: "\uadf8 \ubd09\uc778\uc740 \uc601\uc6d0\ud788 \ubc84\ud2f8 \uac83\ub9cc \uac19\uc558\ub2e8\ub2e4."
+    start: 0.72
+    end: 5.01
+  - text: "\ud5c8\ub098 \uc624\ub79c \uc138\uc6d4\uc774 \ud750\ub974\uace0 \ub098\ub2c8,"
+    start: 5.56
+    end: 8.48
+  - text: "\ubd09\uc778\uc5d0\ub3c4 \uae08\uc774 \uac00\uae30 \uc2dc\uc791\ud588\uc9c0."
+    start: 8.48
+    end: 12.01
+  keepBgm: 0
+  newBgm: {fileID: 8300000, guid: d0e06fb6a7f94a5897425200a211a45d, type: 3}
+  newBgmVolume: 0.30
+  entrySfx: {fileID: 8300000, guid: c3fc3a9337fe483f8b1cf67e14266c8f, type: 3}
+  transitionSfx: {fileID: 8300000, guid: 3f8c90d8f0f24e17be4c5266db88dd09, type: 3}
+  transitionSfxAt: 12.42
   enableSfx: 1
-  sfx: {fileID: 8300000, guid: eaacc8b84bc46ac4ebdac53b72112989, type: 3}
-  sfxAt: 7.9
+  sfx: {fileID: 8300000, guid: 90ea772909d541909aca42a96b4ec8d3, type: 3}
+  sfxAt: 9.91

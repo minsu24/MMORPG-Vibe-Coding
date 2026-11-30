@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using EasternFantasy.Player;
 using UnityEngine;
@@ -150,7 +150,7 @@ namespace EasternFantasy.Skill
             if (!SkillResourcePayment.TrySpend(entity, skill)) return false;
             if (skill == dashSkill) PlayDashSound();
             if (skill == energyWaveSkill) PlayWaveChargeSound();
-            float cooldown = skill.GetCooldownSeconds(skillSystem.GetSkillLevel(skill));
+            float cooldown = skillSystem.GetCooldownSeconds(skill);
             if (cooldown > 0f)
                 cooldownEnds[skill] = Time.time + cooldown;
             return true;

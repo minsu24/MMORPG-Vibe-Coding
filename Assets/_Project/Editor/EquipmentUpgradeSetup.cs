@@ -153,7 +153,7 @@ namespace EasternFantasy.EditorTools
             var frames=new List<Image>();var icons=new List<Image>();var labels=new List<TMP_Text>();
             for(int i=0;i<4;i++)
             {
-                float x=(i-1.5f)*161f;
+                float x=(i-1.5f)*212f;
                 var frame=Image("Material_"+i,panel.transform,sprites["MaterialEmpty"],new Vector2(x,-109),new Vector2(106,106));
                 frame.preserveAspect=true;
                 var material=frame.gameObject.AddComponent<UpgradeDropSlotUI>();
@@ -163,13 +163,13 @@ namespace EasternFantasy.EditorTools
                 var icon=Image("Icon",frame.transform,null,Vector2.zero,new Vector2(80,80));
                 icon.preserveAspect=true;icon.raycastTarget=false;
                 ItemGradeVisual.CenterInUpgradeFrame(icon,frame);
-                var label=Text("MaterialLabel_"+i,panel.transform,"재료 없음",new Vector2(x,-177),new Vector2(152,38),16);
+                var label=Text("MaterialLabel_"+i,panel.transform,"재료 없음",new Vector2(x,-193),new Vector2(204,68),20);
                 frames.Add(frame);icons.Add(icon);labels.Add(label);
             }
-            var message=Text("Message",panel.transform,"",new Vector2(0,-208),new Vector2(790,22),16);
-            var bar=Image("CostBar",panel.transform,sprites["CostBar"],new Vector2(0,-243),new Vector2(680,38));
+            var message=Text("Message",panel.transform,"",new Vector2(0,-238),new Vector2(790,32),16);
+            var bar=Image("CostBar",panel.transform,sprites["CostBar"],new Vector2(0,-278),new Vector2(680,38));
             var cost=Text("Cost",bar.transform,"필요 엽전 미설정",Vector2.zero,new Vector2(600,30),18);
-            var confirm=Button("Confirm",panel.transform,"승급 확인",new Vector2(0,-287),new Vector2(384,48),sprites["ConfirmNormal"]);
+            var confirm=Button("Confirm",panel.transform,"승급 확인",new Vector2(0,-324),new Vector2(384,48),sprites["ConfirmNormal"]);
             confirm.gameObject.AddComponent<UpgradeConfirmFeedback>();
             confirm.transition=Selectable.Transition.SpriteSwap;
             confirm.spriteState=new SpriteState {highlightedSprite=sprites["ConfirmPressed"],pressedSprite=sprites["ConfirmPressed"],
