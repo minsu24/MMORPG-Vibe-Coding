@@ -13,8 +13,10 @@ namespace EasternFantasy.Quest
         [SerializeField] private DialogueSequence progressDialogue;
         [SerializeField] private DialogueSequence completionDialogue;
         [SerializeField] private DialogueSequence RegularDialogue;
-        [Tooltip("Random conversations for an NPC without an assigned quest.")]
+        [Tooltip("Random conversations used without a quest, or after completion when enabled below.")]
         [SerializeField] private DialogueSequence[] ambientDialogues = System.Array.Empty<DialogueSequence>();
+        [Tooltip("Use random conversations after this NPC's current quest has been completed.")]
+        [SerializeField] private bool ambientAfterQuestCompletion;
         [SerializeField] private DialogueSequence unavailableDialogue;
         [SerializeField] private bool allowQuestOffer = true;
         [SerializeField] private bool allowQuestTurnIn = true;
@@ -84,7 +86,8 @@ namespace EasternFantasy.Quest
             var dialogue = DialogueManager.Instance;
             if (dialogue == null || dialogue.IsDialogueActive)
                 return;
-            if (ambientDialogues.Length > 0 && Quest == null)
+            if (ambientDialogues.Length > 0 && (Quest == null || (ambientAfterQuestCompletion
+                && QuestManager.Instance?.FindProgress(Quest)?.Status == QuestStatus.Completed)))
             {
                 PlayAmbientDialogue(dialogue);
                 return;

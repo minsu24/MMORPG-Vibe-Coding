@@ -17,6 +17,13 @@ namespace EasternFantasy.Dungeon
         private bool leaving;
         private string runId;
         private bool rewardsQueued;
+        private string entryScene;
+        private Vector3 entryPosition;
+        public bool TryGetReturn(out string scene, out Vector3 position)
+        {
+            scene = entryScene; position = entryPosition;
+            return !string.IsNullOrEmpty(scene) && !ContainsScene(scene);
+        }
         private MON_Giant[] giants = Array.Empty<MON_Giant>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -36,6 +43,10 @@ namespace EasternFantasy.Dungeon
             var controller = Instantiate(prefab).GetComponent<DungeonRunController>();
             Instance = controller;
             controller.definition = dungeon;
+            string origin = SceneManager.GetActiveScene().name;
+            var actor = FindFirstObjectByType<PlayerMovement2D>();
+            if (!controller.ContainsScene(origin) && actor != null)
+            { controller.entryScene = origin; controller.entryPosition = actor.transform.position; }
             controller.runId = Guid.NewGuid().ToString("N");
             controller.RemainingSeconds = dungeon.timeLimitSeconds;
             controller.ui.HidePrompt();
@@ -102,6 +113,8 @@ namespace EasternFantasy.Dungeon
         {
             if (leaving || PortalSceneTransition.IsTransitioning) return;
             string village = string.IsNullOrEmpty(definition.returnSceneName) ? "PrologueVilage" : definition.returnSceneName;
+            bool returnToEntry = TryGetReturn(out string origin, out Vector3 position);
+            if (returnToEntry) village = origin;
             if (!Application.CanStreamedLevelBeLoaded(village))
             { Debug.LogError("PrologueVilage must be enabled in Build Settings."); return; }
             leaving = true;
@@ -116,8 +129,9 @@ namespace EasternFantasy.Dungeon
                 { death.Respawn(); return; }
                 if (!player.TryGetComponent<PlayerLocationSetter>(out _)) player.gameObject.AddComponent<PlayerLocationSetter>();
             }
-            if (!PortalSceneTransition.TryLoad(village, definition.returnSpawnPointName,
-                success => { if (this != null) leaving = false; }, playPortalAudio: true)) leaving = false;
+            if (!PortalSceneTransition.TryLoad(village, returnToEntry ? null : definition.returnSpawnPointName,
+                success => { if (this != null) leaving = false; }, playPortalAudio: true,
+                destinationPosition: returnToEntry ? position : (Vector3?)null)) leaving = false;
         }
 
         private void OnDestroy()

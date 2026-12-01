@@ -20,6 +20,7 @@ namespace EasternFantasy.UI
         [SerializeField] private TMP_Text currencyText;
         [SerializeField] private TMP_Text messageText;
         [SerializeField] private ShopSlotUI[] slots;
+        [SerializeField] private ScrollRect itemScroll;
         [SerializeField] private ItemTooltipUI tooltip;
         private ShopSlotUI tooltipSlot;
         private AudioSource transactionAudio;
@@ -116,6 +117,7 @@ namespace EasternFantasy.UI
             SkillWindowUI.Instance?.SetOpen(false);
             Refresh();
             AnimateOpen();
+            ResetItemScroll();
         }
 
         private void PreparePopup()
@@ -303,6 +305,28 @@ namespace EasternFantasy.UI
             selling = value;
             messageText.text = string.Empty;
             Refresh();
+            ResetItemScroll();
+        }
+
+        private void ResetItemScroll()
+        {
+            if (itemScroll == null) return;
+            itemScroll.StopMovement();
+            itemScroll.verticalNormalizedPosition = 1f;
+        }
+
+        private ShopSlotUI GetSlot(int index)
+        {
+            if (index == slots.Length)
+            {
+                var slot = Instantiate(slots[0], slots[0].transform.parent);
+                slot.name = "ShopSlot_" + index;
+                slot.Initialize(this);
+                System.Array.Resize(ref slots, slots.Length + 1);
+                slots[index] = slot;
+            }
+            slots[index].gameObject.SetActive(true);
+            return slots[index];
         }
 
         private void Refresh()
@@ -320,21 +344,26 @@ namespace EasternFantasy.UI
             {
                 foreach (ItemDefinition item in shopkeeper.Stock)
                 {
-                    if (item != null && index < slots.Length)
-                        slots[index++].Bind(item, 0, false);
+                    if (item != null)
+                        GetSlot(index++).Bind(item, 0, false);
                 }
             }
             else if (selling)
             {
                 foreach (InventoryStack stack in inventory.Items)
                 {
-                    if (stack.Item != null && index < slots.Length)
-                        slots[index++].Bind(stack.Item, stack.Quantity, true);
+                    if (stack.Item != null)
+                        GetSlot(index++).Bind(stack.Item, stack.Quantity, true);
                 }
             }
 
             while (index < slots.Length)
-                slots[index++].Clear();
+            {
+                slots[index].Clear();
+                slots[index++].gameObject.SetActive(false);
+            }
+            if (itemScroll != null)
+                LayoutRebuilder.ForceRebuildLayoutImmediate(itemScroll.content);
         }
 
         private void OnCurrencyChanged(int value)

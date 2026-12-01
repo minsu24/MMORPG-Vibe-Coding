@@ -339,6 +339,7 @@ MonoBehaviour:
   settingsRoot: {fileID: 3172038344305526783}
   masterVolumeSlider: {fileID: 6294501861143633359}
   fullscreenToggle: {fileID: 4164052964858017244}
+  settingsButtonSprite: {fileID: -1655109142887154325, guid: 85fff329e0cf8f64792dde6f09f6e1d9, type: 3}
   playerInput: {fileID: 0}
 --- !u!1 &1799048029696741498
 GameObject:

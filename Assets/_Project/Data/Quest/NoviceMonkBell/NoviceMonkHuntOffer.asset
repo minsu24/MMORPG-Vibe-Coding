@@ -16,11 +16,23 @@ MonoBehaviour:
   partnerCharacter: {fileID: 11400000, guid: f0e282e5b16347d68e6fb811e7408634, type: 2}
   lines:
   - speaker: 1
-    text: "\uc55e\uc5d0 \uc0b5\ub4e4\uc774 \ub3cc\uc544\ub2e4\ub140\uc11c \ubb34\uc11c\uc6cc\uc694. \uc800 \ud63c\uc790\uc11c\ub294 \ubabb \uc9c0\ub098\uac00\uaca0\uc5b4\uc694."
+    text: "\uC55E\uC5D0 \uC0B5\uB4E4\uC774 \uB3CC\uC544\uB2E4\uB140\uC11C \uBB34\uC11C\uC6CC\uC694.
+      \n\uC800 \uD63C\uC790\uC11C\uB294 \uBABB \uC9C0\uB098\uAC00\uACA0\uC5B4\uC694."
     classOverrides: []
-    firstAdvancementText:
+    firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
   - speaker: 1
-    text: "\uc0b0\uae38\uc5d0 \uc788\ub294 \uc0b5 \ub2e4\uc12f \ub9c8\ub9ac\ub97c \ucc98\uce58\ud574 \uc8fc\uc2e4\ub798\uc694? \uc800\ub294 \uc5ec\uae30\uc11c \uae30\ub2e4\ub9b4\uac8c\uc694."
+    text: "\uC0B0\uAE38\uC5D0 \uC788\uB294 \uC0B5 \uB2E4\uC12F \uB9C8\uB9AC\uB97C
+      \uCC98\uCE58\uD574 \uC8FC\uC2E4\uB798\uC694? \uC800\uB294 \uC5EC\uAE30\uC11C
+      \uAE30\uB2E4\uB9B4\uAC8C\uC694."
     classOverrides: []
-    firstAdvancementText:
+    firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
+  useDefaultTypingSpeedForVoice: 0
   completionExperience: 0

@@ -51,6 +51,9 @@ namespace EasternFantasy.UI
         private void Update()
         {
             if (GameplayHudVisibility.IsMenuScene) return;
+            PrepareHudSettings();
+            if (Keyboard.current?.escapeKey.wasPressedThisFrame == true && SettingsMenuController.CanOpenWithEscape)
+                OpenHudSettings();
             if (skillSystem == null || currency == null || inventory == null)
                 ResolveReferences();
 

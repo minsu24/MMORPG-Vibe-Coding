@@ -17,27 +17,35 @@ namespace EasternFantasy.UI
         private void Start()
         {
             boss = GetComponent<MON_Giant>();
+            boss.Defeated += OnDefeated;
             if (prefab == null) return;
             ui = Instantiate(prefab);
             // Keep the canvas in the boss scene even if a different additive scene is active.
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(ui.gameObject, gameObject.scene);
             ui.Bind(boss);
-            boss.Defeated += OnDefeated;
         }
 
         private void LateUpdate()
         {
-            if (ui == null || boss == null) return;
+            if (boss == null) return;
             if (boss.IsEncounterEngaged) engaged = true;
+            OptionalHudPanels.SetEncounterHidden(this,
+                engaged && boss.isActiveAndEnabled && boss.HP > 0f && boss.HasLivingBossTarget);
             bool modal = Dungeon.DungeonRunController.Instance != null
                 && Dungeon.DungeonRunController.Instance.IsExitPromptOpen;
-            ui.Refresh(engaged && boss.HasLivingBossTarget && !modal);
+            if (ui != null) ui.Refresh(engaged && boss.HP > 0f && boss.HasLivingBossTarget && !modal);
         }
 
-        private void OnDefeated(EnemyController _) { if (ui != null) ui.Refresh(false); }
-        private void OnDisable() { if (ui != null) ui.Refresh(false); }
+        private void OnDefeated(EnemyController _) => Release();
+        private void OnDisable() => Release();
+        private void Release()
+        {
+            OptionalHudPanels.SetEncounterHidden(this, false);
+            if (ui != null) ui.Refresh(false);
+        }
         private void OnDestroy()
         {
+            Release();
             if (boss != null) boss.Defeated -= OnDefeated;
             if (ui != null) Destroy(ui.gameObject);
         }

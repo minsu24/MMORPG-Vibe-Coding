@@ -1,0 +1,270 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943c0706b1910a944adf89e0ce13dc16, type: 3}
+  m_Name: ChapterOneEnding
+  m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.UI.EndingSequenceData
+  scenes:
+  - sceneName: "\uC7AC\uC559\uC758 \uB05D"
+    artwork: {fileID: 21300000, guid: 49fc8fb605cd1004fa0dfcd7d3263a1b, type: 3}
+    duration: 8.986734
+    motion: 2
+    startScale: 1.1
+    endScale: 1.01
+    startFocus: {x: 0.5, y: 0.5}
+    endFocus: {x: 0.5, y: 0.5}
+    entry: 0
+    entryStrength: 0.12
+    entryDuration: 0.8
+    atmosphere: 1
+    subtitle: "\uB9C8\uCE68\uB0B4 \uC624\uB79C \uC138\uC6D4 \uC808\uC744 \uB4A4\uB36E\uC5C8\uB358
+      \uC694\uAE30\uAC00 \uAC77\uD788\uACE0, \uADF8\uACF3\uC5D0\uB3C4 \uB2E4\uC2DC
+      \uACE0\uC694\uD568\uC774 \uCC3E\uC544\uC654\uB2E4."
+    subtitleStart: 0.6
+    subtitleEnd: 8.636734
+    subtitleCues:
+    - text: "\uB9C8\uCE68\uB0B4 \uC624\uB79C \uC138\uC6D4 \uC808\uC744 \uB4A4\uB36E\uC5C8\uB358
+        \uC694\uAE30\uAC00 \uAC77\uD788\uACE0,"
+      start: 0.6
+      end: 5.25
+    - text: "\uADF8\uACF3\uC5D0\uB3C4 \uB2E4\uC2DC \uACE0\uC694\uD568\uC774 \uCC3E\uC544\uC654\uB2E4."
+      start: 5.45
+      end: 8.636734
+    fadeIn: 0.6
+    fadeOut: 0.35
+    narration: {fileID: 8300000, guid: 91f5c58a35549e24d88096467a491436, type: 3}
+    narrationAt: 0.6
+    fitNarration: 1
+    keepBgm: 1
+    newBgm: {fileID: 8300000, guid: 78446ad43769422095745cc1f209099e, type: 3}
+    bgmVolume: 0.16
+    enableSfx: 1
+    sfx: {fileID: 8300000, guid: f35604d06ef44ee8b265acd689536642, type: 3}
+    sfxAt: 0
+    autoAdvance: 1
+  - sceneName: "\uC0C8\uB85C\uC6B4 \uC7AC\uC559\uB4E4"
+    artwork: {fileID: 21300000, guid: fbcfd573d99312f4bbfa1f4408ce2a0d, type: 3}
+    duration: 11.442245
+    motion: 1
+    startScale: 1.02
+    endScale: 1.1
+    startFocus: {x: 0.5, y: 0.5}
+    endFocus: {x: 0.5, y: 0.5}
+    entry: 0
+    entryStrength: 0.12
+    entryDuration: 0.8
+    atmosphere: 2
+    subtitle: "\uD5C8\uB098 \uC774\uAC83\uC740 \uC218\uB9CE\uC740 \uC7AC\uC559 \uC911
+      \uD558\uB098\uC5D0 \uBD88\uACFC\uD558\uC600\uC73C\uB2C8, \uC138\uC0C1 \uACF3\uACF3\uC5D0\uB294
+      \uC5EC\uC804\uD788 \uC778\uAC04\uC758 \uD798\uC744 \uB6F0\uC5B4\uB118\uB294
+      \uC874\uC7AC\uB4E4\uC774 \uB3C4\uC0AC\uB9AC\uACE0 \uC788\uC5C8\uB2E4."
+    subtitleStart: 0.6
+    subtitleEnd: 11.092244
+    subtitleCues:
+    - text: "\uD5C8\uB098 \uC774\uAC83\uC740 \uC218\uB9CE\uC740 \uC7AC\uC559 \uC911
+        \uD558\uB098\uC5D0 \uBD88\uACFC\uD558\uC600\uC73C\uB2C8,"
+      start: 0.6
+      end: 4.9
+    - text: "\uC138\uC0C1 \uACF3\uACF3\uC5D0\uB294 \uC5EC\uC804\uD788 \uC778\uAC04\uC758
+        \uD798\uC744 \uB6F0\uC5B4\uB118\uB294\n\uC874\uC7AC\uB4E4\uC774 \uB3C4\uC0AC\uB9AC\uACE0
+        \uC788\uC5C8\uB2E4."
+      start: 5.1
+      end: 11.092244
+    fadeIn: 0.6
+    fadeOut: 0.35
+    narration: {fileID: 8300000, guid: 3dcfc4befcca2e34aa41b62749e1ab46, type: 3}
+    narrationAt: 0.6
+    fitNarration: 1
+    keepBgm: 1
+    newBgm: {fileID: 8300000, guid: 3ee157dce0c64c38aa531f339768acff, type: 3}
+    bgmVolume: 0.16
+    enableSfx: 1
+    sfx: {fileID: 8300000, guid: f35604d06ef44ee8b265acd689536642, type: 3}
+    sfxAt: 0
+    autoAdvance: 1
+  - sceneName: "\uAD6C\uBBF8\uD638"
+    artwork: {fileID: 21300000, guid: c1f470356689c0243a50ce90033b16f7, type: 3}
+    duration: 5.4467344
+    motion: 1
+    startScale: 1.02
+    endScale: 1.1
+    startFocus: {x: 0.5, y: 0.5}
+    endFocus: {x: 0.5, y: 0.5}
+    entry: 1
+    entryStrength: 1
+    entryDuration: 0.8
+    atmosphere: 0
+    subtitle: "\uD5C8\uB098 \uAE4A\uC740 \uC0B0\uC5D0\uB294 \uC0AC\uB78C\uC744 \uD640\uB9AC\uB294
+      \uAD6C\uBBF8\uD638\uAC00 \uC788\uC5C8\uACE0,"
+    subtitleStart: 0.85
+    subtitleEnd: 5.0967345
+    subtitleCues:
+    - text: "\uD5C8\uB098 \uAE4A\uC740 \uC0B0\uC5D0\uB294 \uC0AC\uB78C\uC744 \uD640\uB9AC\uB294
+        \uAD6C\uBBF8\uD638\uAC00 \uC788\uC5C8\uACE0,"
+      start: 0.85
+      end: 5.0967345
+    fadeIn: 0.3
+    fadeOut: 0.35
+    narration: {fileID: 8300000, guid: 7a8d5784699a6a64580050ab8a6814fc, type: 3}
+    narrationAt: 0.9
+    fitNarration: 1
+    keepBgm: 1
+    newBgm: {fileID: 0}
+    bgmVolume: 0.16
+    enableSfx: 1
+    sfx: {fileID: 8300000, guid: f35604d06ef44ee8b265acd689536642, type: 3}
+    sfxAt: 0
+    autoAdvance: 1
+  - sceneName: "\uC218\uC778 \uD638\uB791\uC774"
+    artwork: {fileID: 21300000, guid: 886cbef4e1b661548a0017568f860381, type: 3}
+    duration: 6.1520405
+    motion: 1
+    startScale: 1.02
+    endScale: 1.1
+    startFocus: {x: 0.5, y: 0.5}
+    endFocus: {x: 0.5, y: 0.5}
+    entry: 3
+    entryStrength: 1
+    entryDuration: 0.8
+    atmosphere: 0
+    subtitle: "\uD5D8\uC900\uD55C \uBD09\uC6B0\uB9AC\uC5D0\uB294 \uB9F9\uD3ED\uD55C
+      \uC218\uC778 \uD638\uB791\uC774\uAC00 \uAD70\uB9BC\uD588\uC73C\uBA70,"
+    subtitleStart: 0.85
+    subtitleEnd: 5.8020406
+    subtitleCues:
+    - text: "\uD5D8\uC900\uD55C \uBD09\uC6B0\uB9AC\uC5D0\uB294 \uB9F9\uD3ED\uD55C
+        \uC218\uC778 \uD638\uB791\uC774\uAC00 \uAD70\uB9BC\uD588\uC73C\uBA70,"
+      start: 0.85
+      end: 5.8020406
+    fadeIn: 0.3
+    fadeOut: 0.35
+    narration: {fileID: 8300000, guid: 1a23e831ec0ff1d4d824e48354f0069d, type: 3}
+    narrationAt: 0.9
+    fitNarration: 1
+    keepBgm: 1
+    newBgm: {fileID: 0}
+    bgmVolume: 0.16
+    enableSfx: 1
+    sfx: {fileID: 8300000, guid: f35604d06ef44ee8b265acd689536642, type: 3}
+    sfxAt: 0
+    autoAdvance: 1
+  - sceneName: "\uAE30\uB9B0"
+    artwork: {fileID: 21300000, guid: bd2f76c0e1298b740aa879bfbc4e9a86, type: 3}
+    duration: 5.6034694
+    motion: 1
+    startScale: 1.02
+    endScale: 1.1
+    startFocus: {x: 0.5, y: 0.5}
+    endFocus: {x: 0.5, y: 0.5}
+    entry: 2
+    entryStrength: 1
+    entryDuration: 0.8
+    atmosphere: 0
+    subtitle: "\uC2E0\uC218\uC758 \uB545\uC5D0\uB294 \uAE30\uB9B0\uC774 \uCE68\uBB35
+      \uC18D\uC5D0 \uC228 \uC26C\uACE0,"
+    subtitleStart: 0.85
+    subtitleEnd: 5.2534695
+    subtitleCues:
+    - text: "\uC2E0\uC218\uC758 \uB545\uC5D0\uB294 \uAE30\uB9B0\uC774 \uCE68\uBB35
+        \uC18D\uC5D0 \uC228 \uC26C\uACE0,"
+      start: 0.85
+      end: 5.2534695
+    fadeIn: 0.3
+    fadeOut: 0.35
+    narration: {fileID: 8300000, guid: fddfad616e6d6d146a7b11224af65b81, type: 3}
+    narrationAt: 0.9
+    fitNarration: 1
+    keepBgm: 1
+    newBgm: {fileID: 0}
+    bgmVolume: 0.16
+    enableSfx: 1
+    sfx: {fileID: 8300000, guid: f35604d06ef44ee8b265acd689536642, type: 3}
+    sfxAt: 0
+    autoAdvance: 1
+  - sceneName: "\uC774\uBB34\uAE30"
+    artwork: {fileID: 21300000, guid: 2a7d0057151738b48afadd84ed41735f, type: 3}
+    duration: 6.3087754
+    motion: 1
+    startScale: 1.02
+    endScale: 1.1
+    startFocus: {x: 0.5, y: 0.5}
+    endFocus: {x: 0.5, y: 0.5}
+    entry: 3
+    entryStrength: 1
+    entryDuration: 0.8
+    atmosphere: 0
+    subtitle: "\uAE4A\uC740 \uBB3C \uC544\uB798\uC5D0\uB294 \uAC70\uB300\uD55C \uC774\uBB34\uAE30\uAC00
+      \uBAB8\uC744 \uB4A4\uD2C0\uACE0 \uC788\uC5C8\uB2E4."
+    subtitleStart: 0.85
+    subtitleEnd: 5.9587755
+    subtitleCues:
+    - text: "\uAE4A\uC740 \uBB3C \uC544\uB798\uC5D0\uB294 \uAC70\uB300\uD55C \uC774\uBB34\uAE30\uAC00
+        \uBAB8\uC744 \uB4A4\uD2C0\uACE0 \uC788\uC5C8\uB2E4."
+      start: 0.85
+      end: 5.9587755
+    fadeIn: 0.3
+    fadeOut: 0.35
+    narration: {fileID: 8300000, guid: 9b39f49031161f14da018c1c6cf3be32, type: 3}
+    narrationAt: 0.9
+    fitNarration: 1
+    keepBgm: 1
+    newBgm: {fileID: 0}
+    bgmVolume: 0.16
+    enableSfx: 1
+    sfx: {fileID: 8300000, guid: f35604d06ef44ee8b265acd689536642, type: 3}
+    sfxAt: 0
+    autoAdvance: 1
+  - sceneName: "\uC0C8\uB85C\uC6B4 \uC5EC\uC815"
+    artwork: {fileID: 21300000, guid: e161856ecf47d7f4fb9b44ab8367f967, type: 3}
+    duration: 8.156734
+    motion: 1
+    startScale: 1.02
+    endScale: 1.1
+    startFocus: {x: 0.5, y: 0.5}
+    endFocus: {x: 0.5, y: 0.5}
+    entry: 0
+    entryStrength: 0.12
+    entryDuration: 0.8
+    atmosphere: 1
+    subtitle: "\uADF8\uB9AC\uD558\uC5EC, \uC138\uC0C1\uC758 \uADE0\uD615\uC744 \uB418\uCC3E\uAE30
+      \uC704\uD55C \uAE30\uB098\uAE34 \uC5EC\uC815\uC740 \uC774\uC81C \uB9C9 \uC2DC\uC791\uB418\uC5C8\uB2E4."
+    subtitleStart: 0.6
+    subtitleEnd: 7.3567343
+    subtitleCues:
+    - text: "\uADF8\uB9AC\uD558\uC5EC, \uC138\uC0C1\uC758 \uADE0\uD615\uC744 \uB418\uCC3E\uAE30
+        \uC704\uD55C \uAE30\uB098\uAE34 \uC5EC\uC815\uC740"
+      start: 0.6
+      end: 4.7
+    - text: "\uC774\uC81C \uB9C9 \uC2DC\uC791\uB418\uC5C8\uB2E4."
+      start: 4.9
+      end: 7.3567343
+    fadeIn: 0.6
+    fadeOut: 0.8
+    narration: {fileID: 8300000, guid: ffac68240534ef0408482952e218d730, type: 3}
+    narrationAt: 0.6
+    fitNarration: 1
+    keepBgm: 1
+    newBgm: {fileID: 8300000, guid: 78446ad43769422095745cc1f209099e, type: 3}
+    bgmVolume: 0.16
+    enableSfx: 1
+    sfx: {fileID: 8300000, guid: f35604d06ef44ee8b265acd689536642, type: 3}
+    sfxAt: 0
+    autoAdvance: 1
+  font: {fileID: 11400000, guid: a6970fcf3cdaea146800c8032fb7178c, type: 2}
+  illustrationMaterial: {fileID: 2100000, guid: fe94e8fb7828b8242bedd03116ca8512, type: 2}
+  subtitlePrefab: {fileID: 7925449208197331586, guid: 4da75678ecc6f1a4f8f2ce20ea85f8ed, type: 3}
+  allowNextScene: 1
+  completionArtwork: {fileID: 21300000, guid: 46d3fe2c4a837e74999fd5c6d806e611, type: 3}
+  continueButtonSprite: {fileID: -190507313, guid: e44ae44098c5cda468b9a7b8eb4f878b, type: 3}
+  continueButtonPosition: {x: 0, y: -326}
+  continueButtonSize: {x: 520, y: 108}
+  completionFadeSeconds: 0.65
+  completion: 0

@@ -23,6 +23,7 @@ namespace EasternFantasy.UI
                 case "SmogMountain": return "안개 낀 산길";
                 case "MainScreen":
                 case Opening.OpeningCutsceneManager.SceneName:
+                case EndingCreditExit.SceneName:
                 case "ChooseCharactor": return string.Empty;
                 case "MovementPrototype": return "마을 외곽";
                 case "PrologueVilage": return "서막 마을";

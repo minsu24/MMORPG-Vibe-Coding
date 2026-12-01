@@ -25,6 +25,7 @@ namespace EasternFantasy.Saving
         public bool inventoryTutorial, statsTutorial, mapTutorial, companionTutorial, companionGuide, firstDeathGuide;
         public bool statsSkillPracticed;
         public bool soulstoneActivated, soulstoneTutorial, soulstoneVillageAwakened;
+        public string[] miniSoulstoneScenes;
         public string companionsJson;
         public bool shopTutorial, dungeonTutorial, upgradeTutorial;
         public bool dungeonDiscovered;
@@ -37,6 +38,8 @@ namespace EasternFantasy.Saving
         public Vector3 toadPosition;
         public string dungeon;
         public float dungeonSeconds;
+        public string dungeonEntryScene;
+        public Vector3 dungeonEntryPosition;
         public bool dungeonCleared;
         public string dungeonRunId;
         public bool dungeonRewardsQueued;

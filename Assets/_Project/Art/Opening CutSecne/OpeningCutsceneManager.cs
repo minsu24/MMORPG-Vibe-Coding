@@ -32,6 +32,7 @@ namespace EasternFantasy.Opening
         [SerializeField] private TMP_Text subtitleText;
         [SerializeField] private TMP_Text subtitleButtonText;
         [SerializeField] private Button nextHitArea;
+        [SerializeField] private Button nextSceneButton;
         [SerializeField] private VideoPlayer video;
         [SerializeField] private AudioSource videoAudio;
         [SerializeField] private AudioSource bgm;
@@ -89,6 +90,7 @@ namespace EasternFantasy.Opening
                 showSubtitles = PlayerPrefs.GetInt(SubtitlesKey, 1) == 1;
                 AudioListener.volume = PlayerPrefs.GetFloat("Settings.MasterVolume", 1f);
                 nextHitArea.gameObject.SetActive(allowNextScene);
+                if (nextSceneButton != null) nextSceneButton.gameObject.SetActive(allowNextScene);
                 if (allowNextScene && nextSceneClip != null)
                 {
                     UIButtonClickAudio.SuppressDefaultClick(nextHitArea);

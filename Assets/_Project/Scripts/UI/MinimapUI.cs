@@ -8,6 +8,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 namespace EasternFantasy.UI
 {
@@ -35,16 +36,13 @@ namespace EasternFantasy.UI
         }
 
         private static MinimapUI instance;
-        private static readonly HashSet<object> encounterHiders = new HashSet<object>();
         private bool panelRequested;
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetEncounterVisibility() => encounterHiders.Clear();
+        private const string VisibilityKey = "Settings.MinimapVisible";
+        private bool userVisible;
 
         public static void SetEncounterHidden(object owner, bool hidden)
         {
-            if (owner == null) return;
-            if (hidden) encounterHiders.Add(owner); else encounterHiders.Remove(owner);
+            OptionalHudPanels.SetEncounterHidden(owner, hidden);
             if (instance != null) instance.ApplyPanelVisibility();
         }
 
@@ -56,7 +54,7 @@ namespace EasternFantasy.UI
 
         private void ApplyPanelVisibility()
         {
-            if (panelRoot != null) panelRoot.SetActive(panelRequested && encounterHiders.Count == 0);
+            if (panelRoot != null) panelRoot.SetActive(panelRequested && userVisible && !OptionalHudPanels.EncounterHidden);
         }
         private readonly List<GameObject> generatedObjects = new List<GameObject>();
         private readonly List<Marker> markers = new List<Marker>();
@@ -77,6 +75,7 @@ namespace EasternFantasy.UI
                 return;
             }
             instance = this;
+            userVisible = PlayerPrefs.GetInt(VisibilityKey, 1) != 0;
             DontDestroyOnLoad(gameObject);
             ApplyCornerLayout();
             SetPanelVisible(false);
@@ -251,11 +250,23 @@ namespace EasternFantasy.UI
 
         private void LateUpdate()
         {
+            if (OptionalHudPanels.CanToggle && Keyboard.current?.bKey.wasPressedThisFrame == true)
+                Toggle();
+            ApplyPanelVisibility();
             if (panelRoot.activeSelf)
             {
                 UpdateMarkers();
                 if (playerMarker != null) playerMarker.localScale = Vector3.one * (1f + .06f * Mathf.Sin(Time.unscaledTime * 3f));
             }
+        }
+
+        public void Toggle()
+        {
+            if (!OptionalHudPanels.CanToggle) return;
+            userVisible = !userVisible;
+            PlayerPrefs.SetInt(VisibilityKey, userVisible ? 1 : 0);
+            PlayerPrefs.Save();
+            ApplyPanelVisibility();
         }
 
         private void UpdateMarkers()

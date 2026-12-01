@@ -163,7 +163,25 @@ namespace EasternFantasy.Player
         {
             isRespawning = true;
             string currentScene = SceneManager.GetActiveScene().name;
-            if (currentScene == TutorialScene)
+            var dungeon = EasternFantasy.Dungeon.DungeonRunController.Instance;
+            if (dungeon != null && dungeon.TryGetReturn(out string returnScene, out Vector3 returnPosition))
+            {
+                if (!Application.CanStreamedLevelBeLoaded(returnScene))
+                { Debug.LogError($"Dungeon return scene '{returnScene}' is unavailable.", this); yield break; }
+                MapTransferData.Clear();
+                SceneWorldState.CaptureActiveScene();
+                var operation = SceneManager.LoadSceneAsync(returnScene);
+                while (!operation.isDone) yield return null;
+                yield return null;
+                var location = GetComponent<PlayerLocationSetter>();
+                if (location != null) location.TeleportToAndRetarget(returnPosition, Quaternion.identity);
+                else movement.TeleportTo(returnPosition, Quaternion.identity);
+            }
+            else if (MiniSoulstone.TryGetRespawn(out Vector3 checkpoint))
+            {
+                movement.TeleportTo(checkpoint, Quaternion.identity);
+            }
+            else if (currentScene == TutorialScene)
             {
                 movement.TeleportTo(tutorialSpawnPosition, tutorialSpawnRotation);
             }

@@ -38,7 +38,8 @@ public sealed class MON_HumanFacedBird : EnemyController
     private static readonly int WalkCycleSpeed = Animator.StringToHash("walkCycleSpeed");
 
     public bool IsAttacking => isAttacking;
-    public override float ContactDamage => 0f;
+    // The dive has its own swept claw hit; use ordinary contact damage at other times.
+    public override float ContactDamage => isAttacking && attackPhase == AttackPhase.Diving ? 0f : base.ContactDamage;
     public QuestDefinition Quest => questDefinition;
     protected override string DeathAnimationState => "HumanFacedBirdDead";
     protected override float MinimumDeathAnimationDuration => 1.1f;

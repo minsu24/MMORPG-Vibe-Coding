@@ -152,6 +152,8 @@ namespace EasternFantasy.UI
             foreach (Canvas other in FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 if (!other.enabled || other.transform.IsChildOf(transform)) continue;
+                // Credits include the opaque backdrop needed beneath the transition fade.
+                if (other.gameObject.scene.name == EndingCreditExit.SceneName) continue;
                 hiddenCanvases.Add(other);
                 other.enabled = false;
             }

@@ -240,10 +240,12 @@ namespace EasternFantasy.Dungeon
         {
             data.dungeon = SaveAssetCatalog.Id(definition); data.dungeonSeconds = RemainingSeconds; data.dungeonCleared = IsCleared;
             data.dungeonRunId = runId; data.dungeonRewardsQueued = rewardsQueued;
+            data.dungeonEntryScene = entryScene; data.dungeonEntryPosition = entryPosition;
         }
         internal void RestoreSave(SaveGameData data)
         {
             RemainingSeconds = Mathf.Max(.1f, data.dungeonSeconds); IsCleared = data.dungeonCleared;
+            entryScene = data.dungeonEntryScene; entryPosition = data.dungeonEntryPosition;
             runId = string.IsNullOrEmpty(data.dungeonRunId) ? System.Guid.NewGuid().ToString("N") : data.dungeonRunId;
             rewardsQueued = data.dungeonRewardsQueued;
             if (IsCleared) QueueClearRewards();

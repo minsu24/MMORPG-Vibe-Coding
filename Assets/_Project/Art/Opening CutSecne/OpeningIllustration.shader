@@ -6,6 +6,9 @@ Shader "Eastern Fantasy/Opening Illustration"
         _CameraData ("Zoom and focus", Vector) = (1, 0.5, 0.5, 0)
         _EffectData ("Effect and time", Vector) = (0, 0, 0, 8)
         _WipeData ("Wipe", Vector) = (1, 0, 0, 0)
+        _EndingEntry ("Ending entry direction and strength", Vector) = (0, 0, 0, 0)
+        _EndingFromTex ("Previous ending illustration", 2D) = "black" {}
+        _EndingFromCamera ("Previous ending camera", Vector) = (1, 0.5, 0.5, 0)
     }
 
     SubShader
@@ -27,8 +30,8 @@ Shader "Eastern Fantasy/Opening Illustration"
 
             struct AppData { float4 vertex : POSITION; float2 uv : TEXCOORD0; fixed4 color : COLOR; };
             struct Interpolators { float4 vertex : SV_POSITION; float2 uv : TEXCOORD0; fixed4 color : COLOR; };
-            sampler2D _MainTex;
-            float4 _CameraData, _EffectData, _WipeData;
+            sampler2D _MainTex, _EndingFromTex;
+            float4 _CameraData, _EffectData, _WipeData, _EndingEntry, _EndingFromCamera;
 
             Interpolators vert(AppData input)
             {
@@ -75,6 +78,44 @@ Shader "Eastern Fantasy/Opening Illustration"
                 float radius = lerp(0.024, 0.085, seed);
                 float dotShape = 1.0 - smoothstep(radius * 0.18, radius, length(frac(p) - center));
                 return dotShape * step(0.49, seed) * (0.58 + 0.42 * sin(time * 2.6 + seed * 31));
+            }
+
+            float3 endingTravel(float2 uv, float2 artUV, float3 settledColor)
+            {
+                float progress = _EndingEntry.z;
+                float2 direction = _EndingEntry.xy;
+                float speed = smoothstep(0.0, 0.19, progress) * (1.0 - smoothstep(0.63, 1.0, progress));
+                float fromZoom = rcp(max(1.0, _EndingFromCamera.x));
+                float2 fromUV = uv * fromZoom + saturate(_EndingFromCamera.yz) * (1.0 - fromZoom);
+                // Cross several screen widths, then brake into the destination image.
+                fromUV -= direction * progress * progress * 4.5;
+                float arrival = pow(1.0 - smoothstep(0.48, 1.0, progress), 2.0);
+                float2 toUV = artUV + direction * arrival * 1.4;
+                float3 outgoing = 0;
+                float3 incoming = 0;
+                [unroll]
+                for (int tap = -2; tap <= 2; tap++)
+                {
+                    float2 smear = direction * tap * speed * 0.065;
+                    outgoing += tex2D(_EndingFromTex, saturate(fromUV + smear)).rgb * 0.2;
+                    incoming += tex2D(_MainTex, saturate(toUV + smear)).rgb * 0.2;
+                }
+                float3 color = lerp(outgoing, incoming, smoothstep(0.35, 0.82, progress));
+                float across = abs(direction.x) > 0.5 ? uv.y : uv.x;
+                float along = dot(uv, direction);
+                float lane = floor(across * 480.0);
+                float seed = hash(float2(lane, 73.0));
+                float thickness = lerp(0.025, 0.22, hash(float2(lane, 29.0)));
+                float thinLine = 1.0 - smoothstep(thickness * 0.2, thickness,
+                    abs(frac(across * 480.0) - (0.3 + seed * 0.4)));
+                float lengthMask = smoothstep(0.06, 0.70, frac(along * 0.72 + seed * 19.0 - progress * 7.0));
+                float head = dot(uv - 0.5, direction) + 0.5;
+                float streaks = thinLine * step(0.28, seed) * lengthMask
+                    * lerp(0.25, 1.0, seed) * lerp(0.4, 1.0, head);
+                color = lerp(color, float3(0.013, 0.017, 0.026), speed * 0.88);
+                color += float3(0.86, 0.89, 0.95) * streaks * speed * 0.95;
+                color = lerp(color, settledColor, smoothstep(0.91, 1.0, progress));
+                return lerp(settledColor, color, _EndingEntry.w);
             }
 
             fixed4 frag(Interpolators input) : SV_Target
@@ -136,6 +177,20 @@ Shader "Eastern Fantasy/Opening Illustration"
                     color = lerp(color, float3(0.23, 0.088, 0.048), 0.27 * haze);
                     color += float3(0.94, 0.36, 0.08) * sparks * 0.7;
                 }
+
+                else if (mode == 7)
+                {
+                    color += float3(0.95, 0.73, 0.36) * floatingSpecks(uv, time * 0.25, float2(27, 16), 0.5) * 0.24;
+                }
+                else if (mode == 8)
+                {
+                    float mist = wash(scaled * 4.2 - float2(time * 0.09, time * 0.06));
+                    float spread = smoothstep(0.68 - cue * 0.35, 0.86 - cue * 0.25, mist);
+                    color = lerp(color, float3(0.075, 0.035, 0.10), spread * 0.42);
+                }
+
+                if (_EndingEntry.w > 0 && _EndingEntry.z < 1.0)
+                    color = endingTravel(uv, artUV, color);
 
                 // 흩날리는 모래의 경계와 한지 결을 겹친 좌→우 공개·소거입니다.
                 float ragged = (wash(float2(uv.x * 25, uv.y * 13)) - 0.5) * 0.10;

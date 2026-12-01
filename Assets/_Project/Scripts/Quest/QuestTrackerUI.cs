@@ -1,6 +1,8 @@
 using System.Text;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using EasternFantasy.UI;
 
 namespace EasternFantasy.Quest
 {
@@ -15,9 +17,13 @@ namespace EasternFantasy.Quest
         private RectTransform edgeMarker;
         private TMP_Text edgeMarkerText;
         private float nextTargetRefresh;
+        private const string VisibilityKey = "Settings.QuestTrackerVisible";
+        private bool userVisible;
+        private bool hasTrackedQuest;
 
         private void Start()
         {
+            userVisible = PlayerPrefs.GetInt(VisibilityKey, 1) != 0;
             manager = QuestManager.Instance;
             if (manager == null)
             {
@@ -33,6 +39,10 @@ namespace EasternFantasy.Quest
 
         private void Update()
         {
+            if (OptionalHudPanels.CanToggle && Keyboard.current?.lKey.wasPressedThisFrame == true)
+                Toggle();
+            ApplyVisibility();
+            if (!userVisible || OptionalHudPanels.EncounterHidden) return;
             if (edgeMarker == null)
                 return;
             if (Time.unscaledTime >= nextTargetRefresh)
@@ -77,6 +87,22 @@ namespace EasternFantasy.Quest
             edgeMarkerText.text = Mathf.Abs(localPoint.x) > Mathf.Abs(localPoint.y)
                 ? (localPoint.x < 0f ? "< QUEST" : "QUEST >")
                 : (localPoint.y < 0f ? "v QUEST" : "^ QUEST");
+        }
+
+        public void Toggle()
+        {
+            if (!OptionalHudPanels.CanToggle) return;
+            userVisible = !userVisible;
+            PlayerPrefs.SetInt(VisibilityKey, userVisible ? 1 : 0);
+            PlayerPrefs.Save();
+            ApplyVisibility();
+        }
+
+        private void ApplyVisibility()
+        {
+            bool visible = userVisible && !OptionalHudPanels.EncounterHidden;
+            if (trackerRoot != null) trackerRoot.SetActive(visible && hasTrackedQuest);
+            if (!visible && edgeMarker != null) edgeMarker.gameObject.SetActive(false);
         }
 
         private void CreateEdgeMarker()
@@ -207,8 +233,8 @@ namespace EasternFantasy.Quest
                     builder.Append("  COMPLETE");
             }
 
-            bool hasTrackedQuest = builder.Length > 0;
-            trackerRoot.SetActive(hasTrackedQuest);
+            hasTrackedQuest = builder.Length > 0;
+            ApplyVisibility();
             questListText.text = builder.ToString();
         }
 

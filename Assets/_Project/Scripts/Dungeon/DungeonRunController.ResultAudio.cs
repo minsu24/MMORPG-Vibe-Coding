@@ -19,12 +19,18 @@ namespace EasternFantasy.Dungeon
             hasFailed = true;
             ui.HidePrompt();
             PlayResultAudio(false);
+            StartCoroutine(ReturnAfterFailure());
         }
 
         private IEnumerator ShowTimeoutFailure()
         {
             NotifyFailureDisplayed();
             SystemNoticeUI.Show("던전 실패: 제한 시간이 초과되었습니다.", this);
+            yield break;
+        }
+
+        private IEnumerator ReturnAfterFailure()
+        {
             // Let the result cue finish before loading mutes scene audio.
             yield return new WaitForSecondsRealtime(2f);
             ExitToVillage();

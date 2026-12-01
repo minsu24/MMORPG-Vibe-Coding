@@ -42,6 +42,8 @@ namespace EasternFantasy.Quest
         [SerializeField, Min(0)] private int rewardYeopjeon = 20;
         [SerializeField, Min(0)] private int rewardEXP = 100;
         [SerializeField] private QuestItemReward[] rewardItems = Array.Empty<QuestItemReward>();
+        [Tooltip("Title included in the reward display. The encounter's title grant callback handles acquisition.")]
+        [SerializeField] private EasternFantasy.Inventory.ItemDefinition displayedTitleReward;
         [SerializeField] private bool completeAfterTurnInDialogue;
         [SerializeField] private QuestDefinition prerequisiteQuest;
         [SerializeField, TextArea(1, 3)] private string turnInDescription;
@@ -73,6 +75,7 @@ namespace EasternFantasy.Quest
         public int RewardYeopjeon => rewardYeopjeon;
         public int RewardEXP => rewardEXP;
         public IReadOnlyList<QuestItemReward> RewardItems => rewardItems ?? Array.Empty<QuestItemReward>();
+        public EasternFantasy.Inventory.ItemDefinition DisplayedTitleReward => displayedTitleReward;
         public bool CompleteAfterTurnInDialogue => completeAfterTurnInDialogue;
 
         public string TypeLabel

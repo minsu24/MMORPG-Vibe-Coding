@@ -11,7 +11,9 @@ namespace EasternFantasy.UI
         public void Bind(SoulstoneCatalog.Npc npc)
         {
             portrait.portrait = npc.portrait;
-            portrait.SetVerticesDirty();
+            // Switching from the shared village atlas to an individual illustration
+            // must also refresh the CanvasRenderer texture binding.
+            portrait.SetAllDirty();
             caption.text = npc.name;
         }
     }

@@ -10,6 +10,7 @@ public partial class MON_Goblin : EnemyController
 
     private static readonly HashSet<string> defeatedEncounters = new HashSet<string>();
     private string EncounterKey => SceneStateIdentity.Key(gameObject.scene) + ":" + encounterId;
+    private bool hudEncounterEngaged;
     public bool WasDefeatedThisSession => defeatedEncounters.Contains(EncounterKey);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -28,8 +29,16 @@ public partial class MON_Goblin : EnemyController
         TryBeginLeapAttack();
     }
 
+    private void LateUpdate()
+    {
+        if (HasLivingPlayer && (CanDetectLivingPlayer() || HP < maxHP)) hudEncounterEngaged = true;
+        EasternFantasy.UI.OptionalHudPanels.SetEncounterHidden(this,
+            hudEncounterEngaged && HasLivingPlayer && HP > 0f);
+    }
+
     protected override void OnDefeated()
     {
+        EasternFantasy.UI.OptionalHudPanels.SetEncounterHidden(this, false);
         FinishLeapAttack(false);
         defeatedEncounters.Add(EncounterKey);
         base.OnDefeated();
@@ -40,6 +49,8 @@ public partial class MON_Goblin : EnemyController
 
     protected override void OnDisable()
     {
+        EasternFantasy.UI.OptionalHudPanels.SetEncounterHidden(this, false);
+        hudEncounterEngaged = false;
         FinishLeapAttack(false);
         base.OnDisable();
     }

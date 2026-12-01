@@ -1,0 +1,441 @@
+fileFormatVersion: 2
+guid: 9fd5e634cf2d96940814d21710bfe8e2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8608025497721824339
+    second: MiniSoulstoneLoop_0
+  - first:
+      213: -3311793659876093304
+    second: MiniSoulstoneLoop_1
+  - first:
+      213: 7128763367521997510
+    second: MiniSoulstoneLoop_2
+  - first:
+      213: 2535965730738617059
+    second: MiniSoulstoneLoop_3
+  - first:
+      213: 5037683037306830619
+    second: MiniSoulstoneLoop_4
+  - first:
+      213: 70180137565153502
+    second: MiniSoulstoneLoop_5
+  - first:
+      213: -456634571255967014
+    second: MiniSoulstoneLoop_6
+  - first:
+      213: -8216343974302941606
+    second: MiniSoulstoneLoop_7
+  - first:
+      213: 8611572242074934509
+    second: MiniSoulstoneLoop_8
+  - first:
+      213: 5467791456472812903
+    second: MiniSoulstoneLoop_9
+  - first:
+      213: -2760782479757205187
+    second: MiniSoulstoneLoop_10
+  - first:
+      213: 7384614479231340755
+    second: MiniSoulstoneLoop_11
+  - first:
+      213: -308096520058187437
+    second: MiniSoulstoneLoop_12
+  - first:
+      213: -4417610748926509963
+    second: MiniSoulstoneLoop_13
+  - first:
+      213: 5195932611458816117
+    second: MiniSoulstoneLoop_14
+  - first:
+      213: -4449930179836388801
+    second: MiniSoulstoneLoop_15
+  - first:
+      213: 327105787665604115
+    second: MiniSoulstoneLoop_16
+  - first:
+      213: -1799093388118333231
+    second: MiniSoulstoneLoop_17
+  - first:
+      213: -1770023728244780204
+    second: MiniSoulstoneLoop_18
+  - first:
+      213: -6385284076253286008
+    second: MiniSoulstoneLoop_19
+  - first:
+      213: 4136186805356499278
+    second: MiniSoulstoneLoop_20
+  - first:
+      213: 3986523074194935487
+    second: MiniSoulstoneLoop_21
+  - first:
+      213: 6621243200847855100
+    second: MiniSoulstoneLoop_22
+  - first:
+      213: -4581137305319268601
+    second: MiniSoulstoneLoop_23
+  - first:
+      213: 5173223653550326562
+    second: MiniSoulstoneLoop_24
+  - first:
+      213: -3761352274581797237
+    second: MiniSoulstoneLoop_25
+  - first:
+      213: -3459403554615195451
+    second: MiniSoulstoneLoop_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 120.75
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MiniSoulstoneLoop_00
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 362
+        width: 410
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10773481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63e9d8b50b1f97d4383972e5d165f23f
+      internalID: 1382112812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniSoulstoneLoop_01
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 362
+        width: 410
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10773481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98e69b161a106e14cb92844b738e9083
+      internalID: 1269934127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniSoulstoneLoop_02
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 362
+        width: 410
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10773481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d84aa4a8403c5554ca02096ef283181d
+      internalID: 1571761166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniSoulstoneLoop_03
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 362
+        width: 410
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10773481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68074309d0092c94baf94faefec9a647
+      internalID: -609243469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniSoulstoneLoop_04
+      rect:
+        serializedVersion: 2
+        x: 1713
+        y: 362
+        width: 410
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10773481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8317056a28c9fab4c8cdb699cba05375
+      internalID: -770895302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniSoulstoneLoop_05
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 0
+        width: 410
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10773481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba2a05a4ab5540848a14ebf56f4b9247
+      internalID: 246556179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniSoulstoneLoop_06
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 0
+        width: 410
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10773481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af388638e0088104997dabee25f609f4
+      internalID: 1063708099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniSoulstoneLoop_07
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 0
+        width: 410
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10773481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c3998e5c272045448046dde590c3634
+      internalID: 123861093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniSoulstoneLoop_08
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 0
+        width: 410
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10773481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2b7cc805e9edcc4794f0e9a90379392
+      internalID: 1030789269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniSoulstoneLoop_09
+      rect:
+        serializedVersion: 2
+        x: 1713
+        y: 0
+        width: 410
+        height: 362
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10773481}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f000add1d8168c43b4a8c2044a3963e
+      internalID: -1198259528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: abe9c92e742b4994faf7300612c8b27c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      MiniSoulstoneLoop_00: 1382112812
+      MiniSoulstoneLoop_01: 1269934127
+      MiniSoulstoneLoop_02: 1571761166
+      MiniSoulstoneLoop_03: -609243469
+      MiniSoulstoneLoop_04: -770895302
+      MiniSoulstoneLoop_05: 246556179
+      MiniSoulstoneLoop_06: 1063708099
+      MiniSoulstoneLoop_07: 123861093
+      MiniSoulstoneLoop_08: 1030789269
+      MiniSoulstoneLoop_09: -1198259528
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

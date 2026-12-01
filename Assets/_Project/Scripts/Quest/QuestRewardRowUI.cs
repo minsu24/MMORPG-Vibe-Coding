@@ -26,6 +26,7 @@ namespace EasternFantasy.Quest
 
         public void Show(QuestDefinition quest, TMP_Text source, ItemDefinition title = null)
         {
+            title ??= quest.DisplayedTitleReward;
             gameObject.SetActive(true);
             foreach (var entry in entries) Destroy(entry);
             entries.Clear();

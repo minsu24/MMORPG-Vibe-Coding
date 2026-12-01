@@ -42,12 +42,14 @@ namespace EasternFantasy.UI
         }
         internal static void CaptureSave(SaveGameData data)
         {
+            data.miniSoulstoneScenes = MiniSoulstone.Capture();
             data.soulstoneActivated = IsActivated;
             data.soulstoneTutorial = TutorialCompleted;
             data.soulstoneVillageAwakened = VillageAwakened;
         }
         internal static void RestoreSave(SaveGameData data)
         {
+            MiniSoulstone.Restore(data.miniSoulstoneScenes);
             SoulstoneTutorialUI.Instance?.Cancel();
             SoulstoneWindowUI.Instance?.Close();
             states[CharacterSelectionState.SelectedClass] = new State {

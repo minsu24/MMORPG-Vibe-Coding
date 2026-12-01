@@ -1423,6 +1423,7 @@ MonoBehaviour:
   prefab: {fileID: 2136741122967023908, guid: 357980ba31c29eb40ac0c24f391172ce, type: 3}
   encounterPortals:
   - {fileID: 1616281543}
+  - {fileID: 957680022}
 --- !u!114 &751033159
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1628,6 +1629,68 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!1001 &957680021
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 944148303065676521, guid: 528c89e48e9351a428640cf56c3eeff2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 944148303065676521, guid: 528c89e48e9351a428640cf56c3eeff2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -6.6192174
+      objectReference: {fileID: 0}
+    - target: {fileID: 944148303065676521, guid: 528c89e48e9351a428640cf56c3eeff2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 944148303065676521, guid: 528c89e48e9351a428640cf56c3eeff2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 944148303065676521, guid: 528c89e48e9351a428640cf56c3eeff2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 944148303065676521, guid: 528c89e48e9351a428640cf56c3eeff2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 944148303065676521, guid: 528c89e48e9351a428640cf56c3eeff2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 944148303065676521, guid: 528c89e48e9351a428640cf56c3eeff2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 944148303065676521, guid: 528c89e48e9351a428640cf56c3eeff2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 944148303065676521, guid: 528c89e48e9351a428640cf56c3eeff2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3409228238331152110, guid: 528c89e48e9351a428640cf56c3eeff2, type: 3}
+      propertyPath: m_Name
+      value: MiniSoulstone
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 528c89e48e9351a428640cf56c3eeff2, type: 3}
+--- !u!1 &957680022 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3409228238331152110, guid: 528c89e48e9351a428640cf56c3eeff2, type: 3}
+  m_PrefabInstance: {fileID: 957680021}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1013895337
 GameObject:
   m_ObjectHideFlags: 0
@@ -3289,6 +3352,7 @@ MonoBehaviour:
   completionDialogue: {fileID: 0}
   RegularDialogue: {fileID: 0}
   ambientDialogues: []
+  ambientAfterQuestCompletion: 0
   unavailableDialogue: {fileID: 0}
   allowQuestOffer: 0
   allowQuestTurnIn: 1
@@ -3457,3 +3521,4 @@ SceneRoots:
   - {fileID: 2105000002}
   - {fileID: 1568912492}
   - {fileID: 1875331428}
+  - {fileID: 957680021}

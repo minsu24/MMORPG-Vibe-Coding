@@ -1,0 +1,407 @@
+fileFormatVersion: 2
+guid: 8aab8b4881e60da44963e0cb94725872
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7561644533384785266
+    second: MiniSoulstoneActivation_0
+  - first:
+      213: 8321515796157943695
+    second: MiniSoulstoneActivation_1
+  - first:
+      213: 2535472122014810299
+    second: MiniSoulstoneActivation_2
+  - first:
+      213: -7698896383479712774
+    second: MiniSoulstoneActivation_3
+  - first:
+      213: -4242004775059866749
+    second: MiniSoulstoneActivation_4
+  - first:
+      213: -1996546901793962299
+    second: MiniSoulstoneActivation_5
+  - first:
+      213: 7585751475638230497
+    second: MiniSoulstoneActivation_6
+  - first:
+      213: 859622477752934161
+    second: MiniSoulstoneActivation_7
+  - first:
+      213: 2054050686451103717
+    second: MiniSoulstoneActivation_8
+  - first:
+      213: 3301074717281213202
+    second: MiniSoulstoneActivation_9
+  - first:
+      213: -2960357477736792207
+    second: MiniSoulstoneActivation_10
+  - first:
+      213: 3236244266884945994
+    second: MiniSoulstoneActivation_11
+  - first:
+      213: 534100595274564490
+    second: MiniSoulstoneActivation_12
+  - first:
+      213: -2355316072688050806
+    second: MiniSoulstoneActivation_13
+  - first:
+      213: 2347688927583059303
+    second: MiniSoulstoneActivation_14
+  - first:
+      213: -3252306803091984603
+    second: MiniSoulstoneActivation_15
+  - first:
+      213: 37205852358022841
+    second: MiniSoulstoneActivation_16
+  - first:
+      213: -1027255637075725348
+    second: MiniSoulstoneActivation_17
+  - first:
+      213: 3549807755045392006
+    second: MiniSoulstoneActivation_18
+  - first:
+      213: -8557089211387111665
+    second: MiniSoulstoneActivation_19
+  - first:
+      213: 5600674372206196886
+    second: MiniSoulstoneActivation_20
+  - first:
+      213: -7172263563677020656
+    second: MiniSoulstoneActivation_21
+  - first:
+      213: -5196041574647637553
+    second: MiniSoulstoneActivation_22
+  - first:
+      213: 6752613657564978427
+    second: MiniSoulstoneActivation_23
+  - first:
+      213: 5683650416223018852
+    second: MiniSoulstoneActivation_24
+  - first:
+      213: 8943177777776418289
+    second: MiniSoulstoneActivation_25
+  - first:
+      213: 8198408423143113142
+    second: MiniSoulstoneActivation_26
+  - first:
+      213: -9202315088892485180
+    second: MiniSoulstoneActivation_27
+  - first:
+      213: -7570515999755724105
+    second: MiniSoulstoneActivation_28
+  - first:
+      213: 8076316862432156778
+    second: MiniSoulstoneActivation_29
+  - first:
+      213: 3411081736395038715
+    second: MiniSoulstoneActivation_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 140
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MiniSoulstoneActivation_00
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 443.5
+        width: 440
+        height: 443.5
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09921082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d18f5e550e33934abad7a0b50c86254
+      internalID: -290538750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniSoulstoneActivation_01
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 443.5
+        width: 440
+        height: 443.5
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09921082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37d4f0499fbf55d4eb0f1727ee863c4a
+      internalID: 458781350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniSoulstoneActivation_02
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 443.5
+        width: 440
+        height: 443.5
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09921082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 255c8fbabde4cde41a579a2814b9cba3
+      internalID: 1956063789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniSoulstoneActivation_03
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 443.5
+        width: 440
+        height: 443.5
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09921082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bddffa2c662c3947816997b57255491
+      internalID: 2033972543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniSoulstoneActivation_04
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 0
+        width: 440
+        height: 443.5
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09921082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb69aaaf681a8ce4cbe812409c03f549
+      internalID: -1214781531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniSoulstoneActivation_05
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 0
+        width: 440
+        height: 443.5
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09921082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb9fe34d13947ba42b23af74a853c6b3
+      internalID: -144138545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniSoulstoneActivation_06
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 0
+        width: 440
+        height: 443.5
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09921082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61d078ff54307e0499abce00567f7295
+      internalID: -1440389717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MiniSoulstoneActivation_07
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 0
+        width: 440
+        height: 443.5
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09921082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a27c74ecf6a12754aa0c99d11dda05d2
+      internalID: 1399685814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a7d18b91d944bf14fba931ac6d3ad710
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      MiniSoulstoneActivation_00: -290538750
+      MiniSoulstoneActivation_01: 458781350
+      MiniSoulstoneActivation_02: 1956063789
+      MiniSoulstoneActivation_03: 2033972543
+      MiniSoulstoneActivation_04: -1214781531
+      MiniSoulstoneActivation_05: -144138545
+      MiniSoulstoneActivation_06: -1440389717
+      MiniSoulstoneActivation_07: 1399685814
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

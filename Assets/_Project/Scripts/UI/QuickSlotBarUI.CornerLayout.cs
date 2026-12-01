@@ -59,6 +59,12 @@ namespace EasternFantasy.UI
         public void OpenHudSettings()
         {
             if (GameplayHudVisibility.IsMenuScene || SceneLoadingScreen.IsVisible) return;
+            PrepareHudSettings();
+            activeHudSettings?.Open();
+        }
+
+        private void PrepareHudSettings()
+        {
             if (activeHudSettings == null)
             {
                 foreach (var candidate in FindObjectsByType<SettingsMenuController>(FindObjectsInactive.Include, FindObjectsSortMode.None))
@@ -80,7 +86,6 @@ namespace EasternFantasy.UI
                 canvas.overrideSorting = true; canvas.sortingOrder = 1000;
                 if (activeHudSettings.GetComponent<GraphicRaycaster>() == null) activeHudSettings.gameObject.AddComponent<GraphicRaycaster>();
             }
-            activeHudSettings.Open();
         }
     }
 }

@@ -144,7 +144,7 @@ Transform:
   m_GameObject: {fileID: 26524181}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.5, y: -4.56, z: 0}
+  m_LocalPosition: {x: 14.5, y: -4.56, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -183,7 +183,6 @@ Transform:
   - {fileID: 26524182}
   - {fileID: 954500847}
   - {fileID: 915076120}
-  - {fileID: 516822891}
   m_Father: {fileID: 754294200}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &196609362
@@ -636,17 +635,18 @@ PrefabInstance:
       value: In_OldTempleCenter_Portal
       objectReference: {fileID: 0}
     - target: {fileID: 7851668189856598021, guid: 12a317f2a7fb43849834d9075fdd8cd5, type: 3}
+      propertyPath: questBlockedMessage
+      value: "\uB098\uADF8\uB124\uC5D0\uAC8C \uD574\uACE8 \uC2B9\uB824 \uD018\uC2A4\uD2B8\uB97C
+        \uC218\uB77D\uD55C \uB4A4 \uC774\uB3D9\uD558\uC138\uC694."
+      objectReference: {fileID: 0}
+    - target: {fileID: 7851668189856598021, guid: 12a317f2a7fb43849834d9075fdd8cd5, type: 3}
       propertyPath: requiresToadNecklace
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7851668189856598021, guid: 12a317f2a7fb43849834d9075fdd8cd5, type: 3}
       propertyPath: requiredAcceptedQuest
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: c1e3f54d75a14bbc9b648a272a3f4954, type: 2}
-    - target: {fileID: 7851668189856598021, guid: 12a317f2a7fb43849834d9075fdd8cd5, type: 3}
-      propertyPath: questBlockedMessage
-      value: "\uB098\uADF8\uB124\uC5D0\uAC8C \uD574\uACE8 \uC2B9\uB824 \uD018\uC2A4\uD2B8\uB97C \uC218\uB77D\uD55C \uB4A4 \uC774\uB3D9\uD558\uC138\uC694."
-      objectReference: {fileID: 0}
     - target: {fileID: 9049590211872152372, guid: 12a317f2a7fb43849834d9075fdd8cd5, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -660,37 +660,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 12a317f2a7fb43849834d9075fdd8cd5, type: 3}
---- !u!1 &516822890
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 516822891}
-  m_Layer: 0
-  m_Name: SpawnPoint_6
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &516822891
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 516822890}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 32, y: -4.56, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 174787766}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &667665329
 GameObject:
   m_ObjectHideFlags: 0
@@ -855,9 +824,8 @@ MonoBehaviour:
   - {fileID: 26524182}
   - {fileID: 954500847}
   - {fileID: 915076120}
-  - {fileID: 516822891}
   spawnedMonsterRoot: {fileID: 1632914303}
-  maximumAlive: 5
+  maximumAlive: 4
   initialSpawnDelay: 0
   refillInterval: 10
   spawnContactGraceSeconds: 0.7
@@ -1073,7 +1041,7 @@ Transform:
   m_GameObject: {fileID: 915076119}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 25.5, y: -4.56, z: 0}
+  m_LocalPosition: {x: 31.5, y: -4.56, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1104,7 +1072,7 @@ Transform:
   m_GameObject: {fileID: 954500846}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 19, y: -4.56, z: 0}
+  m_LocalPosition: {x: 23, y: -4.56, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1548,6 +1516,7 @@ MonoBehaviour:
   progressDialogue: {fileID: 11400000, guid: 051ce6360a265fd4386d8b219212b120, type: 2}
   completionDialogue: {fileID: 11400000, guid: 48ef7afba318fbd45a5f24735103da77, type: 2}
   RegularDialogue: {fileID: 11400000, guid: 0c80a37e1b8d3c1428fb4fcb6d33feaf, type: 2}
+  ambientDialogues: []
   unavailableDialogue: {fileID: 0}
   allowQuestOffer: 1
   allowQuestTurnIn: 1

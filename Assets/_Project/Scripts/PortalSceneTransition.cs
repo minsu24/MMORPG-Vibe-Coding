@@ -14,7 +14,7 @@ public sealed class PortalSceneTransition : MonoBehaviour
     private bool busy;
 
     public static bool TryLoad(string sceneName, string spawnPointName, Action<bool> completed = null,
-        bool showLoadingScreen = false, bool playPortalAudio = false)
+        bool showLoadingScreen = false, bool playPortalAudio = false, Vector3? destinationPosition = null)
     {
         if (IsTransitioning || SceneLoadingScreen.IsVisible) return false;
         if (string.IsNullOrWhiteSpace(sceneName) || !Application.CanStreamedLevelBeLoaded(sceneName))
@@ -31,11 +31,11 @@ public sealed class PortalSceneTransition : MonoBehaviour
         SaveGameService.SaveNow(out _);
         instance.busy = true;
         if (playPortalAudio) PortalAudioCue.Play("Audio/PortalEnter", .081f, .7f, 1.2f, persistent: true);
-        instance.StartCoroutine(instance.Transfer(sceneName, spawnPointName, completed, showLoadingScreen, playPortalAudio));
+        instance.StartCoroutine(instance.Transfer(sceneName, spawnPointName, completed, showLoadingScreen, playPortalAudio, destinationPosition));
         return true;
     }
 
-    private IEnumerator Transfer(string sceneName, string spawnPointName, Action<bool> completed, bool showLoadingScreen, bool playPortalAudio)
+    private IEnumerator Transfer(string sceneName, string spawnPointName, Action<bool> completed, bool showLoadingScreen, bool playPortalAudio, Vector3? destinationPosition)
     {
         bool loaded = false;
         var player = FindFirstObjectByType<PlayerMovement2D>();
@@ -75,6 +75,8 @@ public sealed class PortalSceneTransition : MonoBehaviour
                 yield return null;
                 // Selecting a saved character may load a second scene and restore a saved position.
                 while (SaveGameService.IsRestoring) yield return null;
+                if (destinationPosition.HasValue && player != null)
+                    player.GetComponent<PlayerLocationSetter>()?.TeleportToAndRetarget(destinationPosition.Value, Quaternion.identity);
                 SceneLoadingScreen.Report(0.8f);
             }
             else

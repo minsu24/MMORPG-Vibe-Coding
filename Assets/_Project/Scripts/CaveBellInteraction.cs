@@ -47,6 +47,7 @@ public sealed class CaveBellInteraction : MonoBehaviour
     private readonly Dictionary<Canvas, bool> hiddenCanvases = new();
     private bool exitRequested;
     private float originalVolume;
+    private readonly List<(GameObject wave, Material material, double start)> soundWaves = new();
     public bool IsPlaying { get; private set; }
     public static bool IsViewing => activeBell != null && activeBell.IsPlaying;
 
@@ -179,15 +180,24 @@ public sealed class CaveBellInteraction : MonoBehaviour
         Vector3 overviewPosition = new(backgroundCenter.x, backgroundCenter.y, originalPosition.z);
         float size = Mathf.Max(overviewSize, originalSize);
         double started = Time.unscaledTimeAsDouble;
-        int strikes = 0;
+        int soundPlays = 0;
+        int waves = 0;
+        // Each clip contains two bell strikes, approximately 2.5 seconds apart.
+        float[] waveTimes = { .5f, .5f + swingSeconds, 3f, 3f + swingSeconds };
         while (view != null && !exitRequested)
         {
             float elapsed = (float)(Time.unscaledTimeAsDouble - started);
-            if (strikes < 2 && elapsed >= strikes * swingSeconds)
+            if (soundPlays < 2 && elapsed >= soundPlays * swingSeconds)
             {
                 sound.PlayOneShot(bellSound);
-                strikes++;
+                soundPlays++;
             }
+            while (waves < waveTimes.Length && elapsed >= waveTimes[waves])
+            {
+                CreateSoundWave(started + waveTimes[waves]);
+                waves++;
+            }
+            UpdateSoundWaves();
 
             // Four swings continue on the unscaled clock, then settle at rest.
             if (elapsed < swingSeconds * 4f)
@@ -229,6 +239,54 @@ public sealed class CaveBellInteraction : MonoBehaviour
 
     private static float Ease(float t) => Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t));
 
+    private void CreateSoundWave(double start)
+    {
+        var shader = Resources.Load<Shader>("BellSoundDistortion");
+        if (shader == null) return;
+        var wave = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        wave.name = "Bell Sound Wave";
+        wave.transform.SetParent(transform, false);
+        var collider = wave.GetComponent<Collider>();
+        if (collider != null) Destroy(collider);
+        var material = new Material(shader);
+        var renderer = wave.GetComponent<MeshRenderer>();
+        renderer.sharedMaterial = material;
+        renderer.sortingOrder = 32767;
+        soundWaves.Add((wave, material, start));
+    }
+
+    private void UpdateSoundWaves()
+    {
+        // Reach beyond the widest overview corner, even while the camera is pulling back.
+        float halfHeight = Mathf.Max(overviewSize, originalSize);
+        float halfWidth = halfHeight * (view != null ? view.aspect : 1.78f);
+        float distance = Vector2.Distance(transform.position, backgroundCenter);
+        float maxRadius = distance + Mathf.Sqrt(halfWidth * halfWidth + halfHeight * halfHeight) + 2f;
+        for (int i = soundWaves.Count - 1; i >= 0; i--)
+        {
+            var (wave, material, start) = soundWaves[i];
+            float t = (float)((Time.unscaledTimeAsDouble - start) / 3.2);
+            if (t >= 1f)
+            {
+                if (wave != null) Destroy(wave);
+                if (material != null) Destroy(material);
+                soundWaves.RemoveAt(i);
+                continue;
+            }
+            if (wave == null || material == null) { soundWaves.RemoveAt(i); continue; }
+            wave.SetActive(t >= 0f);
+            if (t < 0f) continue;
+            float radius = Mathf.Lerp(.3f, maxRadius, t);
+            Vector3 center = image != null ? image.bounds.center : transform.position;
+            center.z = view != null ? view.transform.position.z + view.nearClipPlane + .1f : transform.position.z;
+            wave.transform.position = center;
+            wave.transform.rotation = Quaternion.identity;
+            wave.transform.localScale = new Vector3(maxRadius * 2f / Mathf.Abs(transform.lossyScale.x), maxRadius * 2f / Mathf.Abs(transform.lossyScale.y), 1f);
+            material.SetFloat("_Radius", radius / maxRadius);
+            material.SetFloat("_Fade", Mathf.SmoothStep(1f, 0f, t));
+        }
+    }
+
     private void ShowFrame(int index)
     {
         if (image != null && frames != null && index < frames.Length) image.sprite = frames[index];
@@ -236,6 +294,12 @@ public sealed class CaveBellInteraction : MonoBehaviour
 
     private void Restore()
     {
+        foreach (var wave in soundWaves)
+        {
+            if (wave.wave != null) Destroy(wave.wave);
+            if (wave.material != null) Destroy(wave.material);
+        }
+        soundWaves.Clear();
         if (ownsCamera && view != null)
         {
             view.transform.SetPositionAndRotation(originalPosition, originalRotation);
