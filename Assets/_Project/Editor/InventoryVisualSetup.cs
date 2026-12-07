@@ -151,7 +151,7 @@ namespace EasternFantasy.EditorTools
 
             SetRect(panel.Find("Title") as RectTransform, new Vector2(0f, 374f), new Vector2(600f, 54f));
             SetRect(panel.Find("Currency") as RectTransform, new Vector2(285f, 323f), new Vector2(220f, 42f));
-            SetRect(panel.Find("CloseHint") as RectTransform, new Vector2(0f, -394f), new Vector2(500f, 36f));
+            SetRect(panel.Find("CloseHint") as RectTransform, new Vector2(220f, -355f), new Vector2(180f, 42f));
 
             SetupTab(panel.Find("장비Tab"), new Vector2(-228f, 303f), sprites);
             SetupTab(panel.Find("소비Tab"), new Vector2(0f, 303f), sprites);

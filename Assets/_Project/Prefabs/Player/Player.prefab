@@ -754,7 +754,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1
   jumpSound: {fileID: 8300000, guid: afe3c1abd2964010adc2ac60596f39c0, type: 3}
-  jumpVolume: 0.255
+  jumpVolume: 0.30
   jumpPitch: 1
   landingSound: {fileID: 0}
   landingVolume: 0.255

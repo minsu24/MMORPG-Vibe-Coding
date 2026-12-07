@@ -184,7 +184,7 @@ MonoBehaviour:
   activeQuestSprite: {fileID: -5322096615571189214, guid: 8b2187c6069567042bd2b55b2acf8248, type: 3}
   readyQuestSprite: {fileID: -4344760452935800902, guid: 8b2187c6069567042bd2b55b2acf8248, type: 3}
   mapPadding: 1.5
-  mapZoom: 1.2
+  mapZoom: 1.5
   terrainColor: {r: 0.26, g: 0.4, b: 0.36, a: 1}
 --- !u!225 &2243434430411157497
 CanvasGroup:

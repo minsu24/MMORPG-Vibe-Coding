@@ -17,7 +17,7 @@ namespace EasternFantasy.Dungeon
         {
             if (IsCleared || leaving || hasFailed || !ContainsScene(SceneManager.GetActiveScene().name)) return;
             hasFailed = true;
-            ui.HidePrompt();
+            ui.HideExitButton();
             PlayResultAudio(false);
             StartCoroutine(ReturnAfterFailure());
         }
@@ -48,7 +48,7 @@ namespace EasternFantasy.Dungeon
                 source.loop = false;
                 source.spatialBlend = 0f;
                 source.priority = 32;
-                source.volume = cleared ? .8f : .65f;
+                source.volume = cleared ? .45f : .58f;
                 source.clip = clip;
                 source.Play();
             }

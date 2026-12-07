@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+using UnityEngine;
+
+using EasternFantasy.Player;
 
 namespace EasternFantasy.Skill
 {
@@ -17,6 +19,7 @@ namespace EasternFantasy.Skill
         private void Awake() => spriteRenderer = GetComponent<SpriteRenderer>();
         public void Play(float pathLength, float pathHeight, float facing, SpriteRenderer character)
         {
+            if (character != null && !PlayerCombatEffect.Track(gameObject, character.GetComponentInParent<PlayerEntity>())) return;
             length = Mathf.Max(0.01f, pathLength);
             height = Mathf.Max(0.01f, pathHeight);
             direction = facing < 0f ? -1f : 1f;

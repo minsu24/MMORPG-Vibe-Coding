@@ -17,7 +17,7 @@ namespace EasternFantasy.Quest
         private QuestManager quests;
         private DialogueManager dialogue;
         private MON_Frog boss;
-        private bool defeated, offerPending, inspecting, claiming, explanationPending, equipmentPresentationPending;
+        private bool defeated, inspecting, claiming, explanationPending, equipmentPresentationPending;
         private bool hasDeathPosition;
         private PlayerInventory inspectingInventory;
         private Vector3 deathPosition;
@@ -120,19 +120,10 @@ namespace EasternFantasy.Quest
                 EquipmentWindowUI.Instance.Refresh();
                 equipmentPresentationPending = !EquipmentWindowUI.Instance.IsOpen;
             }
-            if (!offerPending) return;
-            foreach (var giver in FindObjectsByType<QuestGiver>(FindObjectsSortMode.None))
-                if (giver.Quest == Definition.quest && giver.CanOfferQuest)
-                {
-                    offerPending = false;
-                    giver.OfferQuest();
-                    break;
-                }
         }
         private void DialogueCompleted(DialogueSequence sequence)
         {
             if (Definition == null) return;
-            if (sequence == Definition.prerequisiteCompletion) offerPending = true;
             if (sequence == Definition.accessoryExplanation) equipmentPresentationPending = true;
             if (sequence == Definition.discoveryMonologue && inspecting)
             {

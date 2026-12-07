@@ -13,8 +13,11 @@ MonoBehaviour:
   m_Name: HumanFacedBirdManaRing
   m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.Inventory.ItemDefinition
   itemId: human_faced_bird_mana_ring
-  displayName: "\uc778\uba74\uc870 \uae43\ud138 \ubc18\uc9c0"
-  description: "\uc778\uba74\uc870 \uae43\ud138\uc758 \uc2e0\ube44\ud55c \uae30\uc6b4\uc744 \ud488\uc740 \ubc18\uc9c0. \uc7a5\ucc29\ud558\uba74 1\ucd08\ub9c8\ub2e4 \ub9c8\ub098\ub97c 1 \ud68c\ubcf5\ud569\ub2c8\ub2e4."
+  displayName: "\uC778\uBA74\uC870 \uAE43\uD138 \uBC18\uC9C0"
+  description: "\uC778\uBA74\uC870 \uAE43\uD138\uC758 \uC2E0\uBE44\uD55C \uAE30\uC6B4\uC744
+    \uD488\uC740 \uBC18\uC9C0. \uC7A5\uCC29\uD558\uBA74 1\uCD08\uB9C8\uB2E4 \uB9C8\uB098\uB97C
+    1 \uD68C\uBCF5\uD569\uB2C8\uB2E4."
+  acquisitionSource:
   icon: {fileID: 21300000, guid: ad3b8c1b484e4f0db51c14c889d64de5, type: 3}
   category: 3
   grade: 1
@@ -25,13 +28,22 @@ MonoBehaviour:
   allowedClasses:
   equipmentSet: {fileID: 0}
   attackBonus: 0
+  titleAttackBonusRate: 0
+  titleCooldownReductionRate: 0
+  titleBanner: {fileID: 0}
   defenseBonus: 0
   specialAbility: 3
   specialAbilityValue: 1
   consumableEffect: 0
+  monkQuestRewardReplacement: {fileID: 11400000, guid: 097ea27a660b0cd438270536ddd99277, type: 2}
   useAmount: 0
+  restoreFractionOfMaximum: 0
+  buffDuration: 0
   maximumStack: 1
   buyPrice: 0
   sellPrice: 0
   cannotSell: 1
+  tutorialStarterWeapon: 0
+  tutorialGoblinLoot: 0
+  firstAcquisitionOnly: 0
   materialSource: {fileID: 0}

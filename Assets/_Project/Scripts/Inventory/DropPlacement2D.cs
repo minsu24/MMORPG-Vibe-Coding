@@ -132,7 +132,8 @@ namespace EasternFantasy.Inventory
         }
 
         public static bool TrySettleOnLanding(Rigidbody2D body, SpriteRenderer renderer,
-            Collision2D collision, float halfWidth, Vector3 reservedPosition, out Vector3 position)
+            Collision2D collision, float halfWidth, Vector3 reservedPosition, out Vector3 position,
+            bool allowCrowdedLanding = false)
         {
             position = default;
             if (body == null || !body.simulated) return false;
@@ -140,7 +141,9 @@ namespace EasternFantasy.Inventory
             {
                 var contact = collision.GetContact(i);
                 if (contact.normal.y <= 0.5f) continue;
-                position = ResolveLanding(body, renderer, collision.collider, contact.point.y, halfWidth, reservedPosition);
+                position = allowCrowdedLanding
+                    ? new Vector3(body.position.x, body.position.y, body.transform.position.z)
+                    : ResolveLanding(body, renderer, collision.collider, contact.point.y, halfWidth, reservedPosition);
                 SettlePhysicalDrop(body, body.gameObject);
                 body.position = position;
                 body.transform.position = position;

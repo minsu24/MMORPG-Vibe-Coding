@@ -23,13 +23,15 @@ namespace EasternFantasy.Inventory
             if (item == null) return false;
             if (!item.FirstAcquisitionOnly) return true;
             if (IsAcquired(item)) return false;
+            if (ProtectedLootProgress.HasPending(item)) return false;
             // Keep only one uncollected copy, including drops cached in an inactive scene.
             return !UnityEngine.Object.FindObjectsByType<WorldItemPickup>(FindObjectsInactive.Include, FindObjectsSortMode.None)
                 .Any(pickup => pickup.Item == item && !pickup.IsCollected);
         }
         public static void RegisterAcquired(ItemDefinition item)
         {
-            if (item != null && item.FirstAcquisitionOnly) For(CharacterSelectionState.SelectedClass).Add(item.ItemId);
+            if (item != null && (item.FirstAcquisitionOnly || item.IsTutorialGoblinLoot))
+                For(CharacterSelectionState.SelectedClass).Add(item.ItemId);
         }
         internal static void CaptureSave(SaveGameData data) => data.firstDropItems = For((CharacterClassId)data.characterClass).ToArray();
         internal static void RestoreSave(SaveGameData data)
@@ -40,7 +42,8 @@ namespace EasternFantasy.Inventory
             foreach (var saved in data.items ?? new List<SavedItem>())
             {
                 var item = SaveAssetCatalog.Resolve<ItemDefinition>(saved.id);
-                if (saved.quantity > 0 && item != null && item.FirstAcquisitionOnly) entries.Add(item.ItemId);
+                if (saved.quantity > 0 && item != null && (item.FirstAcquisitionOnly || item.IsTutorialGoblinLoot))
+                    entries.Add(item.ItemId);
             }
         }
     }

@@ -19,34 +19,57 @@ MonoBehaviour:
     text: "\uBC18\uC9C0\uB294 \uC798 \uBC1B\uC558\uB294\uAC00? "
     classOverrides: []
     firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
   - speaker: 0
     text: "\uD655\uC2E4\uD788 \uC694\uAE34\uD55C \uBB3C\uAC74\uC774\uB354\uAD70"
     classOverrides:
     - characterClass: 1
-      text: "\uB124 \uC720\uC6A9\uD560 \uAC70 \uAC19\uC2B5\uB2C8\uB2E4. "
+      text: "\uC694\uAE34\uD558\uAC8C \uC4F0\uACA0\uC18C."
     - characterClass: 2
       text: "\uB124 \uC720\uC6A9\uD560 \uAC70 \uAC19\uC544\uC694"
     firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
   - speaker: 0
     text: "\uADF8\uB098\uC800\uB098 \uBD09\uC778\uC5D0 \uB300\uD574 \uC544\uB294
       \uAC70 \uC788\uB098?"
     classOverrides:
     - characterClass: 1
-      text: "\uD639\uC2DC \uBD09\uC778\uC5D0 \uB300\uD574 \uC544\uB294 \uAC70 \uC5C6\uC73C\uC2DC\uC624."
+      text: "\uD639\uC2DC \uBD09\uC778\uC5D0 \uB300\uD574 \uC54C\uACE0 \uACC4\uC2E0
+        \uAC83\uC774 \uC788\uC18C?"
     - characterClass: 2
       text: "\uBD09\uC778\uC5D0 \uB300\uD574 \uC544\uB294 \uAC70 \uC788\uC73C\uC138\uC694?"
     firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
   - speaker: 1
-    text: "\uAE68\uC9C4 \uC774\uC720\uB97C \uBB3B\uB294 \uAC83\uC778\uAC00? \uB0B4
-      \uBD80\uD0C1 \uD558\uB098\uB9CC \uB4E4\uC5B4\uC8FC\uBA74 \uC54C\uB824\uC90C\uC138"
+    text: "\uD5C8, \uBC18\uC9C0\uBCF4\uB2E4 \uBD09\uC778\uC774 \uB354 \uAD81\uAE08\uD55C
+      \uBAA8\uC591\uC774\uAD70. \n\uBD80\uD0C1 \uD558\uB098\uB9CC \uB4E4\uC5B4\uC8FC\uBA74,
+      \uB0B4\uAC00 \uADF8 \uBD09\uC778\uC5D0\uC11C \uBCF8 \uAC78 \uB4E4\uB824\uC8FC\uC9C0."
     classOverrides: []
     firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
   - speaker: 1
     text: "\uC0AC\uCC30\uB85C \uAC00\uB294 \uAE38\uC758 \uB3C4\uAE68\uBE44\uBD88\uC740
       \uAC00\uB054 \uD478\uB978 \uC870\uAC01\uC744 \uB0A8\uAE34\uB2E4\uB124. \uB3C4\uAE68\uBE44
       \uBD88 \uC870\uAC01 \uD55C \uAC1C\uB97C \uAC00\uC838\uB2E4\uC8FC\uBA74, \uB3C4\uAE68\uBE44\uBD88\uACFC
-      \uC778\uC5F0\uC744 \uB9FA\uC744 \uC218 \uC788\uB294 \uC601\uD63C\uC870\uAC01\uC744
-      \uC8FC\uACA0\uB124."
+      \uC778\uC5F0\uC744 \uB9FA\uC744 \uC218 \uC788\uB294 \uC601\uD63C\uC870\uAC01\uACFC
+      \uC815\uBCF4\uB97C \uC8FC\uACA0\uB124."
     classOverrides: []
     firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
+  useDefaultTypingSpeedForVoice: 0
   completionExperience: 0

@@ -39,6 +39,7 @@ namespace EasternFantasy.Player
             damage = Mathf.Max(0f, attackDamage);
             isCritical = critical;
             owner = attackOwner;
+            if (!PlayerCombatEffect.Track(gameObject, owner as PlayerEntity)) return;
             startPosition = body.position;
             launched = true;
 
@@ -50,9 +51,25 @@ namespace EasternFantasy.Player
             if (!launched)
                 return;
 
+            if (owner != null && SanctuaryZone.Contains(owner.transform))
+            {
+                launched = false;
+                Destroy(gameObject);
+                return;
+            }
+
             float travelledDistance = Vector2.Distance(startPosition, body.position);
             float remainingDistance = maximumTravelDistance - travelledDistance;
             float stepDistance = speed * Time.fixedDeltaTime;
+
+            Vector2 next = body.position + direction * Mathf.Min(stepDistance, Mathf.Max(0f, remainingDistance));
+            if (SanctuaryBarrier.TryBlock(gameObject.scene, body.position, next, out Vector2 blockedAt))
+            {
+                body.position = blockedAt;
+                launched = false;
+                Destroy(gameObject);
+                return;
+            }
 
             if (remainingDistance <= stepDistance)
             {
@@ -67,7 +84,7 @@ namespace EasternFantasy.Player
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (!launched)
+            if (!launched || (owner != null && SanctuaryZone.Contains(owner.transform)))
                 return;
 
             Entity hitEntity = other.GetComponentInParent<Entity>();
@@ -96,7 +113,7 @@ namespace EasternFantasy.Player
                     transform.position,
                     Quaternion.identity
                 );
-
+                PlayerCombatEffect.Track(explosion, owner as PlayerEntity);
                 Destroy(explosion, explosionLifetime);
             }
 

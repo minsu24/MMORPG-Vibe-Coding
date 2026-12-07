@@ -36,11 +36,15 @@ namespace EasternFantasy.UI
             Apply();
         }
         private void SceneChanged(Scene previous, Scene next) => Apply();
+        private void LateUpdate() => Apply();
         private void Apply()
         {
-            group.alpha = IsMenuScene ? 0f : gameplayAlpha;
-            group.interactable = !IsMenuScene && gameplayInteractable;
-            group.blocksRaycasts = !IsMenuScene && gameplayRaycasts;
+            bool dialogue = EasternFantasy.Dialogue.DialogueManager.Instance != null
+                && EasternFantasy.Dialogue.DialogueManager.Instance.IsDialogueActive;
+            bool hidden = IsMenuScene || (dialogue && GetComponent<PersistentGameplayUI>() == null);
+            group.alpha = hidden ? 0f : gameplayAlpha;
+            group.interactable = !hidden && gameplayInteractable;
+            group.blocksRaycasts = !hidden && gameplayRaycasts;
         }
         private void OnDisable() => SceneManager.activeSceneChanged -= SceneChanged;
     }

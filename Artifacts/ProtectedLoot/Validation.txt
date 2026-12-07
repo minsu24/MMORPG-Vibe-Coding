@@ -1,0 +1,36 @@
+Protected important loot regression
+PASS First-acquisition-only drop automatically protected
+PASS Live drop remains available for manual pickup before leaving
+PASS Manual pickup consumes entitlement once
+PASS Manual pickup followed by leaving cannot duplicate reward
+PASS Ordinary monster drop remains unprotected
+PASS Leaving does not collect normal drops
+PASS One-time boss loot preserves exact quantity
+PASS Real save writes uncollected boss loot to isolated file: 저장했습니다.
+PASS Disk contains pending entitlement without premature inventory grant
+PASS Saved game recovers loot after physical pickup is destroyed
+PASS Recovered reward and cleared entitlement save together
+PASS Second load does not duplicate previously recovered reward
+PASS Separate drops of same item retain separate identities
+PASS Map exit collects all protected stacks and retires physical copies
+PASS Repeated exit/quit notification is idempotent
+PASS Full inventory retains entitlement without losing reward
+PASS Full inventory and pending reward save successfully
+PASS Overflow entitlement survives loading while still full
+PASS Pending unique reward suppresses duplicate drop after pickup destruction
+PASS Freeing inventory space collects waiting unique reward exactly once
+PASS Reentrant inventory/save callback sees committed inventory with no duplicate entitlement
+PASS Legacy save without pending field loads safely without invented rewards
+COMPLETE 22 checks passed
+PASS Integration saves real character with uncollected unique reward: 저장했습니다.
+PASS Integration disk holds uncollected entitlement before exit
+PASS Actual main-screen portal transition starts
+PASS Actual main-screen exit saves auto-collected reward and cleared entitlement
+PASS Actual continue-game transition starts
+PASS Actual main-screen continue restores exactly one recovered reward
+PASS Integration writes pending loot before simulating abandoned pickup
+PASS Actual RestoreCharacter pipeline recovers saved pending reward after physical pickup loss
+PASS Integration saves recovered inventory after loading
+INTEGRATION COMPLETE
+QUIT SETUP saved=True
+PASS Application quit grants pending important loot and saves it exactly once

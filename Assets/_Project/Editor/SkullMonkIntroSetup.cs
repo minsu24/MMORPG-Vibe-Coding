@@ -70,7 +70,7 @@ namespace EasternFantasy.Editor
             string[] lines =
             {
                 "이 절의 기운… 당신에게서 흘러나오는 건가?",
-                "쉿. 내가 이 절의 주지였느니라. 봉인이 깨지던 날, 요괴계에서 내 법좌로 돌아왔지.",
+                "쉿. 내가 이 절의 주지였느니라. 봉인이 깨지던 날, \n요괴계에서 내 법좌로 돌아왔지.",
                 "그 법좌에 앉아서 뭘 하려는 거지?",
                 "인간계의 새 부처가 되려 한다. 자, 무릎을 꿇어라. 네가 올리는 절로 내 첫 예불을 시작하마.",
             };
@@ -83,6 +83,9 @@ namespace EasternFantasy.Editor
                 if (text.stringValue != lines[i])
                     line.FindPropertyRelative("voiceClip").objectReferenceValue = null;
                 text.stringValue = lines[i];
+                if (i == 1)
+                    line.FindPropertyRelative("voiceClip").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(
+                        "Assets/_Project/Audio/Voice/OldTemple/SkullMonk/SkullMonk_Intro_Daeungjeon_Naega_01.mp3");
             }
             seq.ApplyModifiedPropertiesWithoutUndo();
 

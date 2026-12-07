@@ -89,7 +89,7 @@ public sealed class MON_Ginseng : EnemyController
         transform.localScale = scale;
         isAttacking = true;
         StopFootstepAudio();
-        EnemyAttackAudio.PlayAt(gameObject, "Audio/GinsengAttack", .5f);
+        EnemyAttackAudio.PlayAt(gameObject, "Audio/GinsengAttack", .68f);
         impactFired = false;
         rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         animator.SetBool("isMoving", false);
@@ -154,5 +154,4 @@ public sealed class MON_Ginseng : EnemyController
         base.OnDisable();
     }
 
-    public override float ContactDamage => 0f;
 }

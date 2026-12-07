@@ -79,12 +79,13 @@ public sealed class CombatImpactFeedback : MonoBehaviour
     }
 
     // A detached source per target preserves simultaneous skill hits, including lethal ones.
-    public static void PlayIndividualImpactSound(Vector3 position, AudioClip clip, float volume, bool critical = false)
+    public static void PlayIndividualImpactSound(Vector3 position, AudioClip clip, float volume, bool critical = false, EasternFantasy.Player.PlayerEntity owner = null)
     {
         if (clip == null || volume <= 0f) return;
         float maximumVolume = Mathf.Clamp01(volume * (critical ? 1.15f : 1f));
         if (LocalAmbientAudio2D.GetPlayerVolumeAt(position, maximumVolume) <= 0f) return;
         var root = new GameObject("Individual Skill Impact Audio");
+        if (!EasternFantasy.Player.PlayerCombatEffect.Track(root, owner)) return;
         root.transform.position = position;
         var source = root.AddComponent<AudioSource>();
         source.playOnAwake = false;

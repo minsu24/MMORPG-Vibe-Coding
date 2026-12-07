@@ -93,13 +93,13 @@ public sealed class SkullMonkGiantStaff : MonoBehaviour
         if (previousAge < descentStart && age >= descentStart && ImpactAge < 0f)
         {
             StopFlightCue();
-            flightCue = GiantAudioCue.Play(gameObject, descentSound, .8f, useDistanceFalloff: false);
+            flightCue = GiantAudioCue.Play(gameObject, descentSound, .45f, useDistanceFalloff: false);
         }
         if (!impacted && ImpactAge >= 0f)
         {
             impacted = true;
             StopFlightCue();
-            GiantAudioCue.Play(gameObject, impactSound, .85f, useDistanceFalloff: false);
+            GiantAudioCue.Play(gameObject, impactSound, .95f, useDistanceFalloff: false);
             CombatImpactFeedback.PlayHeavyGroundImpact(transform.position);
         }
         // Crossing the impact boundary still registers a hit on a slow frame.

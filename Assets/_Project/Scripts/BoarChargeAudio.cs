@@ -55,7 +55,7 @@ public sealed class BoarChargeAudio : MonoBehaviour
         warningActive = true;
         // BoarWindup frame 4 plants and scrapes at 0.2s in each 0.5s cycle.
         nextFoot = .2f;
-        Play(2, grunt, .38f, 1f, 2f);
+        Play(2, grunt, .27f, 1f, 2f);
     }
 
     public void BeginCharge()

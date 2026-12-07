@@ -106,17 +106,15 @@ namespace EasternFantasy.EditorTools
                 partial = JsonUtility.FromJson<SaveGameData>(JsonUtility.ToJson(partial));
                 Check(partial.statsSkillPracticed && !partial.statsTutorial && partial.skillPoints == 0, "Partial progress persists the genuine point spend before guide completion");
                 Call(tutorial, "EvaluateProgress");
-                Check(tutorial.CurrentStep == 5 && Targets[5] == QuickSlotBarUI.Instance.TutorialTarget, "Learning advances to the actual quick-slot bar explanation");
+                Check(!tutorial.IsShowing && tutorial.CurrentStep == -1, "Learning finishes the early guide without a shortcut step");
                 Check(!system.CanPlaceInQuickSlot(definition), "The first passive learned is not assignable as an active shortcut");
-                tutorial.Advance();
                 Check(StatsSkillTutorialUI.HasFinishedForCurrentClass && !tutorial.IsShowing && system.SkillPoints == 0
                     && system.GetSkillLevel(definition) == before + 1, "Completion preserves the learned skill and spent point");
                 Check(input.enabled == inputEnabled && !window.IsOpen && !stats.IsOpen, "Input and closed windows are restored");
                 RestoreGuide(typeof(StatsSkillTutorialUI), partial); Call(system, "RestoreSave", partial); Call(tutorial, "Begin");
                 Call(tutorial, "HandleShortcut", false); Call(tutorial, "HandleShortcut", true);
                 tutorial.Advance(); tutorial.Advance(); Call(tutorial, "EvaluateProgress");
-                Check(tutorial.CurrentStep == 5 && system.SkillPoints == 0, "Reloading an unfinished lesson does not require spending a second point");
-                tutorial.Advance();
+                Check(!tutorial.IsShowing && system.SkillPoints == 0, "Reloading an unfinished lesson does not require spending a second point");
                 RestoreGuide(typeof(StatsSkillTutorialUI), new SaveGameData { statsTutorial = true });
                 Call(tutorial, "Update");
                 Check(!tutorial.IsShowing, "Previously completed saves remain unlocked without replay");

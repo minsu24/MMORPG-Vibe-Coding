@@ -7,6 +7,7 @@ namespace EasternFantasy.Quest
     public sealed class QuestGiver : MonoBehaviour
     {
         [SerializeField] private QuestDefinition quest;
+        [SerializeField] private string trackerDestinationLabel;
         [SerializeField] private DialogueSequence offerDialogue;
         [SerializeField] private DialogueSequence acceptedDialogue;
         [SerializeField] private DialogueSequence declinedDialogue;
@@ -57,6 +58,7 @@ namespace EasternFantasy.Quest
         private bool IsNextQuest => nextQuest != null && QuestManager.Instance != null
             && QuestManager.Instance.FindProgress(quest)?.Status == QuestStatus.Completed;
         public QuestDefinition Quest => CurrentDialogueSet != null ? CurrentDialogueSet.Quest : IsNextQuest ? nextQuest : quest;
+        public string TrackerDestinationLabel => trackerDestinationLabel;
         public bool CanTurnInCurrentQuest => CurrentDialogueSet != null ? CurrentDialogueSet == continuation && continuationTurnInOnly : IsNextQuest ? allowNextQuestTurnIn : allowQuestTurnIn;
         private DialogueSequence OfferDialogue => CurrentDialogueSet != null ? CurrentDialogueSet.Offer : IsNextQuest ? nextOfferDialogue : offerDialogue;
         public bool CanOfferQuest => (CurrentDialogueSet != null ? CurrentDialogueSet != continuation || !continuationTurnInOnly : IsNextQuest ? allowNextQuestOffer : allowQuestOffer)

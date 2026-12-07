@@ -1,0 +1,145 @@
+{
+    "version": 1,
+    "characterClass": 0,
+    "savedUtc": "2026-12-04T17:44:53.8979071Z",
+    "scene": "MovementPrototype",
+    "position": {
+        "x": 10000.0,
+        "y": 30.0,
+        "z": 0.0
+    },
+    "health": 100.0,
+    "mana": 0.0,
+    "mental": 0.0,
+    "energy": 0.0,
+    "level": 1,
+    "experience": 0,
+    "currency": 0,
+    "skillPoints": 0,
+    "advancementRank": 0,
+    "unlockedTier": 0,
+    "advancementAttack": 0.0,
+    "advancementDefense": 0.0,
+    "items": [
+        {
+            "id": "01aeae1147d10d044beb90de90c60a2c",
+            "quantity": 1,
+            "slot": 0,
+            "equipped": false,
+            "secondRingEquipped": false
+        },
+        {
+            "id": "b418c28d75b4c9642b5316996de41d74",
+            "quantity": 1,
+            "slot": 1,
+            "equipped": false,
+            "secondRingEquipped": false
+        }
+    ],
+    "skills": [
+        {
+            "id": "390809e0eddc5c049ab519420debe55e",
+            "level": 0
+        },
+        {
+            "id": "1591e04543bc7e647a835f0c3a19492b",
+            "level": 0
+        },
+        {
+            "id": "2c898bc42be3ada4ab1cd4ee7a2c0c0d",
+            "level": 0
+        },
+        {
+            "id": "424a2df3e5122c94184b2b21e87266ae",
+            "level": 0
+        },
+        {
+            "id": "21fd44cf3ec9aee48a50617a1758ad66",
+            "level": 0
+        },
+        {
+            "id": "e916551652459d9429808841e39b8c81",
+            "level": 0
+        }
+    ],
+    "consumableSlots": [
+        "",
+        "",
+        "",
+        ""
+    ],
+    "quickSlots": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+    ],
+    "quests": [],
+    "playedDialogues": [],
+    "rewardedDialogues": [],
+    "bossDefeats": [],
+    "dungeonDefeats": [],
+    "goblinDefeats": [],
+    "unlockedPortalDialogues": [],
+    "visitedRegions": [
+        "Dosa.tutorial"
+    ],
+    "visitedScenes": [
+        "Dosa.MovementPrototype"
+    ],
+    "knownScenes": [],
+    "presentedScenes": [],
+    "codex": [],
+    "inventoryTutorial": false,
+    "statsTutorial": false,
+    "mapTutorial": false,
+    "companionTutorial": false,
+    "companionGuide": false,
+    "firstDeathGuide": false,
+    "statsSkillPracticed": false,
+    "classSkillShortcutUsed": false,
+    "soulstoneActivated": false,
+    "soulstoneTutorial": false,
+    "soulstoneVillageAwakened": false,
+    "miniSoulstoneScenes": [],
+    "companionsJson": "{\"entries\":[{\"characterClass\":0,\"companionId\":\"goblin\",\"progress\":{\"level\":0,\"equipped\":false,\"unlocked\":false}},{\"characterClass\":0,\"companionId\":\"will-o-wisp\",\"progress\":{\"level\":0,\"equipped\":false,\"unlocked\":false}}]}",
+    "shopTutorial": false,
+    "dungeonTutorial": false,
+    "upgradeTutorial": false,
+    "dungeonDiscovered": false,
+    "mountainPassIntroSeen": false,
+    "equipmentInventoryUnified": true,
+    "firstWeaponEquipped": false,
+    "caveBellTitleGranted": false,
+    "pendingCaveBellTitle": "",
+    "caveBellTitleTutorialItem": "",
+    "toadDefeated": false,
+    "toadHasPosition": false,
+    "toadPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "dungeon": "",
+    "dungeonSeconds": 0.0,
+    "dungeonEntryScene": "",
+    "dungeonEntryPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "dungeonCleared": false,
+    "dungeonRunId": "",
+    "dungeonRewardsQueued": false,
+    "firstDropItems": [
+        "70f3d66866d9401b9a691e5feb25f6fc",
+        "fe6f0d7aa9464652aafec9eb1c8130e0"
+    ],
+    "pendingProtectedLoot": [],
+    "dungeonRewardRuns": [],
+    "pendingDungeonRewards": []
+}

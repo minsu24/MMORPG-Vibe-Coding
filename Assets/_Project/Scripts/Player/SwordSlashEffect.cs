@@ -27,6 +27,7 @@ namespace EasternFantasy.Player
 
         public void Play(float facing, SpriteRenderer character)
         {
+            if (character != null && !PlayerCombatEffect.Track(gameObject, character.GetComponentInParent<PlayerEntity>())) return;
             direction = facing < 0f ? -1f : 1f;
             origin = transform.position;
             elapsed = 0f;

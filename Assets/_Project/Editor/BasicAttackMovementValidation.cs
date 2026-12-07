@@ -102,6 +102,7 @@ namespace EasternFantasy.Editor
                         id + ": attack immediately stops existing horizontal motion");
                     Vector2 start = body.position;
                     int fixedFrames = 0;
+                    bool walkedDuringRecovery = false;
                     float deadline = Time.realtimeSinceStartup + 4f;
                     while (animation.IsBasicAttackActive && Time.realtimeSinceStartup < deadline)
                     {
@@ -109,12 +110,17 @@ namespace EasternFantasy.Editor
                         movement.RequestJump();
                         yield return new WaitForFixedUpdate();
                         if (!animation.IsBasicAttackActive) break;
-                        Check(Mathf.Abs(body.linearVelocity.x) < 0.001f && Mathf.Abs(body.position.x - start.x) < 0.02f,
-                            id + ": no horizontal movement during the full attack", false);
+                        if (id == CharacterClassId.Dosa && !animation.IsAttackWalkingLocked)
+                            walkedDuringRecovery |= body.linearVelocity.x < -0.1f;
+                        else
+                            Check(Mathf.Abs(body.linearVelocity.x) < 0.001f && Mathf.Abs(body.position.x - start.x) < 0.02f,
+                                id + ": no horizontal movement while grounded walking is locked", false);
                         Check(body.linearVelocity.y <= 0.1f, id + ": cannot start jumping out of a grounded attack", false);
                         fixedFrames++;
                     }
-                    Check(!animation.IsBasicAttackActive && fixedFrames > 2, id + ": grounded attack completes normally while movement stays blocked");
+                    Check(!animation.IsBasicAttackActive && fixedFrames > 2, id + ": grounded attack completes normally");
+                    if (id == CharacterClassId.Dosa)
+                        Check(walkedDuringRecovery, id + ": walking resumes during the attack follow-through");
                     yield return new WaitForFixedUpdate();
                     Check(body.linearVelocity.x < -0.1f && !movement.IsBasicAttackMovementLocked,
                         id + ": held movement resumes automatically after recovery");

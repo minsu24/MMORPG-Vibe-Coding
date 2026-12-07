@@ -132,6 +132,23 @@ namespace EasternFantasy.UI
             SingleLine(key);
             key.font = title != null ? title.font : TMP_Settings.defaultFontAsset;
             key.text = "M"; key.fontSize = 13; key.color = Gold; key.alignment = TextAlignmentOptions.Center; key.raycastTarget = false;
+
+            var hint = panel.Find("HUD Minimap Hint")?.GetComponent<TMP_Text>();
+            if (hint == null)
+            {
+                var go = new GameObject("HUD Minimap Hint", typeof(RectTransform), typeof(TextMeshProUGUI));
+                go.layer = panel.gameObject.layer;
+                go.transform.SetParent(panel, false);
+                hint = go.GetComponent<TMP_Text>();
+            }
+            Place(hint.rectTransform, Vector2.right, Vector2.right, new Vector2(-18, 9), new Vector2(92, 18));
+            SingleLine(hint);
+            hint.font = key.font;
+            hint.text = "[B] 숨기기";
+            hint.fontSize = 14;
+            hint.color = new Color32(172, 178, 169, 255);
+            hint.alignment = TextAlignmentOptions.MidlineRight;
+            hint.raycastTarget = false;
         }
         private void Frame(Image image)
         {

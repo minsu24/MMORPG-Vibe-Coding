@@ -17,6 +17,7 @@ namespace EasternFantasy.UI
         public Vector2 respawnOffset = new Vector2(1.5f, .2f);
         public float interactionRange = 2.5f;
         public float framesPerSecond = 8f;
+        [SerializeField] private bool autoActivateOnEntry = true;
         private static readonly Dictionary<CharacterClassId, HashSet<string>> activated = new();
         private static HashSet<string> Current
         {
@@ -39,12 +40,21 @@ namespace EasternFantasy.UI
         private static void Reset() => activated.Clear();
         internal static string[] Capture() { var values = new string[Current.Count]; Current.CopyTo(values); return values; }
         internal static void Restore(string[] scenes) => activated[CharacterSelectionState.SelectedClass] = new HashSet<string>(scenes ?? System.Array.Empty<string>());
+        private static bool AllowsLocalRespawn(string scene)
+        {
+            string region = MapRegionDiscovery.RegionForScene(scene);
+            return region != MapRegionDiscovery.Tutorial && region != MapRegionDiscovery.OldTemple;
+        }
+
         public static bool TryGetRespawn(out Vector3 position)
         {
+            position = default;
+            var scene = SceneManager.GetActiveScene();
+            if (!AllowsLocalRespawn(scene.name) || !Current.Contains(scene.name)) return false;
             foreach (var stone in FindObjectsByType<MiniSoulstone>(FindObjectsSortMode.None))
-                if (stone.gameObject.scene == SceneManager.GetActiveScene() && Current.Contains(stone.SceneName))
+                if (stone.gameObject.scene == scene)
                 { position = stone.transform.position + (Vector3)stone.respawnOffset; return true; }
-            position = default; return false;
+            return false;
         }
         private void OnEnable()
         {
@@ -80,6 +90,18 @@ namespace EasternFantasy.UI
         }
         private void Update()
         {
+            if (autoActivateOnEntry)
+            {
+                if (!running && !Current.Contains(SceneName) && gameObject.scene == SceneManager.GetActiveScene()
+                    && !SaveGameService.IsRestoring && !SceneLoadingScreen.IsVisible && !PortalSceneTransition.IsTransitioning
+                    && !GameplayHudVisibility.IsMenuScene && !MON_SkullMonk.IsDeathCinematicActive)
+                {
+                    var actor = FindFirstObjectByType<PlayerEntity>();
+                    if (actor != null && !actor.IsDead) StartCoroutine(Activate());
+                }
+                if (prompt != null) prompt.SetActive(false);
+                return;
+            }
             var player = FindFirstObjectByType<PlayerInputReader>();
             bool nearby = !running && player != null && player.CanControlGameplay && Time.timeScale > 0f
                 && !SettingsMenuController.BlocksGameplayShortcuts && !SceneLoadingScreen.IsVisible && !SaveGameService.IsRestoring
@@ -99,12 +121,14 @@ namespace EasternFantasy.UI
         }
         private IEnumerator Activate()
         {
-            if (activationFrames.Length < 8 || loopFrames.Length < 10) yield break;
+            if (running || Current.Contains(SceneName) || activationFrames.Length < 8 || loopFrames.Length < 10) yield break;
             running = true;
             if (prompt != null) prompt.SetActive(false);
             Current.Add(SceneName);
             SaveGameService.SaveNow(out _);
-            SystemNoticeUI.Show("미니 귀혼석이 활성화되었습니다. 이 맵에서는 이곳에서 부활합니다.", this);
+            SystemNoticeUI.Show(AllowsLocalRespawn(SceneName)
+                ? "미니 귀혼석이 활성화되었습니다. 이 맵에서는 이곳에서 부활합니다."
+                : "미니 귀혼석이 활성화되었습니다.", this);
             for (int i = 0; i < activationFrames.Length; i++)
             { SetFrame(activationFrames[i], i / (float)(activationFrames.Length - 1)); yield return new WaitForSeconds(1f / framesPerSecond); }
             for (int i = 0; i < 2; i++)

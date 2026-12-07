@@ -19,6 +19,7 @@ namespace EasternFantasy.UI
         private PlayerSkillSystem skillSystem;
         private IPlayerSkillCaster caster;
         private int slotIndex;
+        private QuickSlotDragUI slotDrag;
         private Image cooldownFill;
         private GameObject hintRoot;
         private TMP_Text hintText;
@@ -119,6 +120,8 @@ namespace EasternFantasy.UI
             skillSystem = system;
             caster = activeCaster;
             slotIndex = index;
+            slotDrag = GetComponent<QuickSlotDragUI>() ?? gameObject.AddComponent<QuickSlotDragUI>();
+            slotDrag.Initialize(() => GetSkill());
             if (hotkeyText != null)
                 hotkeyText.text = QuickSlotBarUI.SkillHotkeys[index].ToString();
             Refresh();
@@ -223,6 +226,16 @@ namespace EasternFantasy.UI
 
         public void OnDrop(PointerEventData eventData)
         {
+            var quickSource = eventData.pointerDrag != null
+                ? eventData.pointerDrag.GetComponent<QuickSkillSlotUI>() : null;
+            if (quickSource != null)
+            {
+                if (skillSystem != null && quickSource.skillSystem == skillSystem
+                    && quickSource.slotDrag != null && quickSource.slotDrag.IsDragging
+                    && quickSource.slotDrag.Content == quickSource.GetSkill())
+                    skillSystem.SwapQuickSlots(quickSource.slotIndex, slotIndex);
+                return;
+            }
             SkillSlotUI source = eventData.pointerDrag != null
                 ? eventData.pointerDrag.GetComponent<SkillSlotUI>()
                 : null;
@@ -237,6 +250,7 @@ namespace EasternFantasy.UI
 
         public void OnPointerClick(PointerEventData eventData)
         {
+            if (eventData.dragging) return;
             if (eventData.button == PointerEventData.InputButton.Right && skillSystem != null
                 && GetComponent<UnityEngine.UI.Button>() == null) UIFeedbackAudio.Play(UIFeedbackCue.Click);
             if (eventData.button == PointerEventData.InputButton.Right && skillSystem != null)

@@ -143,7 +143,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1
   jumpSound: {fileID: 8300000, guid: ae6fc4623d1d48ca820f48c2d24cc54a, type: 3}
-  jumpVolume: 0.2125
+  jumpVolume: 0.32
   jumpPitch: 1
   landingSound: {fileID: 0}
   landingVolume: 0.255
@@ -374,7 +374,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00a467e8c76d0564286ffb3fb28e45f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.Player.MonkBasicAttack
-  hitDelay: 0.18
+  hitDelay: 0.2
   recoveryDuration: 0.28
   attackOffset: {x: 1.05, y: 0.15}
   attackSize: {x: 1.85, y: 1.2}
@@ -384,7 +384,7 @@ MonoBehaviour:
     m_Bits: 0
   damageMultiplier: 1
   hitSound: {fileID: 8300000, guid: 93dfc6e0857d4bf78b7d402c770243c2, type: 3}
-  hitSoundVolume: 0.51
+  hitSoundVolume: 0.66
 --- !u!114 &5112916743110000123
 MonoBehaviour:
   m_ObjectHideFlags: 0

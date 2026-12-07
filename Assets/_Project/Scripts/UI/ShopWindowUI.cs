@@ -203,6 +203,12 @@ namespace EasternFantasy.UI
             }
             else
             {
+                if (!item.CanBePurchasedBy(inventory.CurrentClass))
+                {
+                    messageText.text = "수도승은 마나 물약을 구매할 수 없습니다.";
+                    PlayTransactionFailureSound();
+                    return;
+                }
                 if (!inventory.CanAdd(item))
                 {
                     messageText.text = "인벤토리 공간이나 최대 수량을 확인하세요.";
@@ -248,7 +254,7 @@ namespace EasternFantasy.UI
                 transactionAudio.loop = false;
                 transactionAudio.spatialBlend = 0f;
                 transactionAudio.ignoreListenerPause = true;
-                transactionAudio.volume = 0.4f;
+                transactionAudio.volume = .30f;
             }
             transactionAudio.Stop();
             transactionAudio.clip = clip;
@@ -344,7 +350,7 @@ namespace EasternFantasy.UI
             {
                 foreach (ItemDefinition item in shopkeeper.Stock)
                 {
-                    if (item != null)
+                    if (item != null && item.CanBePurchasedBy(inventory.CurrentClass))
                         GetSlot(index++).Bind(item, 0, false);
                 }
             }

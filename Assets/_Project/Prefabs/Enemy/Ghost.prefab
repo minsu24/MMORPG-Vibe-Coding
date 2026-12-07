@@ -84,7 +84,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: -4074296510326228664, guid: 202bbf32516b61c4eb00b077ccfb6345, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -131,6 +131,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MON_Ghost
   target: {fileID: 0}
+  monsterDisplayName: 
+  nameplateShowDistance: 4
+  nameplateHitDuration: 5
   _maxHP: 90
   _attackPower: 5
   _moveSpeed: 4
@@ -142,7 +145,7 @@ MonoBehaviour:
   patrolMaxWait: 1.5
   patrolMinSpeedFactor: 0.7
   _reward_EXP: 75
-  _rewardYeopjeon: 40
+  _rewardYeopjeon: 10
   currencyPickupPrefab: {fileID: 2418306721129126886, guid: 829c1feb6fac8ac4797d80cee72e4053, type: 3}
   _playerLayer:
     serializedVersion: 2

@@ -10,6 +10,7 @@ namespace EasternFantasy.Shop
     {
         [SerializeField] private ItemDefinition[] stock;
         [SerializeField] private DialogueSequence greetingDialogue;
+        [SerializeField] private DialogueSequence tutorialDialogue;
         [SerializeField] private string unvisitedRegion;
         [SerializeField] private DialogueSequence unvisitedRegionDialogue;
         [Header("Optional existing UI prefabs for maps opened directly")]
@@ -26,7 +27,7 @@ namespace EasternFantasy.Shop
         {
             if (ShopWindowUI.Instance != null && ShopWindowUI.Instance.IsOpen) return;
             EnsureUi();
-            if (greetingDialogue == null)
+            if (greetingDialogue == null && tutorialDialogue == null)
             {
                 OpenShop();
                 return;
@@ -44,9 +45,16 @@ namespace EasternFantasy.Shop
 
             activeDialogueManager = manager;
             manager.DialogueEnded += OnGreetingEnded;
+            if (tutorialDialogue != null && DialogueTrigger.TryPlayOnce(manager, tutorialDialogue))
+                return;
             if (CanTellRegionRumor && DialogueTrigger.TryPlayOnce(manager, unvisitedRegionDialogue))
                 return;
-            if (!manager.StartDialogue(greetingDialogue))
+            if (greetingDialogue == null)
+            {
+                StopWaitingForDialogue();
+                OpenShop();
+            }
+            else if (!manager.StartDialogue(greetingDialogue))
                 StopWaitingForDialogue();
         }
 

@@ -49,6 +49,7 @@ namespace EasternFantasy.Quest
         [SerializeField, TextArea(1, 3)] private string turnInDescription;
         [Tooltip("Optional HUD objectives indexed by current progress. Staged objectives omit the numeric counter.")]
         [SerializeField] private string[] trackerObjectives = Array.Empty<string>();
+        [SerializeField] private string trackerRouteFromOffer;
         [Tooltip("Hide this HUD entry while the linked quest is tracked.")]
         [SerializeField] private QuestDefinition hideTrackerWhileQuestActive;
         [Tooltip("Scene names whose place names become known when this quest is accepted. This does not reveal their scenery.")]
@@ -64,6 +65,9 @@ namespace EasternFantasy.Quest
         public QuestDefinition PrerequisiteQuest => prerequisiteQuest;
         public string TurnInDescription => turnInDescription;
         public QuestDefinition HideTrackerWhileQuestActive => hideTrackerWhileQuestActive;
+        public string GetTrackerRoute(string currentScene) => currentScene == mapOfferScene
+            && !string.IsNullOrWhiteSpace(mapObjectiveScene) && mapObjectiveScene != currentScene
+            && !string.IsNullOrWhiteSpace(trackerRouteFromOffer) ? trackerRouteFromOffer : null;
         public string GetTrackerObjective(int progress) => trackerObjectives != null && trackerObjectives.Length > 0
             ? trackerObjectives[Mathf.Clamp(progress, 0, trackerObjectives.Length - 1)]
             : null;
@@ -75,6 +79,19 @@ namespace EasternFantasy.Quest
         public int RewardYeopjeon => rewardYeopjeon;
         public int RewardEXP => rewardEXP;
         public IReadOnlyList<QuestItemReward> RewardItems => rewardItems ?? Array.Empty<QuestItemReward>();
+        public IReadOnlyDictionary<EasternFantasy.Inventory.ItemDefinition, int> GetItemRewards(
+            EasternFantasy.CharacterSelection.CharacterClassId characterClass)
+        {
+            var result = new Dictionary<EasternFantasy.Inventory.ItemDefinition, int>();
+            foreach (var reward in RewardItems)
+            {
+                if (reward == null || reward.Item == null || reward.Quantity <= 0) continue;
+                var item = reward.Item.GetQuestRewardFor(characterClass);
+                result.TryGetValue(item, out int amount);
+                result[item] = amount + reward.Quantity;
+            }
+            return result;
+        }
         public EasternFantasy.Inventory.ItemDefinition DisplayedTitleReward => displayedTitleReward;
         public bool CompleteAfterTurnInDialogue => completeAfterTurnInDialogue;
 

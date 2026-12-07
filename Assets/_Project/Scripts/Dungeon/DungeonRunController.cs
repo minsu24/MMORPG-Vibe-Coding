@@ -12,7 +12,7 @@ namespace EasternFantasy.Dungeon
         public DungeonRunUI ui;
         public float RemainingSeconds { get; private set; }
         public bool IsCleared { get; private set; }
-        public bool IsExitPromptOpen => ui != null && ui.promptRoot.activeSelf;
+        public bool IsExitButtonVisible => ui != null && ui.promptRoot.activeSelf;
         private DungeonDefinition definition;
         private bool leaving;
         private string runId;
@@ -49,7 +49,7 @@ namespace EasternFantasy.Dungeon
             { controller.entryScene = origin; controller.entryPosition = actor.transform.position; }
             controller.runId = Guid.NewGuid().ToString("N");
             controller.RemainingSeconds = dungeon.timeLimitSeconds;
-            controller.ui.HidePrompt();
+            controller.ui.HideExitButton();
             controller.ui.SetTimer(controller.RemainingSeconds, false, dungeon.timeLimitSeconds > 0);
             DontDestroyOnLoad(controller.gameObject);
         }
@@ -87,10 +87,8 @@ namespace EasternFantasy.Dungeon
             RemainingSeconds = 30f;
             QueueClearRewards();
             ui.SetTimer(RemainingSeconds, true, true);
-            ui.ShowPrompt();
+            ui.ShowExitButton();
             PlayResultAudio(true);
-            var player = FindFirstObjectByType<PlayerMovement2D>();
-            if (player != null) player.ClearInput();
         }
 
         private void Update()
@@ -118,7 +116,7 @@ namespace EasternFantasy.Dungeon
             if (!Application.CanStreamedLevelBeLoaded(village))
             { Debug.LogError("PrologueVilage must be enabled in Build Settings."); return; }
             leaving = true;
-            ui.HidePrompt();
+            ui.HideExitButton();
             var player = FindFirstObjectByType<PlayerMovement2D>();
             if (player != null)
             {

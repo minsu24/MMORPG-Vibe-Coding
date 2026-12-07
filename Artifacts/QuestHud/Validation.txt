@@ -1,0 +1,8 @@
+PASS Title, objective and count have separate visual hierarchy
+PASS Long wrapped objective fits allocated text height
+PASS Ready-to-turn-in state shows Korean label and jade accent
+PASS Panel height follows one/two quest content
+PASS Five quests use a bounded scroll viewport
+PASS Empty and completed-only trackers stay hidden
+PASS User visibility preference is preserved
+PASS Encounter hiding and restoration work

@@ -91,6 +91,11 @@ namespace EasternFantasy.UI
             DontDestroyOnLoad(gameObject);
             HideUnavailableNotice();
             BindMapButtons();
+            if (backButton != null)
+            {
+                var label = backButton.GetComponentInChildren<TMPro.TMP_Text>(true);
+                if (label != null) OrnateCornerButton.Apply(backButton, label);
+            }
             CreateOldTemplePageButton();
             PreparePopup();
             GetComponent<MapDetailDiscoveryUI>()?.Initialize();

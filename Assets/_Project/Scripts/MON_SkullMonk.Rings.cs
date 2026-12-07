@@ -45,7 +45,7 @@ public sealed partial class MON_SkullMonk
         isAttacking=true;emitted=true;endsAt=Time.time+10f;
         rb.linearVelocity=new Vector2(0,rb.linearVelocity.y);animator.SetBool("isMoving",false);
         animator.Play("SkullMonkRingCharge",0,0);
-        ringChargeCue = GiantAudioCue.Play(gameObject, ringChargeSound, .42f, useDistanceFalloff: false);
+        ringChargeCue = GiantAudioCue.Play(gameObject, ringChargeSound, .29f, useDistanceFalloff: false);
     }
     // Replace the four baked rings exactly when moving to the sheet without those rings.
     public void SkullMonkRingChargeFinished()

@@ -1,0 +1,8 @@
+PASS Skill panel background fades to 0.16, hotkeys remain at 0.68
+PASS Quest panel text fades to 0.20 when character overlaps
+PASS Consumable panel fades independently
+PASS Non-overlapping panels keep full opacity
+PASS Simulated pointer hover restores normal opacity
+PASS All skill and consumable slot components remain enabled
+PASS Moving the character away restores all renderer alpha to 1
+PASS Screen-space-camera quest panel and overlay quickslot panel both detect correctly

@@ -9,7 +9,9 @@ namespace EasternFantasy.UI
     internal static class OptionalHudPanels
     {
         private static readonly HashSet<object> encounterHiders = new();
-        public static bool EncounterHidden => encounterHiders.Count > 0;
+        public static bool EncounterHidden => encounterHiders.Count > 0
+            || (EasternFantasy.Dialogue.DialogueManager.Instance != null
+                && EasternFantasy.Dialogue.DialogueManager.Instance.IsDialogueActive);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Reset() => encounterHiders.Clear();

@@ -1,4 +1,5 @@
 using System.Collections;
+using EasternFantasy.Saving;
 using UnityEngine;
 
 [DisallowMultipleComponent, RequireComponent(typeof(PortalManager))]
@@ -23,15 +24,16 @@ public sealed class EnemyDefeatPortalUnlock : MonoBehaviour
         else portal.SetLocked(true);
     }
 
-    private void Start()
+    private IEnumerator Start()
     {
+        while (SaveGameService.IsRestoring) yield return null;
         // A defeated session encounter must not seal the portal again on a map revisit.
         if ((requiredEnemy is MON_Goblin goblin && goblin.WasDefeatedThisSession)
             || (requiredEnemy is PersistentBossController boss && boss.WasDefeatedThisSession))
         {
             enemyDefeated = unlocked = true;
             ApplyUnlockedState();
-            return;
+            yield break;
         }
         // Start runs after both the portal and enemy have initialized their state.
         if (!enemyDefeated && !unlocked)

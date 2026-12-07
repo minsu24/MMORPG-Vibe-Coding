@@ -162,15 +162,21 @@ namespace EasternFantasy.Editor
         {
             var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/_Project/Animations/Character/SwordWoman/SwordDoubleSlash.anim");
             var events = AnimationUtility.GetAnimationEvents(clip);
-            Check(events.Length == 4 && events.Select(e => e.functionName).SequenceEqual(new[] { "DoubleSlashSwing", "DoubleSlashHit", "DoubleSlashSwing", "DoubleSlashHit" }),
-                "animation order is swish, hit, swish, hit");
+            Check(events.Select(e => e.functionName).SequenceEqual(new[] { "DashSlashStart", "DashSlashSweep", "DashSlashSweep", "DashSlashSweep" }),
+                "animation starts the dash, then checks one swing across three frames");
+            var spriteBinding = AnimationUtility.GetObjectReferenceCurveBindings(clip).Single();
+            var frames = AnimationUtility.GetObjectReferenceCurve(clip, spriteBinding);
+            Check(frames.Select(f => f.value).Where(sprite => sprite != null).Distinct().Count() == 8,
+                "all eight attack poses resolve to unique sprites");
+            Check(events.Select(e => e.intParameter).SequenceEqual(new[] { 0, 1, 2, 3 })
+                && Mathf.Approximately(events[0].time, frames[1].time)
+                && events.Skip(1).Select((e, i) => Mathf.Approximately(e.time, frames[i + 3].time)).All(value => value),
+                "dash begins on pose two and the hit window matches the visible sword arc on poses four through six");
             var caster = actor.GetComponent<SwordswomanSkillCaster>();
-            foreach (var name in new[] { "firstSlashSound", "secondSlashSound" })
-                Check(((AudioClip)typeof(SwordswomanSkillCaster).GetField(name, Hidden).GetValue(caster)).length < .065f, name + " is sixty milliseconds");
+            var swing = (AudioClip)typeof(SwordswomanSkillCaster).GetField("firstSlashSound", Hidden).GetValue(caster);
+            Check(swing.length < .065f, "the horizontal slash uses the short swish");
             var hit = (AudioClip)typeof(SwordswomanSkillCaster).GetField("doubleSlashHitSound", Hidden).GetValue(caster);
             Check(hit.length < .095f, "impact is ninety milliseconds");
-            Check(events[0].time / 2 + .06f <= events[1].time / 2 && events[1].time / 2 + hit.length < events[2].time / 2,
-                "each short swish and hit completes before the next sound");
         }
     }
 }

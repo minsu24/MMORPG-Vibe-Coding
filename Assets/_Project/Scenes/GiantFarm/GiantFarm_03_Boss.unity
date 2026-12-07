@@ -267,7 +267,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7851668189856598021, guid: 12a317f2a7fb43849834d9075fdd8cd5, type: 3}
       propertyPath: targetPointName
-      value: Out_GiantFarm2_Portal
+      value: Out_GiantFarm02_Portal
       objectReference: {fileID: 0}
     - target: {fileID: 9049590211872152372, guid: 12a317f2a7fb43849834d9075fdd8cd5, type: 3}
       propertyPath: m_Sprite
@@ -453,7 +453,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 324463522049842414, guid: 853e906e2b79be349b061bd246034f35, type: 3}
+  m_Sprite: {fileID: 324463522049842414, guid: f932823c2a204fc286f5ecd252b298e4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -724,7 +724,7 @@ MonoBehaviour:
   monsterDisplayName: 
   nameplateShowDistance: 4
   nameplateHitDuration: 5
-  _maxHP: 200
+  _maxHP: 1500
   _attackPower: 10
   _moveSpeed: 1.5
   detectionShape: 1
@@ -859,7 +859,9 @@ MonoBehaviour:
     dropChance: 1
     minimumQuantity: 1
     maximumQuantity: 1
+    allowCrowdedLanding: 0
     stopDroppingAfterQuest: {fileID: 0}
+    guaranteedAfterQuestKills: 0
   spawnHeight: 0.35
   horizontalScatter: 0.65
   firstDropOffset: 0
@@ -1303,7 +1305,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 8.397068, y: -9.765507}
+  m_Offset: {x: 8.397068, y: -9.806757}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1313,7 +1315,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 60.89353, y: 10.723783}
+  m_Size: {x: 60.89353, y: 10.64128}
   m_EdgeRadius: 0
 --- !u!4 &1752920259
 Transform:

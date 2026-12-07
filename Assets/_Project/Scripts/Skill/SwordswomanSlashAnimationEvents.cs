@@ -17,13 +17,13 @@ namespace EasternFantasy.Skill
         {
             if (drawingAttack != null) drawingAttack.Release();
         }
-        public void DoubleSlashHit(int strike)
+        public void DashSlashStart()
         {
-            if (caster != null) caster.OnDoubleSlashHit(strike);
+            if (caster != null) caster.OnDashSlashStart();
         }
-        public void DoubleSlashSwing(int strike)
+        public void DashSlashSweep(int phase)
         {
-            if (caster != null) caster.OnDoubleSlashSwing(strike);
+            if (caster != null) caster.OnDashSlashSweep(phase);
         }
     }
 }

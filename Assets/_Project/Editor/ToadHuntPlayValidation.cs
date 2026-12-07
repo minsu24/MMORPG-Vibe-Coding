@@ -126,11 +126,27 @@ namespace EasternFantasy.EditorTools
             Check(Get<DialogueSequence>(dialogue, "currentSequence") == definition.prerequisiteCompletion, "Real resident interaction starts the existing spider completion dialogue");
             Drain(dialogue);
             Check(!dialogue.IsDialogueActive, "The spider completion dialogue finishes normally");
-            Check(Get<bool>(flow, "offerPending"), "The completed dialogue reaches the persistent quest flow");
+            Check(quests.FindProgress(definition.prerequisite)?.Status == QuestStatus.Completed,
+                "Spider quest is fully completed before offering the toad quest");
+            for (int frame = 0; frame < 30; frame++) yield return null;
+            Check(!dialogue.IsDialogueActive && quests.FindProgress(definition.quest) == null,
+                "Spider completion leaves gameplay free without automatically opening or accepting the toad quest");
             var offer = Get<DialogueSequence>(resident, "nextOfferDialogue");
-            while (Get<DialogueSequence>(dialogue, "currentSequence") != offer) yield return null;
+            resident.Interact();
+            Check(Get<DialogueSequence>(dialogue, "currentSequence") == offer,
+                "Talking to the resident again explicitly opens the toad quest offer");
             Check(quests.FindProgress(definition.quest) == null, "Follow-up offer appears after the existing dialogue, before acceptance");
             Drain(dialogue); Check(Get<bool>(dialogue, "isWaitingForQuestDecision"), "The real accept/decline choice is shown");
+            yield return null; // The choice ignores input on the frame it opens.
+            dialogue.DeclineQuestChoice(); Drain(dialogue);
+            Check(quests.FindProgress(definition.quest) == null
+                && quests.FindProgress(definition.prerequisite)?.Status == QuestStatus.Completed,
+                "Declining the toad quest leaves the completed spider quest and rewards intact");
+            yield return null;
+            Check(!dialogue.IsDialogueActive, "Declining does not reopen the quest automatically");
+            resident.Interact(); Drain(dialogue);
+            Check(Get<bool>(dialogue, "isWaitingForQuestDecision"), "The resident offers the declined quest again on interaction");
+            yield return null;
             dialogue.AcceptQuestChoice(); Drain(dialogue);
             Check(quests.FindProgress(definition.quest)?.Status == QuestStatus.Active, "Accepting the resident's request starts the toad quest");
             var marshLoad = SceneManager.LoadSceneAsync("Marshland");

@@ -19,7 +19,7 @@ namespace EasternFantasy.UI
         public static bool IsRunning => active != null && active.running;
         public bool IsShowing => running;
         public int CurrentStep => running && guide != null ? guide.CurrentStep : -1;
-        public int StepCount => Titles.Length;
+        public int StepCount => practiceItem != null && practiceItem.IsTutorialStarterWeapon ? 2 : Titles.Length;
         private bool pending, running, inputWasEnabled;
         private bool titleTutorial;
         private int openedFrame;
@@ -157,7 +157,7 @@ namespace EasternFantasy.UI
             canvasRect = (RectTransform)canvasObject.transform;
             var overlay = new GameObject("InventoryEquipmentGuide", typeof(RectTransform), typeof(PetCompanionTutorialUI));
             overlay.transform.SetParent(canvasObject.transform, false); guide = overlay.GetComponent<PetCompanionTutorialUI>();
-            targets = new RectTransform[Titles.Length];
+            targets = new RectTransform[StepCount];
             string itemName = practiceItem.DisplayName;
             string[] messages = {
                 "장비를 획득했어요.\nI키로 인벤토리를 직접 열어 보세요.",
@@ -172,9 +172,15 @@ namespace EasternFantasy.UI
                     "칭호를 장착했어요.\nJ키로 장비창을 열어 보세요.",
                     "신발 아래 칭호 칸에 장착한 칭호가 표시돼요.\n칭호 칸을 더블클릭하면 해제할 수 있어요."
                 };
+            string[] titles = titleTutorial ? TitleTutorialTitles : Titles;
+            if (practiceItem.IsTutorialStarterWeapon)
+            {
+                titles = new[] { Titles[0], Titles[1] };
+                messages = new[] { messages[0], messages[1] };
+            }
             guide.ShowCustom(PlayerStatsWindowUI.Instance != null ? PlayerStatsWindowUI.Instance.TutorialFont : TMPro.TMP_Settings.defaultFontAsset,
                 titleTutorial ? "칭호 튜토리얼" : "인벤토리·장비 튜토리얼",
-                titleTutorial ? TitleTutorialTitles : Titles, messages, targets, PrepareStep, Complete, true, false);
+                titles, messages, targets, PrepareStep, Complete, true, false);
         }
 
         private void Capture(RectTransform panel)

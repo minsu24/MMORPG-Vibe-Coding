@@ -1,0 +1,6 @@
+GapInSpace foreground extension
+Original 1672x941, extended 1672x1141. Added 200 pixels downward at unchanged 100 PPU and scene scale 1.2000002.
+Original upper 861 rows preserved pixel for pixel. Bottom 80 original rows blend into AI-generated foreground. GeneratedForeground.png is the selected source. Generation sampled at matching width with 72 pixel vertical source offset after uniform scaling.
+Existing gameplay floor, walls, portal and dungeon positions preserved. Camera lens 5. Confiner expanded downward by 2.4 world units, same upper and horizontal limits.
+Play Mode verification at x=-8.4, 0, 8.4, 1920x1080: lens 5, viewport fully inside extended art, grounded feet above skill panel by 241 pixels. No runtime console errors.
+Existing Saves were isolated from QA via a temporary SessionState storage override.

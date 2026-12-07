@@ -28,6 +28,7 @@ public sealed class PortalSceneTransition : MonoBehaviour
             instance = root.AddComponent<PortalSceneTransition>();
             DontDestroyOnLoad(root);
         }
+        SaveGameService.CollectUnclaimedImportantLoot();
         SaveGameService.SaveNow(out _);
         instance.busy = true;
         if (playPortalAudio) PortalAudioCue.Play("Audio/PortalEnter", .081f, .7f, 1.2f, persistent: true);

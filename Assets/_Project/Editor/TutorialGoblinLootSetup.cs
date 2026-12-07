@@ -42,6 +42,7 @@ namespace EasternFantasy.EditorTools
             clubData.FindProperty("equipmentSlot").intValue = (int)EquipmentSlot.None;
             clubData.FindProperty("gradeAppearance").objectReferenceValue = AssetDatabase.LoadAssetAtPath<ItemGradeAppearance>(Items + "Grades/DefaultAppearance.asset");
             clubData.FindProperty("cannotSell").boolValue = true;
+            clubData.FindProperty("tutorialGoblinLoot").boolValue = true;
             clubData.FindProperty("maximumStack").intValue = 99;
             clubData.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(club);
@@ -54,6 +55,12 @@ namespace EasternFantasy.EditorTools
             fragmentData.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(fragment);
             var drops = new List<ItemDefinition> { Bound(Item("SoulOfGoblin")), Bound(fragment, "튜토리얼 도깨비 드롭"), club };
+            foreach (var material in drops.Take(2))
+            {
+                var data = new SerializedObject(material);
+                data.FindProperty("tutorialGoblinLoot").boolValue = true;
+                data.ApplyModifiedPropertiesWithoutUndo();
+            }
             foreach (string name in EquipmentNames)
             {
                 var original = Item(name);
@@ -66,6 +73,7 @@ namespace EasternFantasy.EditorTools
                 foreach (var variant in variants)
                 {
                     var data = new SerializedObject(variant);
+                    data.FindProperty("tutorialStarterWeapon").boolValue = variant.Grade == ItemGrade.Common;
                     var family = data.FindProperty("gradeVariants");
                     family.arraySize = variants.Count;
                     for (int i = 0; i < variants.Count; i++) family.GetArrayElementAtIndex(i).objectReferenceValue = variants[i];

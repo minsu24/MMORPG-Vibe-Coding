@@ -12,6 +12,8 @@ namespace EasternFantasy.UI
 
         public void ApplyCornerLayout()
         {
+            PlayerHudOcclusionFade.Attach(transform.Find("QuickSlots/SkillPanel") as RectTransform, true);
+            PlayerHudOcclusionFade.Attach(transform.Find("QuickSlots/ConsumablePanel") as RectTransform, true);
             var currencyLabel = transform.Find("Currency");
             if (currencyLabel != null) currencyLabel.gameObject.SetActive(false);
             if (currencyText != null)
@@ -32,7 +34,7 @@ namespace EasternFantasy.UI
             }
             var rect = child.GetComponent<RectTransform>();
             rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one;
-            rect.sizeDelta = new Vector2(132f, 36f); rect.anchoredPosition = new Vector2(-12f, -12f);
+            rect.sizeDelta = new Vector2(146f, 44f); rect.anchoredPosition = new Vector2(-16f, -16f);
             var image = child.GetComponent<Image>();
             var panel = transform.Find("QuickSlots/SkillPanel")?.GetComponent<Image>();
             image.sprite = panel != null ? panel.sprite : null;
@@ -53,6 +55,7 @@ namespace EasternFantasy.UI
             if (currencyText != null) label.font = currencyText.font;
             label.text = "설정"; label.fontSize = 20; label.color = new Color(.94f, .81f, .53f);
             label.alignment = TextAlignmentOptions.Center; label.raycastTarget = false;
+            OrnateCornerButton.Apply(button, label);
             child.SetAsLastSibling();
         }
 

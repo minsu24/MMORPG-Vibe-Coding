@@ -88,7 +88,7 @@ namespace EasternFantasy.EditorTools
             var player = AssetDatabase.LoadAssetAtPath<DialogueCharacter>(DialogueFolder + "DialoguePlayer.asset");
             var resident = AssetDatabase.LoadAssetAtPath<DialogueCharacter>(DialogueFolder + "DialogueHurtPeople.asset");
             var offer = Dialogue("ToadHuntOfferDialogue", player, resident,
-                (DialogueSpeakerSide.Partner, "그 두꺼비가 늪지대의 길을 막고 있습니다. 부디 물리쳐 주세요."));
+                (DialogueSpeakerSide.Partner, "이 동굴 너머 늪지대에는 커다란 두꺼비가 있습니다. 그 두꺼비가 길을 막고 있습니다. 부디 물리쳐 주세요."));
             var accepted = Dialogue("ToadHuntAcceptedDialogue", player, resident,
                 (DialogueSpeakerSide.Partner, "거미동굴을 지나면 늪지대가 나옵니다. 두꺼비의 공격을 조심하세요."));
             var declined = Dialogue("ToadHuntDeclinedDialogue", player, resident,

@@ -50,10 +50,12 @@ namespace EasternFantasy.Quest
                 Add("Yeopjeon", icons != null ? icons.yeopjeon : null, $"× {quest.RewardYeopjeon:N0}", source, iconSize, ref width);
             if (quest.RewardEXP > 0)
                 Add("Experience", icons != null ? icons.experience : null, $"× {quest.RewardEXP:N0}", source, iconSize, ref width);
-            foreach (var reward in quest.RewardItems)
-                if (reward != null && reward.Item != null && reward.Quantity > 0)
-                    Add(reward.Item.name, icons != null ? icons.GetItemIcon(reward.Item) : reward.Item.Icon,
-                        $"× {reward.Quantity:N0}", source, iconSize, ref width);
+            var inventory = FindFirstObjectByType<PlayerInventory>();
+            var characterClass = inventory != null ? inventory.CurrentClass
+                : EasternFantasy.CharacterSelection.CharacterSelectionState.SelectedClass;
+            foreach (var reward in quest.GetItemRewards(characterClass))
+                Add(reward.Key.name, icons != null ? icons.GetItemIcon(reward.Key) : reward.Key.Icon,
+                    $"× {reward.Value:N0}", source, iconSize, ref width);
             if (title != null)
                 Add(title.name, icons != null ? icons.GetItemIcon(title) : title.Icon,
                     $"칭호 · {title.DisplayName}", source, iconSize, ref width);

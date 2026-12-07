@@ -34,7 +34,8 @@ namespace EasternFantasy.Inventory
         JumpHeight,
         HealthRegeneration,
         ManaRegeneration,
-        DamageReduction
+        DamageReduction,
+        LifeSteal
     }
 
     public enum ConsumableEffect
@@ -72,9 +73,11 @@ namespace EasternFantasy.Inventory
         [SerializeField, Min(0f)] private float defenseBonus;
         [Header("Accessory special ability")]
         [SerializeField] private AccessoryAbility specialAbility;
-        [SerializeField, Min(0f), Tooltip("JumpHeight uses a fractional bonus (0.2 = 20%). Regeneration uses the amount restored each second.")]
+        [SerializeField, Min(0f), Tooltip("JumpHeight, DamageReduction and LifeSteal use fractional bonuses (0.03 = 3%). Regeneration restores this amount each second.")]
         private float specialAbilityValue;
         [SerializeField] private ConsumableEffect consumableEffect;
+        [SerializeField, Tooltip("Class-specific item granted instead of this item in Monk quest rewards.")]
+        private ItemDefinition monkQuestRewardReplacement;
         [SerializeField, Min(0f)] private float useAmount;
         [SerializeField, Tooltip("Use Amount is a fraction of the maximum stat when enabled. For example, 0.3 restores 30%.")]
         private bool restoreFractionOfMaximum;
@@ -84,13 +87,24 @@ namespace EasternFantasy.Inventory
         [SerializeField, Min(0)] private int sellPrice;
 
         [SerializeField] private bool cannotSell;
+        [SerializeField] private bool tutorialStarterWeapon;
+        [SerializeField] private bool tutorialGoblinLoot;
         [SerializeField, Tooltip("Enemy loot stops after this character first acquires this item, even after selling it.")]
         private bool firstAcquisitionOnly;
         public bool FirstAcquisitionOnly => firstAcquisitionOnly;
+        public bool IsTutorialStarterWeapon => equipmentSlot == EquipmentSlot.Weapon
+            && (tutorialStarterWeapon || GetGradeVariant(ItemGrade.Common)?.tutorialStarterWeapon == true);
+        public bool IsTutorialGoblinLoot => tutorialGoblinLoot || IsTutorialStarterWeapon;
         [Tooltip("The ordinary version of this material. Tutorial and ordinary stacks stay separate, but both can be consumed.")]
         [SerializeField] private ItemDefinition materialSource;
 
         public bool CanSell => !cannotSell;
+        public bool CanBePurchasedBy(CharacterClassId characterClass) =>
+            characterClass != CharacterClassId.Monk || consumableEffect != ConsumableEffect.RestoreMana;
+
+        public ItemDefinition GetQuestRewardFor(CharacterClassId characterClass) =>
+            characterClass == CharacterClassId.Monk
+                && monkQuestRewardReplacement != null ? monkQuestRewardReplacement : this;
         public ItemDefinition MaterialIdentity => materialSource != null ? materialSource : this;
         public bool MatchesMaterial(ItemDefinition other) => other != null
             && Category == ItemCategory.Miscellaneous && other.Category == ItemCategory.Miscellaneous
@@ -144,6 +158,7 @@ namespace EasternFantasy.Inventory
             AccessoryAbility.HealthRegeneration => $"1초마다 체력 {SpecialAbilityValue:0.#} 회복",
             AccessoryAbility.DamageReduction => $"피해감면 +{SpecialAbilityValue * 100f:0.##}%p",
             AccessoryAbility.ManaRegeneration => $"1초마다 마나 {SpecialAbilityValue:0.#} 회복",
+            AccessoryAbility.LifeSteal => $"흡혈률 +{SpecialAbilityValue * 100f:0.#}%",
             _ => string.Empty
         };
         public EquipmentSlot EquipmentSlot => equipmentSlot;

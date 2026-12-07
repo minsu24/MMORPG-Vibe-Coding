@@ -202,6 +202,9 @@ MonoBehaviour:
     dropChance: 1
     minimumQuantity: 1
     maximumQuantity: 1
+    allowCrowdedLanding: 0
+    stopDroppingAfterQuest: {fileID: 0}
+    guaranteedAfterQuestKills: 0
   spawnHeight: 0.95
   horizontalScatter: 0.65
   firstDropOffset: 0.9
@@ -224,7 +227,7 @@ MonoBehaviour:
   nameplateShowDistance: 4
   nameplateHitDuration: 5
   _maxHP: 200
-  _attackPower: 30
+  _attackPower: 50
   _moveSpeed: 2
   detectionShape: 1
   _detectRange: 5

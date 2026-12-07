@@ -1,19 +1,21 @@
-using System.Text;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using EasternFantasy.UI;
 
 namespace EasternFantasy.Quest
 {
     [DisallowMultipleComponent]
-    public sealed class QuestTrackerUI : MonoBehaviour
+    public sealed partial class QuestTrackerUI : MonoBehaviour
     {
         [SerializeField] private GameObject trackerRoot;
         [SerializeField] private TMP_Text questListText;
 
         private QuestManager manager;
         private Transform markerTarget;
+        private string markerLabel;
         private RectTransform edgeMarker;
         private TMP_Text edgeMarkerText;
         private float nextTargetRefresh;
@@ -23,6 +25,7 @@ namespace EasternFantasy.Quest
 
         private void Start()
         {
+            PreparePresentation();
             userVisible = PlayerPrefs.GetInt(VisibilityKey, 1) != 0;
             manager = QuestManager.Instance;
             if (manager == null)
@@ -33,6 +36,7 @@ namespace EasternFantasy.Quest
             }
 
             manager.QuestsChanged += Refresh;
+            SceneManager.activeSceneChanged += OnSceneChanged;
             Refresh();
             CreateEdgeMarker();
         }
@@ -48,7 +52,7 @@ namespace EasternFantasy.Quest
             if (Time.unscaledTime >= nextTargetRefresh)
             {
                 nextTargetRefresh = Time.unscaledTime + 0.5f;
-                markerTarget = FindMarkerTarget();
+                markerTarget = FindMarkerTarget(out markerLabel);
             }
 
             Camera camera = Camera.main;
@@ -71,22 +75,30 @@ namespace EasternFantasy.Quest
                 screenPoint, canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay
                     ? canvas.worldCamera : null, out Vector2 localPoint);
             Vector2 half = canvasRect.rect.size * 0.5f;
-            Vector2 limit = new Vector2(Mathf.Max(20f, half.x - 95f),
+            Vector2 edge = new Vector2(Mathf.Max(20f, half.x - 95f),
                 Mathf.Max(20f, half.y - 55f));
-            if (Mathf.Abs(localPoint.x) < limit.x
-                && Mathf.Abs(localPoint.y) < limit.y)
+            if (Mathf.Abs(localPoint.x) < edge.x
+                && Mathf.Abs(localPoint.y) < edge.y)
             {
                 edgeMarker.gameObject.SetActive(false);
                 return;
             }
 
+            string label = string.IsNullOrWhiteSpace(markerLabel) ? "목표" : markerLabel;
+            bool horizontal = Mathf.Abs(localPoint.x) / edge.x >= Mathf.Abs(localPoint.y) / edge.y;
+            string text = horizontal
+                ? localPoint.x < 0f ? $"← {label}" : $"{label} →"
+                : localPoint.y < 0f ? $"↓ {label}" : $"↑ {label}";
+            if (edgeMarkerText.text != text)
+                edgeMarkerText.text = text;
+            float width = Mathf.Min(Mathf.Max(185f, edgeMarkerText.preferredWidth + 16f),
+                Mathf.Max(1f, canvasRect.rect.width - 24f));
+            edgeMarker.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+            float horizontalLimit = Mathf.Max(0f, half.x - width * .5f - 12f);
             edgeMarker.gameObject.SetActive(true);
             edgeMarker.anchoredPosition = new Vector2(
-                Mathf.Clamp(localPoint.x, -limit.x, limit.x),
-                Mathf.Clamp(localPoint.y, -limit.y, limit.y));
-            edgeMarkerText.text = Mathf.Abs(localPoint.x) > Mathf.Abs(localPoint.y)
-                ? (localPoint.x < 0f ? "< QUEST" : "QUEST >")
-                : (localPoint.y < 0f ? "v QUEST" : "^ QUEST");
+                Mathf.Clamp(localPoint.x, -horizontalLimit, horizontalLimit),
+                Mathf.Clamp(localPoint.y, -edge.y, edge.y));
         }
 
         public void Toggle()
@@ -122,12 +134,15 @@ namespace EasternFantasy.Quest
             edgeMarkerText.fontStyle = FontStyles.Bold;
             edgeMarkerText.color = new Color(1f, 0.82f, 0.42f);
             edgeMarkerText.alignment = TextAlignmentOptions.Center;
+            edgeMarkerText.textWrappingMode = TextWrappingModes.NoWrap;
+            edgeMarkerText.overflowMode = TextOverflowModes.Ellipsis;
             edgeMarkerText.raycastTarget = false;
             marker.SetActive(false);
         }
 
-        private Transform FindMarkerTarget()
+        private Transform FindMarkerTarget(out string label)
         {
+            label = null;
             if (manager == null)
                 return null;
             var toad = ToadHuntQuestController.Instance;
@@ -139,13 +154,26 @@ namespace EasternFantasy.Quest
                     continue;
                 foreach (QuestGiver giver in givers)
                     if (giver.Quest == progress.Definition && giver.isActiveAndEnabled && giver.CanTurnInCurrentQuest)
+                    {
+                        label = giver.TrackerDestinationLabel;
                         return giver.transform;
+                    }
             }
 
             foreach (QuestProgress progress in manager.Quests)
             {
                 if (progress.Status != QuestStatus.Active)
                     continue;
+                Scene currentScene = SceneManager.GetActiveScene();
+                string route = progress.Definition.GetTrackerRoute(currentScene.name);
+                if (route != null)
+                    foreach (var portal in FindObjectsByType<PortalManager>(FindObjectsSortMode.None))
+                        if (portal.gameObject.scene == currentScene && !portal.IsLocked
+                            && portal.DestinationScene == progress.Definition.MapObjectiveScene)
+                        {
+                            label = route;
+                            return portal.transform;
+                        }
                 if (toad != null && toad.Definition != null && progress.Definition == toad.Definition.quest)
                 {
                     foreach (var frog in FindObjectsByType<MON_Frog>(FindObjectsSortMode.None))
@@ -192,16 +220,20 @@ namespace EasternFantasy.Quest
             }
             foreach (QuestGiver giver in givers)
                 if (giver.isActiveAndEnabled && giver.CanOfferQuest)
+                {
+                    label = giver.TrackerDestinationLabel;
                     return giver.transform;
+                }
             return null;
         }
 
         public void Refresh()
         {
+            nextTargetRefresh = 0f;
             if (manager == null || trackerRoot == null || questListText == null)
                 return;
 
-            var builder = new StringBuilder();
+            var tracked = new List<QuestProgress>();
             foreach (QuestProgress progress in manager.Quests)
             {
                 if (progress.Status == QuestStatus.Completed)
@@ -211,35 +243,19 @@ namespace EasternFantasy.Quest
                 if (manager.FindProgress(quest.HideTrackerWhileQuestActive) is { Status: not QuestStatus.Completed })
                     continue;
 
-                if (builder.Length > 0)
-                    builder.AppendLine().AppendLine();
-
-                builder.Append('[').Append(quest.TypeLabel).Append("] ").AppendLine(quest.Title);
-                string trackerObjective = quest.GetTrackerObjective(progress.CurrentAmount);
-                builder.Append(progress.Status == QuestStatus.ReadyToTurnIn
-                    && !string.IsNullOrWhiteSpace(quest.TurnInDescription)
-                    ? quest.TurnInDescription : trackerObjective ?? quest.ObjectiveDescription);
-                if (trackerObjective == null && quest.HasCountObjective && quest.RequiredItem != null)
-                {
-                    builder.AppendLine().Append(quest.CountObjectiveLabel).Append("  ")
-                        .Append(progress.CurrentAmount).Append('/').Append(quest.RequiredAmount);
-                    builder.AppendLine().Append(quest.RequiredItem.DisplayName).Append("  ")
-                        .Append(progress.CollectedAmount).Append('/').Append(quest.RequiredItemAmount);
-                }
-                else if (trackerObjective == null)
-                    builder.Append("  ").Append(progress.CurrentAmount).Append('/').Append(quest.RequiredAmount);
-
-                if (progress.Status == QuestStatus.ReadyToTurnIn)
-                    builder.Append("  COMPLETE");
+                tracked.Add(progress);
             }
 
-            hasTrackedQuest = builder.Length > 0;
+            RenderQuests(tracked);
+            hasTrackedQuest = tracked.Count > 0;
             ApplyVisibility();
-            questListText.text = builder.ToString();
         }
+
+        private void OnSceneChanged(Scene previous, Scene next) => Refresh();
 
         private void OnDestroy()
         {
+            SceneManager.activeSceneChanged -= OnSceneChanged;
             if (manager != null)
                 manager.QuestsChanged -= Refresh;
             if (edgeMarker != null)

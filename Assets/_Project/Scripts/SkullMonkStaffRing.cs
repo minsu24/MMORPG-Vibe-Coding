@@ -120,7 +120,7 @@ public sealed class SkullMonkStaffRing : MonoBehaviour
             transform.position+=(Vector3)(travelDirection*nearestDistance);
             impacted=true;impactAge=0;visual.sprite=flightFrames[6];transform.rotation=Quaternion.identity;
             StopFlightCue();
-            GiantAudioCue.Play(gameObject, impactSound, .48f, useDistanceFalloff: false);
+            GiantAudioCue.Play(gameObject, impactSound, .62f, useDistanceFalloff: false);
             var player=nearest.collider.GetComponentInParent<PlayerEntity>();
             if(player!=null&&!player.IsDead)
             {

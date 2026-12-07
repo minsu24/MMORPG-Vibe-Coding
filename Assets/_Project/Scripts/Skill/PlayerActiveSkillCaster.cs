@@ -8,7 +8,7 @@ namespace EasternFantasy.Skill
     [RequireComponent(typeof(PlayerMovement2D))]
     [RequireComponent(typeof(PlayerProjectileShooter))]
     [RequireComponent(typeof(PlayerEntity))]
-    public sealed class PlayerActiveSkillCaster : MonoBehaviour, IPlayerSkillCaster
+    public sealed class PlayerActiveSkillCaster : MonoBehaviour, IPlayerSkillCaster, IPlayerEvasionSkillCaster, ISkillCooldownReset
     {
         [Header("Skill Definitions")]
         [SerializeField] private SkillDefinition tripleTalismanSkill;
@@ -34,6 +34,7 @@ namespace EasternFantasy.Skill
 
         private readonly Dictionary<SkillDefinition, float> cooldownEnds =
             new Dictionary<SkillDefinition, float>();
+        public void ResetSkillCooldowns() => cooldownEnds.Clear();
         private PlayerMovement2D movement;
         private PlayerInputReader inputReader;
         private PlayerProjectileShooter shooter;
@@ -43,6 +44,7 @@ namespace EasternFantasy.Skill
         private AudioSource skillAudio;
         private SpriteRenderer bodyRenderer;
         private readonly List<SpriteRenderer> arrivalEffects = new List<SpriteRenderer>();
+        public bool IsEvasionSkill(SkillDefinition skill) => skill != null && skill == teleportSkill;
 
         private void Awake()
         {
@@ -77,7 +79,6 @@ namespace EasternFantasy.Skill
             }
             else if (skill == teleportSkill)
             {
-                if (animationController.IsAttacking && !animationController.CanChainBasicAttack) return false;
                 animationController.RefreshAttackFacing();
                 // Up takes priority over horizontal input, including diagonal input.
                 // TeleportTo clears velocity; normal gravity and platform collisions
@@ -89,7 +90,9 @@ namespace EasternFantasy.Skill
                 Vector3 destination = movement.ResolveSkillTeleportPosition(
                     origin + direction * skill.GetTeleportDistance(skillLevel));
                 if ((destination - origin).sqrMagnitude <= .0001f) return false;
-                animationController.CancelBasicAttack();
+                // Burst releases its first projectile immediately, so its cost/cooldown stay paid.
+                shooter.CancelBurstForEvasion();
+                animationController.FinishSkillAnimation();
                 SpawnTeleportEffect(origin);
                 movement.TeleportTo(destination, transform.rotation);
                 SpawnTeleportEffect(transform.position, true);
@@ -126,6 +129,7 @@ namespace EasternFantasy.Skill
                 return;
 
             GameObject effect = Instantiate(teleportEffectPrefab, position, Quaternion.identity);
+            if (!PlayerCombatEffect.Track(effect, entity)) return;
             if (followBody && bodyRenderer != null)
             {
                 SpriteRenderer effectRenderer = effect.GetComponent<SpriteRenderer>();

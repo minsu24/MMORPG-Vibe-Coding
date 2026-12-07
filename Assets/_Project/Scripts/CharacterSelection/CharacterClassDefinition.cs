@@ -22,6 +22,7 @@ namespace EasternFantasy.CharacterSelection
         [SerializeField] private CharacterClassId classId;
         [SerializeField] private string displayName;
         [SerializeField] private string combatRole;
+        [SerializeField] private string combatHint;
         [SerializeField, TextArea(3, 6)] private string description;
         [SerializeField] private Sprite portrait;
         [Tooltip("Portrait used only in the stats window. Falls back to the dialogue portrait when unset.")]
@@ -46,6 +47,7 @@ namespace EasternFantasy.CharacterSelection
         public CharacterClassId ClassId => classId;
         public string DisplayName => displayName;
         public string CombatRole => combatRole;
+        public string CombatHint => combatHint;
         public string Description => description;
         public Sprite Portrait => portrait;
         public Sprite StatsPortrait => statsPortrait != null ? statsPortrait

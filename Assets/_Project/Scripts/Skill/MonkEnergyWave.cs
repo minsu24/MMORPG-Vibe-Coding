@@ -35,13 +35,14 @@ namespace EasternFantasy.Skill
             MonkEnergy energy, float direction, float range,
             float damageMultiplier, LayerMask enemyLayers)
         {
-            if (prefab == null || owner == null) return null;
+            if (prefab == null || owner == null || SanctuaryZone.Contains(owner.transform)) return null;
             float facing = direction < 0f ? -1f : 1f;
             float length = Mathf.Max(0.1f, range);
             Vector3 origin = owner.transform.position
                 + new Vector3(prefab.spawnOffset.x * facing, prefab.spawnOffset.y, 0f);
             MonkEnergyWave wave = Instantiate(prefab,
                 origin + Vector3.right * (facing * length * 0.5f), Quaternion.identity);
+            if (!PlayerCombatEffect.Track(wave.gameObject, owner)) return null;
             wave.owner = owner;
             wave.energy = energy;
             wave.visual = wave.GetComponent<SpriteRenderer>();
@@ -99,6 +100,7 @@ namespace EasternFantasy.Skill
 
         private void ApplyHits()
         {
+            if (owner == null || SanctuaryZone.Contains(owner.transform)) return;
             ContactFilter2D filter = new ContactFilter2D
             {
                 useLayerMask = true,

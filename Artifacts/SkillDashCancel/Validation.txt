@@ -1,0 +1,43 @@
+Real player prefab dash-cancellation regression
+PASS Wave starts with real movement lock
+PASS Public skill input accepts dash during wave windup
+PASS Unreleased wave refunds energy and cooldown
+PASS Cancelled wave cannot release through a stale animation event
+PASS Dash keeps its own cooldown and cannot chain itself
+PASS Dash completion restores movement and animation state
+PASS Second wave starts
+PASS Unavailable dash preserves the ongoing wave
+PASS UI input lock cannot be bypassed by cancellation
+PASS Enemy hit still cannot interrupt protected wave casting
+PASS Real wave animation reaches its release event
+PASS Recovery cancellation preserves the released wave
+PASS Released wave keeps cooldown and energy cost
+PASS Dash completion restores movement and animation state
+PASS Straight-punch windup cancels into dash
+PASS Unreleased straight punch refunds cooldown
+PASS Cancelled punch ignores later hit frames
+PASS Dash completion restores movement and animation state
+PASS Drawing starts with real movement lock
+PASS Public skill input cancels drawing windup
+PASS Unreleased drawing refunds actual mana payment and cooldown
+PASS Cancelled drawing ignores stale teleport/hit event
+PASS Dash completion restores movement and animation state
+PASS Drawing recast accepted
+PASS Enemy hit still cannot interrupt protected drawing
+PASS Real drawing animation releases before recovery ends
+PASS Released drawing recovery cancels into dash
+PASS Released drawing keeps mana cost and cooldown
+PASS Dash completion restores movement and animation state
+PASS Dash-slash windup cancels before movement starts
+PASS Unreleased dash slash refunds mana and cooldown
+PASS Dash completion restores movement and animation state
+PASS Dash-slash recast accepted
+PASS Dash-slash movement starts
+PASS Evasion replaces active dash-slash movement
+PASS Started dash-slash movement keeps its cost and cooldown
+PASS Dash completion restores movement and animation state
+PASS Triple talisman launches its first projectile immediately
+PASS Teleport cancels triple-talisman animation immediately
+PASS Released talisman and teleport both keep normal costs and cooldowns
+PASS Existing talismans persist but cancelled burst cannot spawn later shots
+COMPLETE 41 checks passed

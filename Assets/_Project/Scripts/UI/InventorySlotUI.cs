@@ -77,7 +77,7 @@ namespace EasternFantasy.UI
         private void UseOrEquip()
         {
             if (item != null && inventory.TryUseOrEquip(item))
-                tooltip?.Show(item, inventory);
+                tooltip?.Show(item, inventory, transform as RectTransform);
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -93,12 +93,12 @@ namespace EasternFantasy.UI
         public void OnPointerEnter(PointerEventData eventData)
         {
             if (item != null)
-                tooltip?.Show(item, inventory);
+                tooltip?.Show(item, inventory, transform as RectTransform);
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
-            tooltip?.HideAfterPointerExit();
+            tooltip?.Hide();
         }
 
         public void OnBeginDrag(PointerEventData eventData)

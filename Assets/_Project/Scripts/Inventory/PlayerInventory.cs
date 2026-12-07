@@ -47,6 +47,7 @@ namespace EasternFantasy.Inventory
         private readonly List<InventoryStack> items = new List<InventoryStack>();
         private readonly Dictionary<EquipmentSlot, ItemDefinition> equippedItems =
             new Dictionary<EquipmentSlot, ItemDefinition>();
+        public bool HasEquippedFirstWeapon { get; private set; }
         private bool caveBellTitleGranted;
         private ItemDefinition pendingCaveBellTitle;
         internal ItemDefinition CaveBellTitleTutorialItem { get; private set; }
@@ -86,6 +87,7 @@ namespace EasternFantasy.Inventory
 
         public float EquippedHealthRegeneration => GetEquippedAccessoryBonus(AccessoryAbility.HealthRegeneration);
         public float EquippedManaRegeneration => GetEquippedAccessoryBonus(AccessoryAbility.ManaRegeneration);
+        public float EquippedLifeStealRate => GetEquippedAccessoryBonus(AccessoryAbility.LifeSteal);
         public float EquippedDamageReduction => GetEquippedAccessoryBonus(AccessoryAbility.DamageReduction);
 
         private void Update() => UpdateRegeneration(Time.deltaTime);
@@ -504,8 +506,13 @@ namespace EasternFantasy.Inventory
         {
             if (!CanEquipInSlot(item, slot)) return false;
             if (GetEquipped(slot) == item) return true;
+            bool firstWeapon = item.IsTutorialStarterWeapon && !HasEquippedFirstWeapon;
+            float previousAttack = firstWeapon && playerEntity != null ? playerEntity.Attack_Power : 0f;
             equippedItems[slot] = item;
+            if (firstWeapon) HasEquippedFirstWeapon = true;
             InventoryChanged?.Invoke();
+            if (firstWeapon && playerEntity != null)
+                EasternFantasy.UI.SystemNoticeUI.Show($"공격력 {previousAttack:0.##} → {playerEntity.Attack_Power:0.##}", this);
             EquipmentEquipped?.Invoke(item);
             return true;
         }
@@ -544,6 +551,19 @@ namespace EasternFantasy.Inventory
                 if (consumableSlots[i] == item)
                     consumableSlots[i] = null;
             consumableSlots[index] = item;
+            InventoryChanged?.Invoke();
+            return true;
+        }
+
+        public bool SwapConsumableSlots(int source, int destination)
+        {
+            EnsureInitialized();
+            if (source < 0 || source >= consumableSlots.Length
+                || destination < 0 || destination >= consumableSlots.Length
+                || source == destination || consumableSlots[source] == null) return false;
+            ItemDefinition displaced = consumableSlots[destination];
+            consumableSlots[destination] = consumableSlots[source];
+            consumableSlots[source] = displaced;
             InventoryChanged?.Invoke();
             return true;
         }

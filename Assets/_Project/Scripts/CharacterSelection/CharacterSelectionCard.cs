@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using EasternFantasy.Saving;
+using EasternFantasy.UI;
 
 namespace EasternFantasy.CharacterSelection
 {
@@ -25,7 +26,7 @@ namespace EasternFantasy.CharacterSelection
 
         private CharacterSelectionController controller;
         private Vector3 normalScale;
-        private TMP_Text savedDataText;
+        private bool captionPlaced;
 
         public CharacterClassDefinition Definition => definition;
 
@@ -41,54 +42,54 @@ namespace EasternFantasy.CharacterSelection
             portraitImage.enabled = definition.Portrait != null;
             classNameText.text = definition.DisplayName;
             roleText.text = definition.CombatRole;
-            availabilityText.text = definition.Playable ? "선택 가능" : "준비 중";
-            availabilityText.color = definition.Playable
-                ? new Color(0f, 0f, 0f, 1f)
-                : new Color(0f, 0f, 0f, 1f);
+            availabilityText.enableAutoSizing = true;
+            availabilityText.fontSizeMin = 18f;
+            availabilityText.fontSizeMax = 21f;
+            availabilityText.textWrappingMode = TextWrappingModes.NoWrap;
+            availabilityText.overflowMode = TextOverflowModes.Truncate;
+            var rect = availabilityText.rectTransform;
+            if (!captionPlaced)
+            {
+                var corners = new Vector3[4];
+                cardBackground.rectTransform.GetWorldCorners(corners);
+                var parent = transform.parent;
+                Vector3 left = parent.InverseTransformPoint(corners[0]);
+                Vector3 right = parent.InverseTransformPoint(corners[3]);
+                rect.SetParent(parent, false);
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+                rect.localScale = Vector3.one;
+                rect.localPosition = new Vector3((left.x + right.x) * .5f, Mathf.Min(left.y, right.y) - 43f, 0f);
+                rect.sizeDelta = new Vector2(Mathf.Abs(right.x - left.x) - 24f, 62f);
+                captionPlaced = true;
+            }
+            availabilityText.color = new Color(1f, .96f, .84f);
+            availabilityText.outlineColor = new Color(.04f, .035f, .025f, 1f);
+            availabilityText.outlineWidth = .2f;
+            availabilityText.alignment = TextAlignmentOptions.Center;
+            availabilityText.margin = Vector4.zero;
             cardBackground.color = NormalColor;
             RefreshSavedData();
         }
 
         public void RefreshSavedData()
         {
-            if (definition == null) return;
-            if (savedDataText == null)
+            if (definition == null || availabilityText == null) return;
+            if (!definition.Playable)
             {
-                var label = new GameObject("SavedData", typeof(RectTransform), typeof(TextMeshProUGUI));
-                // A sibling caption follows the frame's center, independent of card hover scaling.
-                label.transform.SetParent(transform.parent, false);
-                savedDataText = label.GetComponent<TextMeshProUGUI>();
-                savedDataText.font = availabilityText.font;
-                savedDataText.fontSharedMaterial = availabilityText.fontSharedMaterial;
-                savedDataText.fontSize = 21f;
-                savedDataText.enableAutoSizing = true;
-                savedDataText.fontSizeMin = 18f;
-                savedDataText.fontSizeMax = 21f;
-                savedDataText.alignment = TextAlignmentOptions.Center;
-                savedDataText.textWrappingMode = TextWrappingModes.NoWrap;
-                savedDataText.color = new Color(1f, .89f, .64f, 1f);
-                savedDataText.outlineColor = new Color(0.04f, 0.03f, 0.02f, 1f);
-                savedDataText.outlineWidth = .18f;
-                savedDataText.raycastTarget = false;
-                var rect = savedDataText.rectTransform;
-                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
-                var corners = new Vector3[4];
-                cardBackground.rectTransform.GetWorldCorners(corners);
-                var parent = savedDataText.transform.parent;
-                Vector3 left = parent.InverseTransformPoint(corners[0]);
-                Vector3 right = parent.InverseTransformPoint(corners[3]);
-                rect.localPosition = new Vector3((left.x + right.x) * .5f, Mathf.Min(left.y, right.y) - 32f, 0f);
-                rect.sizeDelta = new Vector2(Mathf.Abs(right.x - left.x) + 24f, 36f);
-                savedDataText.margin = Vector4.zero;
+                availabilityText.text = "준비 중";
+                return;
             }
-            bool exists = SaveGameService.TryGetSavedLevel(definition.ClassId, out int level);
-            savedDataText.text = exists ? $"저장된 데이터 존재 - 레벨 : {level:00}" : string.Empty;
-            savedDataText.gameObject.SetActive(exists);
+
+            SaveGameData save = SaveGameService.Read(definition.ClassId, out bool protectedFile);
+            availabilityText.text = save != null
+                ? $"이어하기 · Lv. {save.level:00}\n{MapLocationNames.GetEntranceDisplayName(save.scene)}"
+                : protectedFile ? "저장 불러오기 불가" : "새로 시작";
         }
 
         private void OnEnable()
         {
-            if (savedDataText != null) RefreshSavedData();
+            if (captionPlaced) availabilityText.gameObject.SetActive(true);
+            if (controller != null) RefreshSavedData();
         }
 
         public void OnPointerEnter(PointerEventData eventData)
@@ -114,11 +115,11 @@ namespace EasternFantasy.CharacterSelection
         private void OnDisable()
         {
             transform.localScale = normalScale == Vector3.zero ? Vector3.one : normalScale;
-            if (savedDataText != null) savedDataText.gameObject.SetActive(false);
+            if (captionPlaced && availabilityText != null) availabilityText.gameObject.SetActive(false);
         }
         private void OnDestroy()
         {
-            if (savedDataText != null) Destroy(savedDataText.gameObject);
+            if (captionPlaced && availabilityText != null) Destroy(availabilityText.gameObject);
         }
     }
 }

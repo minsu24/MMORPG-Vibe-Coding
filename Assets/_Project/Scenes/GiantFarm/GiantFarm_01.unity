@@ -1277,7 +1277,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -6435980623848495753, guid: 8e97a18fdf73a9e42854100407945e87, type: 3}
+  m_Sprite: {fileID: -6435980623848495753, guid: 9c73637ee58c4b5d8696afa16f2438f8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1644,8 +1644,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FarmCartAttack
   target: {fileID: 0}
-  _maxHP: 150
-  _attackPower: 12
+  monsterDisplayName: 
+  nameplateShowDistance: 4
+  nameplateHitDuration: 5
+  _maxHP: 500
+  _attackPower: 30
   _moveSpeed: 0
   detectionShape: 0
   _detectRange: 50
@@ -1688,18 +1691,18 @@ MonoBehaviour:
   - {fileID: -8204046168550176353, guid: 5f627fb6e31e9234490d1f5f9e0ba639, type: 3}
   impactDustHeight: 2.5
   minimumPlayerDistance: 5
-  projectileSpeed: 16
-  arcHeight: 4
-  projectileGravity: 12
+  projectileSpeed: 120
+  arcHeight: 3.5
+  projectileGravity: 40
   projectileWidth: 6
   projectileLifetime: 5.5
   projectileGap: 0.6
-  warningDuration: 0.4
-  shotInterval: 0.35
+  warningDuration: 0.3
+  shotInterval: 0.25
   shotsPerBurst: 6
-  burstRest: 1.8
+  burstRest: 1
   minimumFlightTime: 0.9
-  targetScatter: {x: 4, y: 2}
+  targetScatter: {x: 3, y: 2}
 --- !u!70 &1859562284
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -1949,7 +1952,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
   m_ComponentVersion: 3
   m_LightType: 4

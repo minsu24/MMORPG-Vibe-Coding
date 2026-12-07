@@ -1548,6 +1548,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.Quest.QuestGiver
   quest: {fileID: 11400000, guid: 38e62e27fd624058946203c8d160387e, type: 2}
+  trackerDestinationLabel: 
   offerDialogue: {fileID: 11400000, guid: b53b2dc3db34455a9db285052ba062c6, type: 2}
   acceptedDialogue: {fileID: 0}
   declinedDialogue: {fileID: 0}
@@ -2654,7 +2655,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 184049735916397767, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.91
+      value: -2.5183
       objectReference: {fileID: 0}
     - target: {fileID: 184049735916397767, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2723,6 +2724,10 @@ PrefabInstance:
     - target: {fileID: 7535303076064498226, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Size.x
       value: 44.99249
+      objectReference: {fileID: 0}
+    - target: {fileID: 7535303076064498226, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
+      propertyPath: m_Size.y
+      value: 3.113357
       objectReference: {fileID: 0}
     - target: {fileID: 7535303076064498226, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Sprite

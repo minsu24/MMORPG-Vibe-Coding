@@ -84,7 +84,7 @@ namespace EasternFantasy.Editor
         {
             previous = SceneManager.GetActiveScene();
             boss = SceneManager.CreateScene("GiantFarm_03_Boss");
-            village = SceneManager.CreateScene("PrologueVilage");
+            village = SceneManager.CreateScene("DungeonRewardReturn_Validation");
             holder = new GameObject("Dungeon reward fixtures"); holder.SetActive(false);
             SceneManager.MoveGameObjectToScene(holder, boss);
             var player = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Player/Player.prefab"), holder.transform);
@@ -109,7 +109,7 @@ namespace EasternFantasy.Editor
             Check(dungeon.clearRewards.Count(reward => reward.item == fabric && reward.quantity == 1) == 1, "Fabric Piece configured as one item per clear");
             Check(dungeon.obtainableRewards.Any(reward => reward.item == fabric), "Dungeon guide includes Fabric Piece");
             Check(fabric.Icon != null && fabric.Icon.rect.width > 1000 && fabric.Icon.rect.height > 1000, "Fabric icon uses the full cloth illustration");
-            Check(dungeon.returnSceneName == "PrologueVilage", "Clear return destination is village");
+            Check(dungeon.returnSceneName != village.name, "Regression return map differs from configured village");
             DungeonRunController.Begin(dungeon);
             var controller = DungeonRunController.Instance;
             Check(DungeonRewardProgress.Pending.Count == 0, "Entering dungeon does not grant clear reward");
@@ -117,7 +117,8 @@ namespace EasternFantasy.Editor
             SceneManager.MoveGameObjectToScene(enemy, boss);
             Call(controller, "OnGiantDefeated", enemy.GetComponent<EnemyController>());
             Check(controller.IsCleared && DungeonRewardProgress.Pending.Count == 1, "Actual clear callback queues one reward batch");
-            Check(inventory.GetQuantity(fabric) == 0, "Clear reward waits for village arrival");
+            yield return null; yield return null;
+            Check(!DungeonClearWindowUI.IsOpen && inventory.GetQuantity(fabric) == 0, "Clear reward waits until the dungeon run ends");
             Call(controller, "OnGiantDefeated", enemy.GetComponent<EnemyController>());
             Check(DungeonRewardProgress.Pending.Count == 1, "Duplicate boss event cannot queue extra rewards");
             UnityEngine.Object.DestroyImmediate(enemy);
@@ -132,7 +133,7 @@ namespace EasternFantasy.Editor
             Call(controller, "OnSceneLoaded", village, LoadSceneMode.Single);
             yield return null; yield return null;
             var ui = DungeonClearWindowUI.Instance;
-            Check(DungeonClearWindowUI.IsOpen, "Clear window opens after village scene arrival");
+            Check(DungeonClearWindowUI.IsOpen, "Clear window opens on a return map other than the configured village");
             Check(inventory.GetQuantity(fabric) == 1 && DungeonRewardProgress.Pending.Count == 0, "Arrival pays Fabric Piece exactly once");
             Check(player.GetComponent<PlayerInputReader>().IsInputBlocked && Time.timeScale == 0f, "Clear window blocks gameplay and pauses game");
             Check(ui.title.text.Contains("거인의 농장") && ui.rewardContent.GetComponentsInChildren<TMPro.TMP_Text>().Any(text => text.text.Contains("천 조각")), "Clear window shows dungeon title and actual reward");
@@ -169,6 +170,7 @@ namespace EasternFantasy.Editor
             inventory.AddItem(fabric, fabric.MaximumStack - inventory.GetQuantity(fabric));
             DungeonRewardProgress.Queue("validation-full-inventory", dungeon);
             var pending = DungeonRewardProgress.Pending.First();
+            Check(pending.returnScene != village.name, "Legacy pending reward still names the old village");
             ui.Show(pending, inventory);
             Check(DungeonRewardProgress.Pending.Count == 1 && inventory.GetQuantity(fabric) == fabric.MaximumStack, "Full stack preserves pending reward without partial payout");
             ui.closeButton.onClick.Invoke();

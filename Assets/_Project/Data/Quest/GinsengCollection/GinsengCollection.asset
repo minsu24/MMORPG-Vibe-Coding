@@ -15,8 +15,7 @@ MonoBehaviour:
   questId: temple_gate_ginseng_stems
   questType: 0
   title: "\uB098\uADF8\uB124\uC758 \uC57D\uCD08 \uBD80\uD0C1"
-  objectiveDescription: "\uC778\uC0BC \uBAAC\uC2A4\uD130\uC5D0\uAC8C\uC11C \uC778\uC0BC
-    \uC904\uAE30 15\uAC1C\uB97C \uBAA8\uC544 \uB098\uADF8\uB124\uC5D0\uAC8C \uAC00\uC838\uAC00\uAE30"
+  objectiveDescription: "\uC548\uAC1C \uB080 \uC0B0\uAE38\uC5D0\uC11C \uC778\uC0BC \uC904\uAE30 15\uAC1C\uB97C \uBAA8\uC544 \uB098\uADF8\uB124\uC5D0\uAC8C \uAC00\uC838\uAC00\uAE30"
   requiredAmount: 15
   requiredItem: {fileID: 11400000, guid: a40f8d58f18228842b1e7bac824af7a6, type: 2}
   rewardYeopjeon: 0
@@ -27,7 +26,8 @@ MonoBehaviour:
   prerequisiteQuest: {fileID: 0}
   turnInDescription: "\uC0AC\uCC30 \uC785\uAD6C\uC758 \uB098\uADF8\uB124\uC5D0\uAC8C
     \uC778\uC0BC \uC904\uAE30 15\uAC1C \uC804\uB2EC"
-  revealedMapScenes: []
+  revealedMapScenes:
+  - SmogMountain
   mapOfferScene: TempleGate
-  mapObjectiveScene: TempleGate
+  mapObjectiveScene: SmogMountain
   mapTurnInScene: TempleGate

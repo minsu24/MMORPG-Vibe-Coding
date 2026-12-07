@@ -187,7 +187,8 @@ namespace EasternFantasy.EditorTools
                 Set(giver, "nextOfferDialogue", source.prerequisiteCompletion);
                 Check(giver.CanOfferQuest, "Flow " + earlyKill + ": resident can offer next quest while initial quest offers are disabled");
                 Call(flow, "DialogueCompleted", source.prerequisiteCompletion);
-                Check(Get<bool>(flow, "offerPending"), "Flow " + earlyKill + ": completing the existing dialogue queues the follow-up offer");
+                Check(manager.FindProgress(quest) == null && giver.CanOfferQuest,
+                    "Flow " + earlyKill + ": spider completion leaves the follow-up available for a separate acceptance");
                 if (earlyKill) flow.BossDefeated(enemy);
                 manager.AcceptQuest(quest);
                 if (!earlyKill) flow.BossDefeated(enemy);

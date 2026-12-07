@@ -24,6 +24,7 @@ namespace EasternFantasy.Saving
         public string[] visitedRegions, visitedScenes, knownScenes, presentedScenes, codex;
         public bool inventoryTutorial, statsTutorial, mapTutorial, companionTutorial, companionGuide, firstDeathGuide;
         public bool statsSkillPracticed;
+        public bool classSkillShortcutUsed;
         public bool soulstoneActivated, soulstoneTutorial, soulstoneVillageAwakened;
         public string[] miniSoulstoneScenes;
         public string companionsJson;
@@ -31,6 +32,7 @@ namespace EasternFantasy.Saving
         public bool dungeonDiscovered;
         public bool mountainPassIntroSeen;
         public bool equipmentInventoryUnified;
+        public bool firstWeaponEquipped;
         public bool caveBellTitleGranted;
         public string pendingCaveBellTitle;
         public string caveBellTitleTutorialItem;
@@ -44,6 +46,7 @@ namespace EasternFantasy.Saving
         public string dungeonRunId;
         public bool dungeonRewardsQueued;
         public string[] firstDropItems;
+        public List<EasternFantasy.Inventory.PendingProtectedLoot> pendingProtectedLoot = new List<EasternFantasy.Inventory.PendingProtectedLoot>();
         public string[] dungeonRewardRuns;
         public List<EasternFantasy.Dungeon.PendingDungeonReward> pendingDungeonRewards = new List<EasternFantasy.Dungeon.PendingDungeonReward>();
     }
@@ -56,5 +59,5 @@ namespace EasternFantasy.Saving
         public bool secondRingEquipped;
     }
     [Serializable] public sealed class SavedSkill { public string id; public int level; }
-    [Serializable] public sealed class SavedQuest { public string id; public int amount, status; }
+    [Serializable] public sealed class SavedQuest { public string id; public int amount, status, collectionDropAttempts; }
 }

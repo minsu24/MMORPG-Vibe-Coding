@@ -341,7 +341,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8125096929928641627, guid: dc8aa70f1531040479612920bd6bb907, type: 3}
+  m_Sprite: {fileID: -8125096929928641627, guid: d83595d435ff435eaea5a4b7401fb81a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -361,7 +361,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.02, y: -1.74, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1.0004883, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -1180,7 +1180,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MON_Boar
   target: {fileID: 0}
-  _maxHP: 180
+  monsterDisplayName: 
+  nameplateShowDistance: 4
+  nameplateHitDuration: 5
+  _maxHP: 700
   _attackPower: 25
   _moveSpeed: 1.5
   detectionShape: 1
@@ -1204,6 +1207,10 @@ MonoBehaviour:
   textSpawnPoint: {fileID: 511228628}
   isKnockback: 0
   encounterId: 
+  tuskDamageMultiplier: 0.8
+  tuskReach: 2.8
+  approachSpeed: 12
+  farChargeDistance: 18
   warningDuration: 2.2
   chargeSpeed: 32
   chargeRange: 25
@@ -1292,8 +1299,12 @@ MonoBehaviour:
     dropChance: 1
     minimumQuantity: 1
     maximumQuantity: 1
+    allowCrowdedLanding: 0
+    stopDroppingAfterQuest: {fileID: 0}
+    guaranteedAfterQuestKills: 0
   spawnHeight: 0.35
   horizontalScatter: 0.65
+  firstDropOffset: 0
   overridesCommonLoot: 0
   filterWeaponsByPlayerClass: 0
 --- !u!1 &1209137740
@@ -1614,7 +1625,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3928847235147732673, guid: 12a317f2a7fb43849834d9075fdd8cd5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -7.86
+      value: -7.97
       objectReference: {fileID: 0}
     - target: {fileID: 3928847235147732673, guid: 12a317f2a7fb43849834d9075fdd8cd5, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2066,7 +2077,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
   m_ComponentVersion: 3
   m_LightType: 4

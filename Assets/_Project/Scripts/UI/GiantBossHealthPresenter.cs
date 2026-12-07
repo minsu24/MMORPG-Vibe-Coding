@@ -31,9 +31,9 @@ namespace EasternFantasy.UI
             if (boss.IsEncounterEngaged) engaged = true;
             OptionalHudPanels.SetEncounterHidden(this,
                 engaged && boss.isActiveAndEnabled && boss.HP > 0f && boss.HasLivingBossTarget);
-            bool modal = Dungeon.DungeonRunController.Instance != null
-                && Dungeon.DungeonRunController.Instance.IsExitPromptOpen;
-            if (ui != null) ui.Refresh(engaged && boss.HP > 0f && boss.HasLivingBossTarget && !modal);
+            bool cleared = Dungeon.DungeonRunController.Instance != null
+                && Dungeon.DungeonRunController.Instance.IsCleared;
+            if (ui != null) ui.Refresh(engaged && boss.HP > 0f && boss.HasLivingBossTarget && !cleared);
         }
 
         private void OnDefeated(EnemyController _) => Release();

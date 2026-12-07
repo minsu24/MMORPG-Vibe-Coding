@@ -92,7 +92,7 @@ namespace EasternFantasy.Skill
             Hide();
         }
 
-        private void Hide()
+        public void Hide()
         {
             gameObject.SetActive(false);
         }

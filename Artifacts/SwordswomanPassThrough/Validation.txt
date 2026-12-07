@@ -19,9 +19,9 @@ PASS drawing starts
 PASS drawing stops at real terrain after passing nearer enemy
 PASS drawing does not hit enemy behind solid terrain
 PASS disabling movement restores temporary collision pairs
-PASS animation order is swish, hit, swish, hit
-PASS firstSlashSound is sixty milliseconds
-PASS secondSlashSound is sixty milliseconds
+PASS animation starts the dash, then checks one swing across three frames
+PASS all eight attack poses resolve to unique sprites
+PASS dash begins on pose two and the hit window matches the visible sword arc on poses four through six
+PASS the horizontal slash uses the short swish
 PASS impact is ninety milliseconds
-PASS each short swish and hit completes before the next sound
 COMPLETE

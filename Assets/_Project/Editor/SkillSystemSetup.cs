@@ -63,7 +63,7 @@ namespace EasternFantasy.Editor
             SkillDefinition tripleTalisman = GetOrCreateSkill(
                 "FirstTripleTalisman", "3단 부적 날리기",
                 "전방으로 부적 세 장을 날리는 공격 스킬입니다.",
-                "부적 한 장당 1레벨에 공격력의 80% 피해를 줍니다. 레벨당 5%p 증가하여 10레벨에 125%가 됩니다. MP 40 소모, 재사용 대기시간 4초.",
+                "부적 한 장당 1레벨에 공격력의 80% 피해를 줍니다. 레벨당 5%p 증가하여 10레벨에 125%가 됩니다. MP 30 소모, 재사용 대기시간 4초.",
                 SkillTier.FirstAdvancement, 10,
                 SkillActivationType.Active, 4f,
                 SkillEffectType.None, 0f, mana);
@@ -71,7 +71,7 @@ namespace EasternFantasy.Editor
             talismanData.FindProperty("damageMultiplier").floatValue = 0.8f;
             talismanData.FindProperty("damageMultiplierPerLevel").floatValue = 0.05f;
             talismanData.FindProperty("damageHitCount").intValue = 3;
-            talismanData.FindProperty("manaCost").floatValue = 40f;
+            talismanData.FindProperty("manaCost").floatValue = 30f;
             talismanData.FindProperty("requirements").GetArrayElementAtIndex(0)
                 .FindPropertyRelative("requiredLevel").intValue = 3;
             talismanData.ApplyModifiedPropertiesWithoutUndo();

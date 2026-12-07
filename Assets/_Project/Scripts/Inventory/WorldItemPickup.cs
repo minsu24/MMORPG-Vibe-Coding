@@ -36,7 +36,10 @@ namespace EasternFantasy.Inventory
         private Vector3 gatherOrigin, landingPosition;
         private float elapsed;
         private bool initialized;
+        private bool fixedLanding;
+        private bool allowCrowdedLanding;
         private bool collected;
+        private string protectedLootId;
         private Sequence collectSequence;
         private DroppedItemFloat floating;
 
@@ -63,7 +66,8 @@ namespace EasternFantasy.Inventory
             iconRenderer.sortingOrder = Mathf.Max(iconRenderer.sortingOrder, 8);
         }
 
-        public void Initialize(ItemDefinition definition, int amount, Vector3 landingPoint)
+        public void Initialize(ItemDefinition definition, int amount, Vector3 landingPoint, bool placeOnLanding = false,
+            bool allowCrowdedLanding = false, bool protectReward = false)
         {
             if (definition == null || amount <= 0)
             {
@@ -88,11 +92,15 @@ namespace EasternFantasy.Inventory
             landingPosition.x -= iconRenderer.bounds.center.x - transform.position.x;
             landingPosition.y += iconRenderer.bounds.extents.y - (iconRenderer.bounds.center.y - transform.position.y);
             elapsed = 0f;
+            fixedLanding = placeOnLanding;
+            this.allowCrowdedLanding = allowCrowdedLanding;
             initialized = true;
+            if (protectReward || definition.FirstAcquisitionOnly)
+                protectedLootId = ProtectedLootProgress.Register(definition, amount, gameObject.scene.name);
             gatherOrigin = transform.position;
             DropPlacement2D.GatherAtDropOrigin(transform, gatherOrigin, landingPosition, 0f);
 
-            if (lifetime > 0f)
+            if (!fixedLanding && lifetime > 0f && string.IsNullOrEmpty(protectedLootId))
                 Destroy(gameObject, lifetime);
         }
 
@@ -102,6 +110,16 @@ namespace EasternFantasy.Inventory
                 return;
 
             elapsed += Time.deltaTime;
+            if (fixedLanding)
+            {
+                if (elapsed >= pickupDelay && !pickupCollider.enabled)
+                {
+                    transform.position = landingPosition;
+                    floating.Begin(landingPosition);
+                    pickupCollider.enabled = true;
+                }
+                return;
+            }
             if (dropBody == null)
             {
                 DropPlacement2D.GatherAtDropOrigin(transform, gatherOrigin, landingPosition, elapsed);
@@ -136,7 +154,14 @@ namespace EasternFantasy.Inventory
             }
 
             PlayerInventory inventory = other.GetComponentInParent<PlayerInventory>();
-            if (inventory == null || !inventory.AddItem(item, quantity))
+            if (!string.IsNullOrEmpty(protectedLootId) && !ProtectedLootProgress.Contains(protectedLootId))
+            {
+                collected = true;
+                Destroy(gameObject);
+                return;
+            }
+            if (inventory == null || (!string.IsNullOrEmpty(protectedLootId)
+                ? !ProtectedLootProgress.TryCollect(protectedLootId, inventory) : !inventory.AddItem(item, quantity)))
                 return;
 
             collected = true;
@@ -154,7 +179,7 @@ namespace EasternFantasy.Inventory
         private void OnCollisionEnter2D(Collision2D collision)
         {
             if (!collected && DropPlacement2D.TrySettleOnLanding(dropBody, iconRenderer, collision,
-                VisualWidth * .5f, landingPosition, out Vector3 position))
+                VisualWidth * .5f, landingPosition, out Vector3 position, allowCrowdedLanding))
             {
                 landingPosition = position;
                 floating.Begin(landingPosition);
@@ -199,6 +224,14 @@ namespace EasternFantasy.Inventory
         }
 
         private void OnEnable() => collectSequence?.Play();
+        internal void RemoveRecoveredDrop(string id)
+        {
+            if (protectedLootId != id) return;
+            collected = true;
+            pickupCollider.enabled = false;
+            gameObject.SetActive(false);
+            Destroy(gameObject);
+        }
         private void OnDisable() => collectSequence?.Pause();
         private void OnDestroy() => collectSequence?.Kill();
 

@@ -17,6 +17,7 @@ namespace EasternFantasy.UI
         private static readonly int EffectData = Shader.PropertyToID("_EffectData");
         private static readonly int EntryData = Shader.PropertyToID("_EndingEntry");
         private EndingSequenceData data;
+        private System.IDisposable playerCombat;
         private GameObject overlay;
         private RawImage artwork;
         private Image fade;
@@ -41,7 +42,7 @@ namespace EasternFantasy.UI
 
         public static void ReplayFromTitle()
         {
-            if (PortalSceneTransition.IsTransitioning) return;
+            if (!HasSeen || PortalSceneTransition.IsTransitioning) return;
             replayRequested = true;
             if (!PortalSceneTransition.TryLoad(EndingCreditExit.SceneName, null)) replayRequested = false;
         }
@@ -53,6 +54,8 @@ namespace EasternFantasy.UI
             data = Resources.Load<EndingSequenceData>("Ending/ChapterOneEnding");
             if (data == null || data.scenes.Length == 0 || (HasSeen && !replay)) return;
             IsPlaying = true;
+            playerCombat = EasternFantasy.Player.PlayerCombatEffect.SuspendForCinematic(
+                FindFirstObjectByType<EasternFantasy.Player.PlayerEntity>());
             showSubtitles = PlayerPrefs.GetInt(SubtitlesKey, 1) != 0;
             BuildUI();
             voice = CreateAudio();
@@ -83,7 +86,7 @@ namespace EasternFantasy.UI
             artwork.enabled = false;
             PlayerPrefs.SetInt(SeenKey, 1);
             PlayerPrefs.Save();
-            yield return ShowCompletion();
+            if (!skip) yield return ShowCompletion();
             bgm.Stop();
             GetComponent<EndingCreditExit>().BeginCredits(replay || data.completion == EndingSequenceData.Completion.Title);
             overlay.SetActive(false);
@@ -99,16 +102,19 @@ namespace EasternFantasy.UI
             continueButton.interactable = false;
             waitingForContinue = true;
             continueRequested = false;
-            for (float elapsed = 0; elapsed < data.completionFadeSeconds; elapsed += Time.unscaledDeltaTime)
+            for (float elapsed = 0; elapsed < data.completionFadeSeconds && !skip; elapsed += Time.unscaledDeltaTime)
             {
                 completionGroup.alpha = Smooth(0, data.completionFadeSeconds, elapsed);
                 yield return null;
             }
-            completionGroup.alpha = 1f;
-            completionShownFrame = Time.frameCount;
-            continueButton.interactable = true;
-            continueButton.Select();
-            while (!continueRequested) yield return null;
+            if (!skip)
+            {
+                completionGroup.alpha = 1f;
+                completionShownFrame = Time.frameCount;
+                continueButton.interactable = true;
+                continueButton.Select();
+                while (!continueRequested && !skip) yield return null;
+            }
             waitingForContinue = false;
         }
 
@@ -134,7 +140,7 @@ namespace EasternFantasy.UI
                 bgm.volume = scene.bgmVolume;
                 bgm.Play();
             }
-            bool voiceStarted = false, sfxStarted = false;
+            bool voiceStarted = false, sfxStarted = false, musicAccentStarted = false;
             for (float elapsed = 0; !next && !skip; elapsed += Time.unscaledDeltaTime)
             {
                 float time = Mathf.Min(elapsed, duration);
@@ -153,6 +159,11 @@ namespace EasternFantasy.UI
                 {
                     sfxStarted = true;
                     sfx.PlayOneShot(scene.sfx, .35f);
+                }
+                if (!musicAccentStarted && scene.musicAccent != null && time >= scene.musicAccentAt)
+                {
+                    musicAccentStarted = true;
+                    sfx.PlayOneShot(scene.musicAccent, scene.bgmVolume);
                 }
                 if (elapsed >= duration && scene.autoAdvance) break;
                 yield return null;
@@ -221,17 +232,14 @@ namespace EasternFantasy.UI
         private void Update()
         {
             if (!IsPlaying || SceneLoadingScreen.IsVisible || PortalSceneTransition.IsTransitioning) return;
-            if (waitingForContinue) return;
             var keyboard = Keyboard.current;
-            if (keyboard?.escapeKey.wasPressedThisFrame == true) Skip();
+            if (keyboard?.escapeKey.wasPressedThisFrame == true) { Skip(); return; }
+            if (waitingForContinue) return;
             if (keyboard != null && (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame
                 || keyboard.numpadEnterKey.wasPressedThisFrame)) NextScene();
         }
 
-        public void Skip()
-        {
-            if (!waitingForContinue) skip = true;
-        }
+        public void Skip() => skip = true;
         public void NextScene()
         {
             if (IsPlaying && !waitingForContinue && data.allowNextScene) next = true;
@@ -363,11 +371,14 @@ namespace EasternFantasy.UI
             var navigation = button.navigation;
             navigation.mode = Navigation.Mode.None;
             button.navigation = navigation;
-            return Label("Label", rect, text, 24);
+            var label = Label("Label", rect, text, 22);
+            OrnateCornerButton.PlacePlayback(button, label, name);
+            return label;
         }
 
         private void OnDestroy()
         {
+            playerCombat?.Dispose();
             if (illustration != null) Destroy(illustration);
             if (overlay != null) Destroy(overlay);
         }

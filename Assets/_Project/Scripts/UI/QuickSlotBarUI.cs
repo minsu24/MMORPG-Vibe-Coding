@@ -21,6 +21,7 @@ namespace EasternFantasy.UI
         [SerializeField] private PlayerInventory inventory;
 
         private IPlayerSkillCaster caster;
+        private TMP_Text firstActiveHint;
 
         public static QuickSlotBarUI Instance { get; private set; }
         public RectTransform TutorialTarget => slots != null && slots.Length > 0 && slots[0] != null ? slots[0].transform.parent as RectTransform : null;
@@ -62,8 +63,6 @@ namespace EasternFantasy.UI
                 ? skillSystem.GetComponent<PlayerEntity>()
                 : null;
             if (skillSystem != null && keyboard != null && Time.timeScale > 0f
-                && (EasternFantasy.Dungeon.DungeonRunController.Instance == null
-                    || !EasternFantasy.Dungeon.DungeonRunController.Instance.IsExitPromptOpen)
                 && (DialogueManager.Instance == null || !DialogueManager.Instance.IsDialogueActive)
                 && (InventoryWindowUI.Instance == null || !InventoryWindowUI.Instance.IsOpen)
                 && (SkillWindowUI.Instance == null || !SkillWindowUI.Instance.IsOpen)
@@ -96,6 +95,81 @@ namespace EasternFantasy.UI
         {
             // Read the countdown after the player's gameplay-time clock has advanced.
             RefreshPotionBuffs(GameplayHudVisibility.IsMenuScene ? null : buffPlayer);
+            RefreshFirstActiveHint();
+        }
+
+        private void RefreshFirstActiveHint()
+        {
+            string message = null;
+            bool skillWindowOpen = SkillWindowUI.Instance != null && SkillWindowUI.Instance.IsOpen;
+            if (skillSystem != null && !skillSystem.HasUsedClassSkillShortcut
+                && !GameplayHudVisibility.IsMenuScene && !SceneLoadingScreen.IsVisible
+                && !EasternFantasy.Saving.SaveGameService.IsRestoring
+                && !StatsSkillTutorialUI.IsRunning && !SettingsMenuController.BlocksGameplayShortcuts)
+            {
+                if (skillWindowOpen || (Time.timeScale > 0f
+                    && skillSystem.GetComponent<PlayerInputReader>()?.CanControlGameplay == true))
+                {
+                    int assignedIndex = -1;
+                    for (int i = 0; slots != null && i < slots.Length
+                        && i < skillSystem.QuickSlots.Count && i < SkillHotkeys.Length; i++)
+                    {
+                        SkillDefinition skill = skillSystem.QuickSlots[i];
+                        if (slots[i] == null || skill == null || skill.IsCompanionSkill
+                            || !skillSystem.CanPlaceInQuickSlot(skill)) continue;
+                        assignedIndex = i;
+                        break;
+                    }
+
+                    if (assignedIndex >= 0)
+                    {
+                        char key = SkillHotkeys[assignedIndex];
+                        message = skillWindowOpen
+                            ? $"K로 창을 닫고 {key}로 사용해 보세요."
+                            : $"{key}로 등록한 스킬을 사용해 보세요.";
+                    }
+                    else if (skillWindowOpen)
+                    {
+                        foreach (SkillDefinition skill in skillSystem.AvailableSkills)
+                        {
+                            if (skill == null || skill.IsCompanionSkill || !skillSystem.CanPlaceInQuickSlot(skill)) continue;
+                            message = "액티브 스킬을 빈 칸에 끌어 놓으세요.";
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (firstActiveHint == null && message != null && TutorialTarget != null)
+            {
+                var panel = new GameObject("First Active Skill Hint", typeof(RectTransform), typeof(Image));
+                panel.transform.SetParent(TutorialTarget, false);
+                var rect = (RectTransform)panel.transform;
+                rect.anchorMin = rect.anchorMax = new Vector2(1f, 1f);
+                rect.pivot = new Vector2(1f, 0f);
+                rect.anchoredPosition = new Vector2(0f, 8f);
+                rect.sizeDelta = new Vector2(428f, 68f);
+                var image = panel.GetComponent<Image>();
+                image.color = new Color(.025f, .035f, .045f, .93f);
+                image.raycastTarget = false;
+                var label = new GameObject("Instruction", typeof(RectTransform), typeof(TextMeshProUGUI));
+                label.transform.SetParent(rect, false);
+                firstActiveHint = label.GetComponent<TextMeshProUGUI>();
+                if (currencyText != null) firstActiveHint.font = currencyText.font;
+                firstActiveHint.enableAutoSizing = true;
+                firstActiveHint.fontSizeMin = 20f;
+                firstActiveHint.fontSizeMax = 23f;
+                firstActiveHint.alignment = TextAlignmentOptions.Center;
+                firstActiveHint.color = new Color(1f, .93f, .75f);
+                firstActiveHint.raycastTarget = false;
+                firstActiveHint.rectTransform.anchorMin = Vector2.zero;
+                firstActiveHint.rectTransform.anchorMax = Vector2.one;
+                firstActiveHint.rectTransform.offsetMin = new Vector2(12f, 4f);
+                firstActiveHint.rectTransform.offsetMax = new Vector2(-12f, -4f);
+            }
+            if (firstActiveHint == null) return;
+            firstActiveHint.transform.parent.gameObject.SetActive(message != null);
+            if (message != null && firstActiveHint.text != message) firstActiveHint.text = message;
         }
 
         private void TryUseSlot(int index)

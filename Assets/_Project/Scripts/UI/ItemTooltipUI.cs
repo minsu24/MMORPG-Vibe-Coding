@@ -3,6 +3,7 @@ using TMPro;
 using System.Text;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace EasternFantasy.UI
 {
@@ -39,15 +40,21 @@ namespace EasternFantasy.UI
                 tooltipRoot.SetActive(false);
         }
 
-        public void Show(ItemDefinition item, PlayerInventory inventory)
+        public void Show(ItemDefinition item, PlayerInventory inventory, RectTransform anchor = null)
         {
             ShowContent(item, inventory, false, false);
+            if (item != null && inventory != null) PositionBeside(anchor);
         }
 
         public void ShowShop(ItemDefinition item, PlayerInventory inventory, RectTransform anchor, bool selling)
         {
             ShowContent(item, inventory, true, selling);
-            if (tooltipRoot == null || anchor == null || item == null || inventory == null) return;
+            if (item != null && inventory != null) PositionBeside(anchor);
+        }
+
+        private void PositionBeside(RectTransform anchor)
+        {
+            if (tooltipRoot == null || anchor == null) return;
             var panel = tooltipRoot.transform as RectTransform;
             var canvas = panel.GetComponentInParent<Canvas>();
             if (canvas == null) return;
@@ -83,7 +90,26 @@ namespace EasternFantasy.UI
                     : $"\n구매 가격: {item.BuyPrice} 엽전\n더블클릭하여 구매";
             pendingPointerHide = false;
             tooltipRoot.SetActive(true);
+            PrepareSorting();
             UIReadability.LayoutTooltip(tooltipRoot, titleText, categoryText, descriptionText, effectText);
+        }
+
+        private void PrepareSorting()
+        {
+            var parentCanvas = tooltipRoot.transform.parent != null
+                ? tooltipRoot.transform.parent.GetComponentInParent<Canvas>() : null;
+            var canvas = tooltipRoot.GetComponent<Canvas>();
+            if (canvas == null) canvas = tooltipRoot.AddComponent<Canvas>();
+            canvas.overrideSorting = true;
+            // Item descriptions must cover the quickslot HUD (450), while menus stay above them.
+            canvas.sortingOrder = Mathf.Max(600, parentCanvas != null ? parentCanvas.sortingOrder + 1 : 600);
+            if (parentCanvas != null)
+            {
+                canvas.sortingLayerID = parentCanvas.sortingLayerID;
+                canvas.additionalShaderChannels = parentCanvas.additionalShaderChannels;
+            }
+            if (tooltipRoot.GetComponent<GraphicRaycaster>() == null)
+                tooltipRoot.AddComponent<GraphicRaycaster>();
         }
 
         private static string BuildEffectText(ItemDefinition item, PlayerInventory inventory, bool shop)

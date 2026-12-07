@@ -59,6 +59,6 @@ Material:
     - _OutlineColor: {r: 0.15999997, g: 0.089999996, b: 0.04, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
     - _SpriteSize: {r: 3.62, g: 3.16, b: 0, a: 0}
-    - _SpriteUVRect: {r: 0, g: 0.6666667, b: 0.25, a: 0.29097605}
+    - _SpriteUVRect: {r: 0, g: 0, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

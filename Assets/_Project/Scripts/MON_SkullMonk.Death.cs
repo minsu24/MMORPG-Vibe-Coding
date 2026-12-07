@@ -15,7 +15,6 @@ public sealed partial class MON_SkullMonk
     [SerializeField] private AudioClip deathChime;
     [SerializeField] private AudioClip deathBurnSound;
     [SerializeField] private AudioClip deathAshSound;
-    [SerializeField] private TMPro.TMP_FontAsset chapterEndFont;
     private static MON_SkullMonk deathOwner;
     public static bool IsDeathCinematicActive => deathOwner != null;
     public static bool IsChapterOneComplete => HasDefeatedEncounter("Chapter1.SkullMonk");
@@ -29,7 +28,7 @@ public sealed partial class MON_SkullMonk
     private PlayerInputReader deathInput;
     private PlayerIdleAnimation deathPlayerAnimation;
     private Animator deathPlayerAnimator;
-    private bool playerAnimationEnabled, playerMovementLocked;
+    private bool playerAnimationEnabled;
     private AnimatorUpdateMode playerAnimatorMode;
     private GameObject deathOverlay;
     private Texture2D deathShadeTexture;
@@ -40,6 +39,7 @@ public sealed partial class MON_SkullMonk
     private const int DeathAshFrame = 8;
     private readonly Dictionary<Canvas, bool> deathHiddenCanvases = new Dictionary<Canvas, bool>();
     private DialogueManager deathManager;
+    private System.IDisposable deathPlayerCombat;
 
     protected override bool DropsCommonLootOnDefeat => false;
 
@@ -50,15 +50,62 @@ public sealed partial class MON_SkullMonk
             player == null || Camera.main == null) return false;
         deathRunning = true;
         deathOwner = this;
-        deathRoutine = StartCoroutine(PlayDeathSequence());
+        deathRoutine = StartCoroutine(GuardDeathSequence());
         return true;
+    }
+
+    // Unity stops a coroutine on an exception without calling its remaining cleanup.
+    // Drive nested camera/banner routines here as well so their failures release our locks.
+    private IEnumerator GuardDeathSequence()
+    {
+        var pending = new Stack<IEnumerator>();
+        pending.Push(PlayDeathSequence());
+        try
+        {
+            while (pending.Count > 0)
+            {
+                object step = null;
+                System.Exception failure = null;
+                bool next = false;
+                try
+                {
+                    next = pending.Peek().MoveNext();
+                    if (next) step = pending.Peek().Current;
+                }
+                catch (System.Exception exception) { failure = exception; }
+                if (failure != null)
+                {
+                    Debug.LogException(failure, this);
+                    yield break;
+                }
+                if (!next) { pending.Pop(); continue; }
+                var nested = step as IEnumerator;
+                if (nested != null && !(step is CustomYieldInstruction)) pending.Push(nested);
+                else yield return step;
+            }
+        }
+        finally
+        {
+            deathRoutine = null;
+            RestoreDeathSequence();
+            RestoreDeathGameplay();
+            // A broken presentation must not strand an already defeated encounter
+            // without its quest/reward completion. Release controls before callbacks.
+            if (!deathRewardsGranted)
+            {
+                try { GrantDeathRewards(); }
+                catch (System.Exception exception) { Debug.LogException(exception, this); }
+            }
+        }
     }
 
     private IEnumerator PlayDeathSequence()
     {
         deathInput = player.GetComponent<PlayerInputReader>();
         deathInput?.SetInputBlocked(this, true);
-        playerMovementLocked = playerController != null && playerController.IsMovementLocked;
+        deathPlayerCombat = PlayerCombatEffect.SuspendForCinematic(player.GetComponent<PlayerEntity>());
+        // Combat was cancelled above. A lock from the defeated skill must never be
+        // restored after its caster/coroutine has already been stopped.
         playerController?.SetMovementLocked(true);
         deathPlayerAnimation = player.GetComponent<PlayerIdleAnimation>();
         if (deathPlayerAnimation != null)
@@ -206,66 +253,6 @@ public sealed partial class MON_SkullMonk
         returnFocus.z = deathCamera.transform.position.z;
         yield return MoveDeathCamera(returnFocus, deathOriginalSize, 1.25f, false);
         RestoreDeathGameplay();
-        yield return ShowChapterCompletion();
-        RestoreDeathSequence();
-        deathRoutine = null;
-    }
-
-    private IEnumerator ShowChapterCompletion()
-    {
-        var canvas = deathOverlay.GetComponent<Canvas>();
-        canvas.sortingOrder = 9500;
-        var scaler = deathOverlay.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920, 1080);
-        scaler.matchWidthOrHeight = .5f;
-        var background = deathOverlay.GetComponentInChildren<Image>();
-        background.enabled = false;
-        CreateChapterText("Chapter", "제1장 — 끝나지 않은 집념", -28, 22);
-        CreateChapterText("Title", "적멸의 인도자", -70, 36);
-        CreateChapterText("Epitaph", "방황하던 영혼에게 마침내 안식을 선사하였습니다.", -116, 24);
-        var separator = new GameObject("Separator", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
-        separator.transform.SetParent(deathOverlay.transform, false);
-        separator.color = new Color(1, 1, 1, .09f);
-        separator.raycastTarget = false;
-        separator.rectTransform.anchorMin = separator.rectTransform.anchorMax = new Vector2(.5f, 1);
-        separator.rectTransform.sizeDelta = new Vector2(900, 1);
-        separator.rectTransform.anchoredPosition = new Vector2(0, -150);
-        CreateChapterText("Ending", "제1장 끝", -177, 22);
-        for (float elapsed = 0; elapsed < .65f; elapsed += Time.unscaledDeltaTime)
-        {
-            deathShade.alpha = Mathf.SmoothStep(0, 1, elapsed / .65f);
-            yield return null;
-        }
-        deathShade.alpha = 1;
-        for (float elapsed = 0; elapsed < 4.5f; elapsed += Time.unscaledDeltaTime)
-        {
-            if (elapsed > 1f && UnityEngine.InputSystem.Keyboard.current?.spaceKey.wasPressedThisFrame == true) break;
-            yield return null;
-        }
-        for (float elapsed = 0; elapsed < .65f; elapsed += Time.unscaledDeltaTime)
-        {
-            deathShade.alpha = 1f - Mathf.SmoothStep(0, 1, elapsed / .65f);
-            yield return null;
-        }
-        deathShade.alpha = 0;
-    }
-
-    private void CreateChapterText(string name, string value, float y, float size)
-    {
-        var label = new GameObject(name, typeof(RectTransform), typeof(TMPro.TextMeshProUGUI)).GetComponent<TMPro.TMP_Text>();
-        label.transform.SetParent(deathOverlay.transform, false);
-        label.font = chapterEndFont != null ? chapterEndFont : TMPro.TMP_Settings.defaultFontAsset;
-        label.text = value;
-        label.fontSize = size;
-        label.alignment = TMPro.TextAlignmentOptions.Center;
-        label.color = new Color32(230, 225, 215, 255);
-        label.outlineColor = Color.black;
-        label.outlineWidth = .18f;
-        label.raycastTarget = false;
-        label.rectTransform.anchorMin = label.rectTransform.anchorMax = new Vector2(.5f, 1);
-        label.rectTransform.sizeDelta = new Vector2(1200, 42);
-        label.rectTransform.anchoredPosition = new Vector2(0, y);
     }
 
     private IEnumerator MoveDeathCamera(Vector3 destination, float size, float seconds, bool darken)
@@ -368,7 +355,9 @@ public sealed partial class MON_SkullMonk
             deathPlayerAnimator.updateMode = playerAnimatorMode;
             deathPlayerAnimator.speed = deathPlayerSpeed;
         }
-        playerController?.SetMovementLocked(playerMovementLocked);
+        playerController?.SetMovementLocked(false);
+        deathPlayerCombat?.Dispose();
+        deathPlayerCombat = null;
         deathInput?.SetInputBlocked(this, false);
         foreach (var canvas in deathHiddenCanvases) if (canvas.Key != null) canvas.Key.enabled = canvas.Value;
         deathHiddenCanvases.Clear();

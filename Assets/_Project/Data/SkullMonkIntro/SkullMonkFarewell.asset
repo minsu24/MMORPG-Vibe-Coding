@@ -17,7 +17,11 @@ MonoBehaviour:
   lines:
   - speaker: 0
     text: "\uC544\uC9C1\uB3C4 \uC2F8\uC6B8 \uD798\uC774 \uB0A8\uC544 \uC788\uB098?"
-    classOverrides: []
+    classOverrides:
+    - characterClass: 1
+      text: "\uC544\uC9C1\uB3C4 \uC2F8\uC6B0\uC2E4 \uC0DD\uAC01\uC774\uC624?"
+    - characterClass: 2
+      text: "\uC124\uB9C8\u2026 \uC544\uC9C1 \uC2F8\uC6B0\uB824\uB294 \uAC70\uC608\uC694?"
     firstAdvancementText: 
     voiceClip: {fileID: 0}
     soundCue: {fileID: 0}
@@ -25,9 +29,10 @@ MonoBehaviour:
     soundCueVolume: 0
   - speaker: 1
     text: "\uC544\uB2C8\u2026 \uC790\uB124 \uB355\uC5D0 \uAE34 \uAFC8\uC5D0\uC11C
-      \uAE68\uC5B4\uB0AC\uB124. \uB0B4\uAC00 \uC774 \uC808\uC744 \uC9C0\uD0A4\uB358
-      \uC0AC\uB78C\uC774\uC5C8\uB2E4\uB294 \uAC83\uB3C4\u2026 \uC774\uC81C\uC57C
-      \uAE30\uC5B5\uC774 \uB098\uB294\uAD6C\uBA3C."
+      \uAE68\uC5B4\uB0AC\uB124.\n\uCC3E\uC544\uC628 \uC774\uB4E4\uC774
+      \uD558\uB8FB\uBC24\uC774\uB77C\uB3C4 \uB9C8\uC74C \uB193\uACE0 \uC26C\uC5C8\uC73C\uBA74
+      \uD588\uC9C0.\n\uB0B4\uAC00 \uC774 \uC808\uC744 \uC9C0\uD0A4\uB358
+      \uAE4C\uB2ED\uC744\u2026 \uC774\uC81C\uC57C \uB5A0\uC62C\uB838\uB124."
     classOverrides: []
     firstAdvancementText: 
     voiceClip: {fileID: 8300000, guid: 86460c1fcbc09f24891ba709c553c0b1, type: 3}

@@ -12,6 +12,16 @@ namespace EasternFantasy.Skill
         float GetCooldownRemaining(SkillDefinition skill);
     }
 
+    public interface IPlayerEvasionSkillCaster
+    {
+        bool IsEvasionSkill(SkillDefinition skill);
+    }
+
+    public interface ISkillCooldownReset
+    {
+        void ResetSkillCooldowns();
+    }
+
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PlayerProgression))]
     public sealed partial class PlayerSkillSystem : MonoBehaviour, IPlayerSkillCaster
@@ -52,11 +62,18 @@ namespace EasternFantasy.Skill
         public bool TryCast(SkillDefinition skill)
         {
             if (skill == null) return false;
+            if (SanctuaryZone.Contains(transform))
+            {
+                EasternFantasy.UI.SystemNoticeUI.ShowFailure("안전지대에서는 전투 스킬을 사용할 수 없습니다.", this);
+                return false;
+            }
             var input = GetComponent<PlayerInputReader>();
-            if (Time.timeScale <= 0f || (input != null && !input.CanPerformCombatAction)) return false;
+            var caster = skill.IsCompanionSkill ? null : ResolveClassSkillCaster();
+            bool evasion = caster is IPlayerEvasionSkillCaster mobility && mobility.IsEvasionSkill(skill);
+            if (Time.timeScale <= 0f || (input != null &&
+                !(evasion ? input.CanPerformEvasionAction : input.CanPerformCombatAction))) return false;
             if (!skill.IsCompanionSkill)
             {
-                var caster = ResolveClassSkillCaster();
                 return caster != null && caster.TryCast(skill);
             }
             if (GetSkillLevel(skill) <= 0 || GetCooldownRemaining(skill) > 0f
@@ -83,9 +100,17 @@ namespace EasternFantasy.Skill
             if (!skill.IsCompanionSkill) return ResolveClassSkillCaster()?.GetCooldownRemaining(skill) ?? 0f;
             return companionCooldownEnds.TryGetValue(skill, out float end) ? Mathf.Max(0f, end - Time.time) : 0f;
         }
+
+        public void ResetSkillCooldowns()
+        {
+            companionCooldownEnds.Clear();
+            foreach (var component in GetComponents<MonoBehaviour>())
+                if (component is ISkillCooldownReset reset) reset.ResetSkillCooldowns();
+        }
         private PlayerAdvancementSystem advancementSystem;
 
         public int SkillPoints => skillPoints;
+        internal bool HasUsedClassSkillShortcut { get; private set; }
         public IReadOnlyList<SkillDefinition> AvailableSkills => availableSkills;
         public IReadOnlyList<SkillDefinition> QuickSlots => quickSlots;
         public event Action SkillsChanged;
@@ -96,6 +121,7 @@ namespace EasternFantasy.Skill
             availableSkills = skills ?? Array.Empty<SkillDefinition>();
             skillLevels.Clear();
             quickSlots = new SkillDefinition[QuickSlotCount];
+            HasUsedClassSkillShortcut = false;
             EnsureSkillState();
         }
 
@@ -208,6 +234,18 @@ namespace EasternFantasy.Skill
             return true;
         }
 
+        public bool SwapQuickSlots(int source, int destination)
+        {
+            if (source < 0 || source >= quickSlots.Length
+                || destination < 0 || destination >= quickSlots.Length
+                || source == destination || quickSlots[source] == null) return false;
+            SkillDefinition displaced = quickSlots[destination];
+            quickSlots[destination] = quickSlots[source];
+            quickSlots[source] = displaced;
+            QuickSlotsChanged?.Invoke();
+            return true;
+        }
+
         internal void SyncCompanionQuickSlot(SkillDefinition equippedSkill)
         {
             if (equippedSkill != null && equippedSkill.IsCompanionSkill && NormalizeCompanionQuickSlots(equippedSkill))
@@ -244,8 +282,10 @@ namespace EasternFantasy.Skill
         {
             if (index < 0 || index >= quickSlots.Length || !CanPlaceInQuickSlot(quickSlots[index]))
                 return false;
-            IPlayerSkillCaster caster = ResolveSkillCaster();
-            return caster != null && caster.TryCast(quickSlots[index]);
+            SkillDefinition skill = quickSlots[index];
+            if (!TryCast(skill)) return false;
+            if (!skill.IsCompanionSkill) HasUsedClassSkillShortcut = true;
+            return true;
         }
 
         public IPlayerSkillCaster ResolveSkillCaster() => this;

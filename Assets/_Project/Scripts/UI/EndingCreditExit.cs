@@ -59,7 +59,9 @@ namespace EasternFantasy.UI
         {
             if (!creditsReady || Time.frameCount <= creditsOpenedFrame) return;
             if (cutscene != null && cutscene.IsPlaying) return;
-            if (finishWithSpace && Keyboard.current?.spaceKey.wasPressedThisFrame == true)
+            var keyboard = Keyboard.current;
+            if (keyboard != null && (keyboard.escapeKey.wasPressedThisFrame
+                || (finishWithSpace && keyboard.spaceKey.wasPressedThisFrame)))
                 FinishCredits();
         }
 
@@ -79,7 +81,11 @@ namespace EasternFantasy.UI
             returnToTitle = returnToTitleAfterCredits;
             creditsOpenedFrame = Time.frameCount;
             var prompt = transform.Find("Temporary Return Prompt")?.GetComponent<TMP_Text>();
-            if (prompt != null) prompt.text = returnToTitle ? "Space  ·  타이틀 화면으로" : "Space  ·  사찰로 돌아가기";
+            if (prompt != null)
+            {
+                string controls = finishWithSpace ? "Space / Esc" : "Esc";
+                prompt.text = controls + (returnToTitle ? "  ·  타이틀 화면으로" : "  ·  사찰로 돌아가기");
+            }
             StartCoroutine(RevealCredits());
         }
 

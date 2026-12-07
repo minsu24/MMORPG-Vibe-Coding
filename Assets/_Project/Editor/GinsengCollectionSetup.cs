@@ -62,7 +62,7 @@ namespace EasternFantasy.Editor
                 data.FindProperty("questId").stringValue = "temple_gate_ginseng_stems";
                 data.FindProperty("questType").enumValueIndex = (int)QuestType.Sub;
                 data.FindProperty("title").stringValue = "나그네의 약초 부탁";
-                data.FindProperty("objectiveDescription").stringValue = "인삼 몬스터에게서 인삼 줄기 15개를 모아 나그네에게 가져가기";
+                data.FindProperty("objectiveDescription").stringValue = "안개 낀 산길에서 인삼 줄기 15개를 모아 나그네에게 가져가기";
                 data.FindProperty("turnInDescription").stringValue = "사찰 입구의 나그네에게 인삼 줄기 15개 전달";
                 data.FindProperty("requiredAmount").intValue = 15;
                 data.FindProperty("requiredItem").objectReferenceValue = stem;
@@ -71,7 +71,12 @@ namespace EasternFantasy.Editor
                 var rewards = data.FindProperty("rewardItems"); rewards.arraySize = 1;
                 rewards.GetArrayElementAtIndex(0).FindPropertyRelative("item").objectReferenceValue = ring;
                 rewards.GetArrayElementAtIndex(0).FindPropertyRelative("quantity").intValue = 1;
-                foreach (string field in new[] { "mapOfferScene", "mapObjectiveScene", "mapTurnInScene" }) data.FindProperty(field).stringValue = "TempleGate";
+                data.FindProperty("mapOfferScene").stringValue = "TempleGate";
+                data.FindProperty("mapObjectiveScene").stringValue = "SmogMountain";
+                data.FindProperty("mapTurnInScene").stringValue = "TempleGate";
+                var revealedScenes = data.FindProperty("revealedMapScenes");
+                revealedScenes.arraySize = 1;
+                revealedScenes.GetArrayElementAtIndex(0).stringValue = "SmogMountain";
             });
 
             var enemy = PrefabUtility.LoadPrefabContents("Assets/_Project/Prefabs/Enemy/Ginseng.prefab");
@@ -90,6 +95,7 @@ namespace EasternFantasy.Editor
                     entry.FindPropertyRelative("dropChance").floatValue = .7f;
                     entry.FindPropertyRelative("minimumQuantity").intValue = 1;
                     entry.FindPropertyRelative("maximumQuantity").intValue = 1;
+                    entry.FindPropertyRelative("allowCrowdedLanding").boolValue = true;
                 });
                 PrefabUtility.SaveAsPrefabAsset(enemy, "Assets/_Project/Prefabs/Enemy/Ginseng.prefab");
             }

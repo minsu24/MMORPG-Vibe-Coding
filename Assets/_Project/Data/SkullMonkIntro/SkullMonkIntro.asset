@@ -18,7 +18,13 @@ MonoBehaviour:
   - speaker: 0
     text: "\uC774 \uC808\uC758 \uAE30\uC6B4\u2026 \uB2F9\uC2E0\uC5D0\uAC8C\uC11C
       \uD758\uB7EC\uB098\uC624\uB294 \uAC74\uAC00?"
-    classOverrides: []
+    classOverrides:
+    - characterClass: 1
+      text: "\uC774 \uC808\uC744 \uB4A4\uB36E\uC740 \uAE30\uC6B4\u2026 \uADF8\uB300\uC5D0\uAC8C\uC11C
+        \uD758\uB7EC\uB098\uC624\uB294 \uAC83\uC774\uC624?"
+    - characterClass: 2
+      text: "\uC774 \uC808\uC758 \uAE30\uC6B4\u2026 \uB2F9\uC2E0\uD55C\uD14C\uC11C
+        \uB098\uC624\uB294 \uAC70\uC608\uC694?"
     firstAdvancementText: 
     voiceClip: {fileID: 0}
     soundCue: {fileID: 0}
@@ -30,14 +36,19 @@ MonoBehaviour:
       \uB0B4 \uBC95\uC88C\uB85C \uB3CC\uC544\uC654\uC9C0."
     classOverrides: []
     firstAdvancementText: 
-    voiceClip: {fileID: 8300000, guid: 77a45bc1a5127674481d3c97993380c5, type: 3}
+    voiceClip: {fileID: 8300000, guid: 681943db1312eb542b4ed9f64bacd617, type: 3}
     soundCue: {fileID: 0}
     soundCueDelay: 0
     soundCueVolume: 0.55
   - speaker: 0
     text: "\uADF8 \uBC95\uC88C\uC5D0 \uC549\uC544\uC11C \uBB58 \uD558\uB824\uB294
       \uAC70\uC9C0?"
-    classOverrides: []
+    classOverrides:
+    - characterClass: 1
+      text: "\uADF8 \uC790\uB9AC\uC5D0 \uC549\uC544 \uBB34\uC5C7\uC744 \uC774\uB8E8\uB824
+        \uD558\uC2DC\uC624?"
+    - characterClass: 2
+      text: "\uAC70\uAE30 \uC549\uC544\uC11C \uBB58 \uD558\uB824\uB294 \uAC70\uC608\uC694?"
     firstAdvancementText: 
     voiceClip: {fileID: 0}
     soundCue: {fileID: 0}

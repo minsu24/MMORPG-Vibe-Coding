@@ -10,6 +10,7 @@ namespace EasternFantasy.Player
     {
         [Header("Timing")]
         [SerializeField, Min(0f)] private float hitDelay = 0.375f;
+        [SerializeField, Min(0f)] private float hitWindow = 0.06f;
         [SerializeField, Min(0f)] private float recoveryDuration = 0.375f;
         [Header("Forward Hit Box")]
         [SerializeField] private Vector2 attackOffset = new Vector2(1.05f, 0.15f);
@@ -28,7 +29,6 @@ namespace EasternFantasy.Player
         private PlayerIdleAnimation animationController;
         private SpriteRenderer characterRenderer;
         private Coroutine attackRoutine;
-        private float attackDirection;
         private int attackSequence;
 
         private void Awake()
@@ -45,6 +45,8 @@ namespace EasternFantasy.Player
         }
 
         private bool CanHit => animationController.CanPerformCombatAction;
+        private bool CanResolveAttack => CanHit && animationController.IsBasicAttackActive
+            && attackSequence == animationController.BasicAttackSequence;
 
         public bool TryAttack()
         {
@@ -61,34 +63,43 @@ namespace EasternFantasy.Player
                 && animationController.IsBasicAttackActive
                 && !animationController.HasReachedBasicAttackHit(hitDelay))
                 yield return null;
-            if (CanHit && animationController.IsBasicAttackActive
-                && attackSequence == animationController.BasicAttackSequence)
+            if (CanResolveAttack)
             {
                 // Resolve facing at the hit frame, allowing turns during the wind-up.
                 animationController.RefreshAttackFacing();
-                attackDirection = animationController.FacingDirectionX < 0f ? -1f : 1f;
+                float direction = animationController.FacingDirectionX < 0f ? -1f : 1f;
+                Vector2 center = (Vector2)transform.position + new Vector2(attackOffset.x * direction, attackOffset.y);
+                float activeUntil = Time.time + hitWindow;
+                damagedEnemies.Clear();
+                float damage = entity.RollAttackDamage(out bool critical) * damageMultiplier;
                 GetComponent<PlayerBasicAttackAudio>()?.Play();
-                SpawnSlash();
-                ApplyHit();
+                SpawnSlash(direction);
+                ApplyHit(center, direction, damage, critical);
                 animationController.MarkBasicAttackHit(recoveryDuration);
+
+                while (CanResolveAttack && Time.time < activeUntil)
+                {
+                    yield return null;
+                    if (CanResolveAttack && Time.timeScale > 0f && Time.time <= activeUntil)
+                        ApplyHit(center, direction, damage, critical);
+                }
+                damagedEnemies.Clear();
             }
             while (animationController.IsBasicAttackActive
                 && attackSequence == animationController.BasicAttackSequence) yield return null;
             attackRoutine = null;
         }
 
-        private void SpawnSlash()
+        private void SpawnSlash(float direction)
         {
             if (slashEffectPrefab == null) return;
             SwordSlashEffect slash = Instantiate(slashEffectPrefab,
                 transform.position + Vector3.up * attackOffset.y, Quaternion.identity);
-            slash.Play(attackDirection, characterRenderer);
+            slash.Play(direction, characterRenderer);
         }
 
-        private void ApplyHit()
+        private void ApplyHit(Vector2 center, float direction, float damage, bool critical)
         {
-            Vector2 center = (Vector2)transform.position
-                + new Vector2(attackOffset.x * attackDirection, attackOffset.y);
             ContactFilter2D filter = new ContactFilter2D
             {
                 useLayerMask = true, layerMask = enemyLayers, useTriggers = true
@@ -102,8 +113,6 @@ namespace EasternFantasy.Player
                 if (count < hitBuffer.Length) break;
                 System.Array.Resize(ref hitBuffer, hitBuffer.Length * 2);
             }
-            damagedEnemies.Clear();
-            float damage = entity.RollAttackDamage(out bool critical) * damageMultiplier;
             for (int i = 0; i < count; i++)
             {
                 EnemyController enemy = hitBuffer[i] != null
@@ -112,7 +121,7 @@ namespace EasternFantasy.Player
                 float before = enemy.HP;
                 entity.NotifyAttackTarget(enemy);
                 enemy.TakeDamage(damage, critical, true, hitSound, hitSoundVolume);
-                if (enemy.HP > 0f) enemy.ApplyKnockback(attackDirection);
+                if (enemy.HP > 0f) enemy.ApplyKnockback(direction);
                 entity.ApplyLifeSteal(Mathf.Max(0f, before - enemy.HP));
             }
         }

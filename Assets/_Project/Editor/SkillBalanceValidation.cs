@@ -221,13 +221,15 @@ namespace EasternFantasy.Editor
                         Near(caster.GetCooldownRemaining(skill), name == "SwordDash" ? 5f - .5f * (level - 1) : name == "SwordDrawing" ? 20f : 8f, name + " actual cooldown level " + level);
                         if (name == "SwordDoubleSlash")
                         {
-                            caster.OnDoubleSlashHit(1);
+                            caster.OnDashSlashStart();
+                            Check(player.GetComponent<PlayerMovement2D>().IsDashing, "Slash starts a forward dash");
+                            caster.OnDashSlashSweep(1);
                             Time.timeScale = 1f;
-                            caster.OnDoubleSlashHit(2);
-                            Near(10000f - target.HP, 2f * (120f + 6f * (level - 1)), "Double slash two actual hits level " + level);
+                            Near(10000f - target.HP, 240f + 12f * (level - 1), "Dash slash single hit level " + level);
                             float hp = target.HP;
-                            caster.OnDoubleSlashHit(2);
-                            Near(target.HP, hp, "Duplicate slash event cannot hit twice");
+                            caster.OnDashSlashSweep(2);
+                            caster.OnDashSlashSweep(3);
+                            Near(target.HP, hp, "Later sweep frames cannot hit the same enemy twice");
                         }
                         else if (name == "SwordDrawing")
                         {

@@ -10,6 +10,7 @@ public abstract partial class PersistentBossController : EnemyController
     private static readonly HashSet<string> dungeonDefeats = new HashSet<string>();
     private string encounterKey;
     protected virtual bool ResetsOnDungeonEntry => false;
+    internal bool HasOneTimeLoot => !ResetsOnDungeonEntry;
     private HashSet<string> Defeats => ResetsOnDungeonEntry ? dungeonDefeats : sessionDefeats;
     public bool WasDefeatedThisSession => encounterKey != null && Defeats.Contains(encounterKey);
 

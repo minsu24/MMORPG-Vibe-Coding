@@ -1,0 +1,7 @@
+PASS Real boss scene entry ignites without G input
+PASS Ignition waited until loading/portal transition ended
+PASS Active checkpoint was saved to isolated character JSON
+PASS Manual prompt stays hidden
+PASS Actual death/respawn returns to the automatically registered shrine
+PASS Reentry keeps shrine lit without replaying ignition
+PASS JSON round-trip and activation restore preserve the checkpoint

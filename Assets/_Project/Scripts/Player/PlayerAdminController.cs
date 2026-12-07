@@ -1,5 +1,6 @@
 using System.IO;
 using EasternFantasy.Saving;
+using EasternFantasy.Skill;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -32,7 +33,10 @@ namespace EasternFantasy.Player
         private string savedSceneName;
         private string pendingSceneName;
         private Vector2 sceneScroll;
-        private Rect windowRect = new Rect(20f, 20f, 480f, 640f);
+        private Vector2 panelScroll;
+        private GUISkin adminSkin;
+        private Font adminFont;
+        private Rect windowRect = new Rect(20f, 20f, 840f, 1100f);
         public bool CombatInvulnerabilityEnabled => entity != null && entity.AdminInvulnerability;
         public bool InfiniteManaEnabled => entity != null && entity.HasInfiniteMana;
         public bool OnePunchEnabled => entity != null && entity.AdminOnePunchEnabled;
@@ -108,36 +112,71 @@ namespace EasternFantasy.Player
 
         private void OnGUI()
         {
+            if (EasternFantasy.Dialogue.DialogueManager.Instance != null
+                && EasternFantasy.Dialogue.DialogueManager.Instance.IsDialogueActive) return;
             if (CaveBellInteraction.IsViewing) return;
             if (EasternFantasy.UI.GameplayHudVisibility.IsMenuScene || EasternFantasy.UI.SceneLoadingScreen.IsVisible) return;
+            if (adminSkin == null)
+            {
+                adminSkin = Instantiate(GUI.skin);
+                adminFont = Resources.Load<Font>("Admin/GowunBatang-Regular");
+                if (adminFont != null) adminSkin.font = adminFont;
+                adminSkin.window.fontSize = 25;
+                adminSkin.label.fontSize = 23;
+                adminSkin.label.wordWrap = true;
+                adminSkin.button.fontSize = 23;
+                adminSkin.button.fixedHeight = 44f;
+            }
+            GUISkin previousSkin = GUI.skin;
+            GUI.skin = adminSkin;
             GUI.Box(new Rect(12f, 12f, Mathf.Min(228f, Screen.width - 24f), 28f),
-                ghostMode ? "F9 Ghost: ON  |  F10 Admin" : "F9 Ghost: OFF  |  F10 Admin");
+                ghostMode ? "F9 비행: 켜짐  |  F10 관리자" : "F9 비행: 꺼짐  |  F10 관리자");
             if (CombatInvulnerabilityEnabled || InfiniteManaEnabled)
                 GUI.Box(new Rect(12f, 44f, Mathf.Min(300f, Screen.width - 24f), 28f),
-                    $"F8 God: {(CombatInvulnerabilityEnabled ? "ON" : "OFF")}  |  F7 Mana: {(InfiniteManaEnabled ? "ON" : "OFF")}");
+                    $"F8 무적: {(CombatInvulnerabilityEnabled ? "켜짐" : "꺼짐")}  |  F7 마나: {(InfiniteManaEnabled ? "켜짐" : "꺼짐")}");
 
             if (OnePunchEnabled)
-                GUI.Box(new Rect(12f, 76f, Mathf.Min(300f, Screen.width - 24f), 28f), "F6 One Punch: ON");
+                GUI.Box(new Rect(12f, 76f, Mathf.Min(300f, Screen.width - 24f), 28f), "F6 원펀맨: 켜짐");
 
             if (!panelOpen)
+            {
+                GUI.skin = previousSkin;
                 return;
+            }
 
-            windowRect.width = Mathf.Min(480f, Mathf.Max(200f, Screen.width - 24f));
-            windowRect.height = Mathf.Min(640f, Mathf.Max(200f, Screen.height - 24f));
-            windowRect = GUILayout.Window(GetInstanceID(), windowRect, DrawWindow, "Admin Mode  |  F10");
+            // Keep the enlarged panel usable even when the game view is smaller than its design size.
+            float scale = Mathf.Min(1f, Screen.width / 864f, Screen.height / 984f);
+            float availableWidth = Screen.width / scale;
+            float availableHeight = Screen.height / scale;
+            windowRect.width = Mathf.Min(840f, availableWidth - 24f);
+            windowRect.height = Mathf.Min(1100f, availableHeight - 24f);
+            windowRect.x = Mathf.Clamp(windowRect.x, 0f, availableWidth - windowRect.width);
+            windowRect.y = Mathf.Clamp(windowRect.y, 0f, availableHeight - windowRect.height);
+
+            Matrix4x4 previousMatrix = GUI.matrix;
+            GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
+            windowRect = GUILayout.Window(GetInstanceID(), windowRect, DrawWindow, "관리자 모드  |  F10");
+            GUI.skin = previousSkin;
+            GUI.matrix = previousMatrix;
         }
 
         private void DrawWindow(int windowId)
         {
-            GUILayout.Label($"Scene: {SceneManager.GetActiveScene().name}");
-            GUILayout.Label($"Position: {transform.position.x:F1}, {transform.position.y:F1}");
-            GUILayout.Label($"HP {entity.HP:F0}/{entity.maxHP:F0}   MP {entity.MP:F0}/{entity.maxMP:F0}");
-            GUILayout.Label($"Level {progression.CurrentLevel}/{PlayerLevelTable.MaximumLevel}   EXP {progression.CurrentExperience}/{progression.RequiredExperience}");
+            float controlsHeight = Mathf.Max(180f, windowRect.height * 0.56f);
+            float scenesHeight = Mathf.Max(100f, windowRect.height - controlsHeight - 100f);
+            panelScroll = GUILayout.BeginScrollView(panelScroll, GUILayout.Height(controlsHeight));
+            GUILayout.Label($"현재 맵: {GetSceneDisplayName(SceneManager.GetActiveScene().name)}");
+            GUILayout.Label($"위치: {transform.position.x:F1}, {transform.position.y:F1}");
+            GUILayout.Label($"체력 {entity.HP:F0}/{entity.maxHP:F0}   마나 {entity.MP:F0}/{entity.maxMP:F0}");
+            GUILayout.Label($"레벨 {progression.CurrentLevel}/{PlayerLevelTable.MaximumLevel}   경험치 {progression.CurrentExperience}/{progression.RequiredExperience}");
+            MonkEnergy monkEnergy = entity.Energy;
+            if (monkEnergy != null)
+                GUILayout.Label($"기력 {monkEnergy.Current:F0}/{monkEnergy.Maximum:F0}");
 
             GUI.enabled = !entity.IsDead;
-            if (GUILayout.Button(ghostMode ? "Ghost Mode: ON  (F9 to exit)" : "Ghost Mode: OFF  (F9 to enter)"))
+            if (GUILayout.Button(ghostMode ? "비행 모드: 켜짐 (F9로 종료)" : "비행 모드: 꺼짐 (F9로 시작)"))
                 SetGhostMode(!ghostMode);
-            GUILayout.Label("Ghost: Arrows to fly, Shift to move faster; F9 to exit");
+            GUILayout.Label("비행: 방향키로 이동, 시프트 키로 빠르게 이동, F9로 종료");
             if (GUILayout.Button(CombatInvulnerabilityEnabled ? "무적 모드: 켜짐 (F8)" : "무적 모드: 꺼짐 (F8)"))
                 SetCombatInvulnerability(!CombatInvulnerabilityEnabled);
             GUILayout.Label("HP 피해만 방지 · 적 인식과 넉백은 그대로 적용");
@@ -146,14 +185,14 @@ namespace EasternFantasy.Player
             if (GUILayout.Button(OnePunchEnabled ? "원펀맨 모드: 켜짐 (F6)" : "원펀맨 모드: 꺼짐 (F6)"))
                 SetOnePunch(!OnePunchEnabled);
 
-            if (GUILayout.Button("Save Position"))
+            if (GUILayout.Button("현재 위치 저장"))
                 SavePosition();
             GUI.enabled = !entity.IsDead && savedSceneName == SceneManager.GetActiveScene().name;
-            if (GUILayout.Button("Return to Saved Position"))
+            if (GUILayout.Button("저장한 위치로 이동"))
                 TeleportToSavedPosition();
 
             GUI.enabled = true;
-            if (GUILayout.Button(entity.IsDead ? "Respawn" : "Restore HP / MP"))
+            if (GUILayout.Button(entity.IsDead ? "부활" : "체력 / 마나 회복"))
             {
                 SaveGameService.BeginAdminSession();
                 if (entity.IsDead)
@@ -165,15 +204,32 @@ namespace EasternFantasy.Player
                 }
             }
 
+            if (monkEnergy != null)
+            {
+                GUI.enabled = !entity.IsDead;
+                if (GUILayout.Button("기력 최대 회복"))
+                {
+                    SaveGameService.BeginAdminSession();
+                    monkEnergy.Gain(monkEnergy.Maximum);
+                }
+            }
+
+            GUI.enabled = true;
+            if (GUILayout.Button("스킬 재사용 대기시간 초기화"))
+            {
+                SaveGameService.BeginAdminSession();
+                GetComponent<PlayerSkillSystem>()?.ResetSkillCooldowns();
+            }
+
             GUI.enabled = !entity.IsDead && !progression.IsMaximumLevel;
-            if (GUILayout.Button("Level Up (+1)"))
+            if (GUILayout.Button("레벨 올리기 (+1)"))
             {
                 SaveGameService.BeginAdminSession();
                 progression.AddExperience(progression.RequiredExperience - progression.CurrentExperience);
             }
 
             GUI.enabled = !entity.IsDead;
-            if (GUILayout.Button("Test Death"))
+            if (GUILayout.Button("사망 테스트"))
             {
                 SaveGameService.BeginAdminSession();
                 if (ghostMode)
@@ -196,9 +252,10 @@ namespace EasternFantasy.Player
                 GUILayout.Label("관리자 테스트 중: 저장 안 함 · 캐릭터를 다시 불러오면 정상 저장 재개");
             if (EasternFantasy.Saving.SaveGameService.IsDemoSession)
                 GUILayout.Label("시연 모드: 저장하지 않으며 다음 실행에 기존 기록을 불러옵니다.");
+            GUILayout.EndScrollView();
             GUI.enabled = !entity.IsDead;
-            GUILayout.Label("Move to Scene (entry portal)");
-            sceneScroll = GUILayout.BeginScrollView(sceneScroll, GUILayout.Height(150f));
+            GUILayout.Label("맵 이동 (입구 포탈)");
+            sceneScroll = GUILayout.BeginScrollView(sceneScroll, GUILayout.Height(scenesHeight));
             for (int index = 0; index < SceneManager.sceneCountInBuildSettings; index++)
             {
                 string path = SceneUtility.GetScenePathByBuildIndex(index);
@@ -209,12 +266,12 @@ namespace EasternFantasy.Player
                 if (sceneName == "MainScreen" || sceneName == "ChooseCharactor")
                     continue;
 
-                if (GUILayout.Button(sceneName))
+                if (GUILayout.Button(GetSceneDisplayName(sceneName)))
                     ChangeScene(sceneName);
             }
             GUILayout.EndScrollView();
             GUI.enabled = true;
-            GUI.DragWindow(new Rect(0f, 0f, windowRect.width, 24f));
+            GUI.DragWindow(new Rect(0f, 0f, windowRect.width, 38f));
         }
 
         private void LateUpdate()
@@ -340,6 +397,16 @@ namespace EasternFantasy.Player
             }
             else
                 Debug.LogWarning($"No entry portal found in '{scene.name}'.", this);
+        }
+
+        private static string GetSceneDisplayName(string sceneName)
+        {
+            string koreanName = sceneName == "Ending Credit"
+                ? "엔딩 크레딧"
+                : EasternFantasy.UI.MapLocationNames.GetEntranceDisplayName(sceneName);
+            return string.IsNullOrEmpty(koreanName) || koreanName == sceneName
+                ? sceneName
+                : $"{sceneName} ({koreanName})";
         }
 
         private static string GetEntryPortalName(string sceneName)

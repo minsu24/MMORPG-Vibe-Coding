@@ -84,7 +84,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 5
+  m_SortingOrder: 9
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7198232432918020028, guid: 6fc2025ec7796e04ca6b8f028e9757ce, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -199,7 +199,7 @@ MonoBehaviour:
   nameplateShowDistance: 4
   nameplateHitDuration: 5
   _maxHP: 140
-  _attackPower: 20
+  _attackPower: 70
   _moveSpeed: 2.1
   detectionShape: 1
   _detectRange: 7
@@ -209,7 +209,7 @@ MonoBehaviour:
   patrolMaxWait: 2.5
   patrolMinSpeedFactor: 0.7
   _reward_EXP: 750
-  _rewardYeopjeon: 5
+  _rewardYeopjeon: 40
   currencyPickupPrefab: {fileID: 2418306721129126886, guid: 829c1feb6fac8ac4797d80cee72e4053, type: 3}
   _playerLayer:
     serializedVersion: 2

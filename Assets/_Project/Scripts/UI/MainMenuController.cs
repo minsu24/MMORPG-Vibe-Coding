@@ -11,6 +11,9 @@ namespace EasternFantasy.UI
 
         private void Start()
         {
+            if (GetComponent<MainMenuAtmosphere>() == null)
+                gameObject.AddComponent<MainMenuAtmosphere>();
+
             foreach (var button in FindObjectsByType<UnityEngine.UI.Button>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 if (button.gameObject.scene != gameObject.scene || button.name != "ReplayOpeningButton") continue;
@@ -21,7 +24,8 @@ namespace EasternFantasy.UI
                 replay.GetComponent<UIButtonClickAudio>()?.Rebind();
                 replay.GetComponent<UnityEngine.RectTransform>().anchoredPosition += Vector2.up * 80f;
                 replay.GetComponentInChildren<TMPro.TMP_Text>().text = "엔딩 다시 보기";
-                replay.interactable = EndingCutscenePlayer.HasSeen;
+                replay.gameObject.SetActive(EndingCutscenePlayer.HasSeen);
+                button.gameObject.SetActive(Opening.OpeningCutsceneManager.HasSeen);
                 break;
             }
         }

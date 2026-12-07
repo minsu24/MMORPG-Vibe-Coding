@@ -231,8 +231,9 @@ public class MON_Giant : PersistentBossController
     {
         if (CurrentAttack != AttackPattern.Smash || impactFired || HP <= 0f || !HasLivingPlayer) return;
         impactFired = true;
-        GiantAudioCue.Play(gameObject, "Audio/GiantSmashImpact", .35f);
         float range = (arenaBounds != null ? arenaBounds.bounds.size.x : 60f) * smashMapFraction;
+        GiantAudioCue.Play(gameObject, "Audio/GiantSmashImpact", .42f,
+            fullVolumeRadius: Mathf.Max(1.5f, range * .65f), audibleRadius: Mathf.Max(10f, range + 8f));
         float ground = capsuleCollider2D.bounds.min.y;
         Vector2 center = new Vector2(transform.position.x + attackDirection * range * 0.5f, ground + smashHeight * 0.5f);
         HashSet<PlayerEntity> hit = new HashSet<PlayerEntity>();

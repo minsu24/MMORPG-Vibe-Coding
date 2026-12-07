@@ -11,7 +11,7 @@ namespace EasternFantasy.Player
     {
         [Header("Timing")]
         [Tooltip("Damage frame time in the source animation clip; follows Animator playback speed.")]
-        [SerializeField, Min(0f)] private float hitDelay = 0.18f;
+        [SerializeField, Min(0f)] private float hitDelay = 0.2f;
         [Tooltip("Follow-through tuning for skill chaining. Basic attack recovery follows the animation.")]
         [SerializeField, Min(0f)] private float recoveryDuration = 0.28f;
 

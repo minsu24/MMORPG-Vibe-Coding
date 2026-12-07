@@ -1,0 +1,13 @@
+Standalone farewell regression: sword
+PASS Real boss loaded
+PASS Real skill cast
+DIAGNOSTIC player=(32.97, -5.75, 0.00) boss=(28.97, -4.12, 0.00) hp=0 facing=1
+PASS Skill delivered lethal hit
+PASS Farewell completed or recovered from injected failure
+PASS Gameplay time resumed
+PASS Movement lock released
+PASS Original physics constraints restored
+PASS Gameplay input available
+PASS Combat restored
+PASS Player physically walked after farewell
+COMPLETE

@@ -395,11 +395,18 @@ namespace EasternFantasy.UI
             ApplyPickerTab(equipmentTab, pickingEquipment);
             ApplyPickerTab(materialTab, !pickingEquipment);
             pickerTitle.text = pickingEquipment ? "보유 장비" : requirements.Count > 0 ? "승급 재료" : "보유 재료";
+            var recipeMaterials = new HashSet<ItemDefinition>();
+            if (!pickingEquipment && requirements.Count == 0 && recipes != null)
+                foreach (var recipe in recipes)
+                    if (recipe != null && recipe.TryGetRequirements(out var materials, out _))
+                        foreach (var material in materials.Keys)
+                            recipeMaterials.Add(material.MaterialIdentity);
             int index = 0;
             foreach (var stack in inventory.Items)
             {
                 if (stack.Item.EquipmentSlot == EquipmentSlot.Title) continue;
                 if ((stack.Item.Category == ItemCategory.Equipment && stack.Item.EquipmentSlot != EquipmentSlot.None) != pickingEquipment) continue;
+                if (!pickingEquipment && requirements.Count == 0 && !recipeMaterials.Contains(stack.Item.MaterialIdentity)) continue;
                 if (!pickingEquipment && requirements.Count > 0 && !requirements.Exists(pair => (pair.Key == stack.Item || pair.Key.MatchesMaterial(stack.Item)))) continue;
                 if (index < inventorySlots.Length) inventorySlots[index++].Bind(stack.Item, stack.Quantity);
             }

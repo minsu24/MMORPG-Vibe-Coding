@@ -12,9 +12,8 @@ namespace EasternFantasy.Player
     [RequireComponent(typeof(PlayerEntity), typeof(PlayerMovement2D))]
     public sealed class PlayerDeathController : MonoBehaviour
     {
-        private const string TutorialScene = "MovementPrototype";
         private const string VillageScene = "PrologueVilage";
-        private const string VillageSpawn = "In_Vilage_Portal";
+        private const string TempleScene = "TempleGate";
 
         [SerializeField, Min(0f)] private float deathAnimationSeconds = 1f;
         [SerializeField, Range(0f, 0.2f)] private float deathHitStopSeconds = 0.08f;
@@ -30,8 +29,6 @@ namespace EasternFantasy.Player
         private PlayerIdleAnimation animationController;
         private Rigidbody2D body;
         private GameObject deathUi;
-        private Vector3 tutorialSpawnPosition;
-        private Quaternion tutorialSpawnRotation;
         private bool wasInputEnabled;
         private bool wasMovementEnabled;
         private bool previousEnemyCollisionIgnored;
@@ -46,8 +43,6 @@ namespace EasternFantasy.Player
             input = GetComponent<PlayerInputReader>();
             animationController = GetComponent<PlayerIdleAnimation>();
             body = GetComponent<Rigidbody2D>();
-            tutorialSpawnPosition = transform.position;
-            tutorialSpawnRotation = transform.rotation;
         }
 
         private void OnEnable()
@@ -95,12 +90,13 @@ namespace EasternFantasy.Player
         {
             yield return new WaitForSecondsRealtime(deathAnimationSeconds + hitStopDelay);
             isFirstDeath = !EasternFantasy.Saving.SaveGameService.FirstDeathGuideCompleted;
+            string destination = GetRespawnDescription();
             deathUi = deathUiPrefab != null
                 ? Instantiate(deathUiPrefab, transform)
-                : CreateTemporaryDeathUi();
+                : CreateTemporaryDeathUi(destination);
             DeathScreenUI screen = deathUi.GetComponent<DeathScreenUI>();
             if (screen != null)
-                screen.Configure(isFirstDeath, SceneManager.GetActiveScene().name == TutorialScene);
+                screen.Configure(isFirstDeath, destination);
             EasternFantasy.Dungeon.DungeonRunController.Instance?.NotifyFailureDisplayed();
             Button respawnButton = deathUi.GetComponentInChildren<Button>(true);
             if (respawnButton != null)
@@ -159,61 +155,85 @@ namespace EasternFantasy.Player
             reviveAudio.Play();
         }
 
+        private static string GetRegionalRespawnScene(string currentScene)
+        {
+            return MapRegionDiscovery.RegionForScene(currentScene) == MapRegionDiscovery.OldTemple
+                && SoulstoneProgress.IsActivated ? TempleScene : VillageScene;
+        }
+
+        private static string GetRespawnDescription()
+        {
+            var dungeon = EasternFantasy.Dungeon.DungeonRunController.Instance;
+            if (dungeon != null && dungeon.TryGetReturn(out _, out _))
+                return "부활 버튼을 누르면 던전 입장 전 위치로 돌아갑니다.";
+            if (MiniSoulstone.TryGetRespawn(out _))
+                return "이 맵의 미니 귀혼석에서 부활합니다.";
+            return GetRegionalRespawnScene(SceneManager.GetActiveScene().name) == TempleScene
+                ? "절 문의 귀혼석에서 부활합니다."
+                : "서막 마을의 귀혼석에서 부활합니다.";
+        }
+
         private IEnumerator RespawnCovered()
         {
-            isRespawning = true;
             string currentScene = SceneManager.GetActiveScene().name;
             var dungeon = EasternFantasy.Dungeon.DungeonRunController.Instance;
+            string destination;
+            Vector3? position = null;
             if (dungeon != null && dungeon.TryGetReturn(out string returnScene, out Vector3 returnPosition))
             {
-                if (!Application.CanStreamedLevelBeLoaded(returnScene))
-                { Debug.LogError($"Dungeon return scene '{returnScene}' is unavailable.", this); yield break; }
-                MapTransferData.Clear();
-                SceneWorldState.CaptureActiveScene();
-                var operation = SceneManager.LoadSceneAsync(returnScene);
-                while (!operation.isDone) yield return null;
-                yield return null;
-                var location = GetComponent<PlayerLocationSetter>();
-                if (location != null) location.TeleportToAndRetarget(returnPosition, Quaternion.identity);
-                else movement.TeleportTo(returnPosition, Quaternion.identity);
+                destination = returnScene;
+                position = returnPosition;
             }
             else if (MiniSoulstone.TryGetRespawn(out Vector3 checkpoint))
             {
-                movement.TeleportTo(checkpoint, Quaternion.identity);
-            }
-            else if (currentScene == TutorialScene)
-            {
-                movement.TeleportTo(tutorialSpawnPosition, tutorialSpawnRotation);
+                destination = currentScene;
+                position = checkpoint;
             }
             else
             {
-                if (currentScene != VillageScene)
-                {
-                    if (!Application.CanStreamedLevelBeLoaded(VillageScene))
-                    {
-                        Debug.LogError($"Respawn scene '{VillageScene}' is not in Build Settings.", this);
-                        isRespawning = false;
-                        yield break;
-                    }
-                    MapTransferData.SetTarget(VillageSpawn);
-                    SceneWorldState.CaptureActiveScene();
-                    var operation = SceneManager.LoadSceneAsync(VillageScene);
-                    while (!operation.isDone)
-                    {
-                        SceneLoadingScreen.Report(0.1f + Mathf.Clamp01(operation.progress / 0.9f) * 0.6f);
-                        yield return null;
-                    }
-                    yield return null;
-                }
+                destination = GetRegionalRespawnScene(currentScene);
+            }
 
-                GameObject spawn = GameObject.Find(VillageSpawn);
-                if (spawn == null)
+            if (currentScene != destination)
+            {
+                if (!Application.CanStreamedLevelBeLoaded(destination))
                 {
-                    Debug.LogError($"Respawn point '{VillageSpawn}' is missing from '{VillageScene}'.", this);
-                    isRespawning = false;
+                    Debug.LogError($"Respawn scene '{destination}' is not in Build Settings.", this);
                     yield break;
                 }
-                movement.TeleportTo(spawn.transform.position, spawn.transform.rotation);
+
+                MapTransferData.Clear();
+                SceneWorldState.CaptureActiveScene();
+                var operation = SceneManager.LoadSceneAsync(destination);
+                while (!operation.isDone)
+                {
+                    SceneLoadingScreen.Report(0.1f + Mathf.Clamp01(operation.progress / 0.9f) * 0.6f);
+                    yield return null;
+                }
+                yield return null;
+            }
+
+            var location = GetComponent<PlayerLocationSetter>();
+            if (position.HasValue)
+            {
+                if (location != null) location.TeleportToAndRetarget(position.Value, Quaternion.identity);
+                else movement.TeleportTo(position.Value, Quaternion.identity);
+            }
+            else
+            {
+                var stone = SoulstoneWindowUI.FindArrivalStone(SceneManager.GetActiveScene());
+                if (stone == null)
+                {
+                    Debug.LogError($"Respawn soulstone is missing from '{destination}'.", this);
+                    yield break;
+                }
+                if (location != null) location.TeleportToAndRetarget(stone.transform);
+                else
+                {
+                    var arrival = stone.transform.Find("ArrivalPoint");
+                    movement.TeleportTo(arrival != null ? arrival.position : movement.ResolvePortalArrivalPosition(stone.transform),
+                        arrival != null ? arrival.rotation : stone.transform.rotation);
+                }
             }
 
             entity.Revive();
@@ -239,7 +259,7 @@ namespace EasternFantasy.Player
             isRespawning = false;
         }
 
-        private GameObject CreateTemporaryDeathUi()
+        private GameObject CreateTemporaryDeathUi(string destination)
         {
             GameObject canvasObject = new GameObject("Temporary Death UI", typeof(RectTransform),
                 typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
@@ -274,9 +294,7 @@ namespace EasternFantasy.Player
             buttonRect.anchoredPosition = new Vector2(0f, -65f);
             buttonObject.GetComponent<Image>().color = new Color(0.35f, 0.35f, 0.35f, 1f);
             CreateText(buttonObject.transform, "부활", 38f, Vector2.zero);
-            CreateText(shade.transform, SceneManager.GetActiveScene().name == TutorialScene
-                ? "이 수련장에서는 시작 지점에서 부활합니다."
-                : "부활 버튼을 누르면 가까운 마을에서 부활합니다.", 26f, new Vector2(0f, -180f));
+            CreateText(shade.transform, destination, 26f, new Vector2(0f, -180f));
             return canvasObject;
         }
 

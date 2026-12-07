@@ -1,6 +1,8 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using EasternFantasy.Dialogue;
+using EasternFantasy.Saving;
+using System.Collections;
 
 public partial class MON_Goblin : EnemyController
 {
@@ -16,9 +18,10 @@ public partial class MON_Goblin : EnemyController
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetSession() => defeatedEncounters.Clear();
 
-    private void Start()
+    private IEnumerator Start()
     {
-        if (!WasDefeatedThisSession) return;
+        while (SaveGameService.IsRestoring) yield return null;
+        if (!WasDefeatedThisSession) yield break;
         // Keep scene references intact for the portal, without rewards or defeat dialogue.
         HP = 0f;
         gameObject.SetActive(false);

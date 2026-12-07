@@ -231,7 +231,7 @@ MonoBehaviour:
   nameplateShowDistance: 4
   nameplateHitDuration: 5
   _maxHP: 180
-  _attackPower: 10
+  _attackPower: 40
   _moveSpeed: 1.4
   detectionShape: 1
   _detectRange: 8
@@ -241,7 +241,7 @@ MonoBehaviour:
   patrolMaxWait: 2.5
   patrolMinSpeedFactor: 0.7
   _reward_EXP: 300
-  _rewardYeopjeon: 5
+  _rewardYeopjeon: 35
   currencyPickupPrefab: {fileID: 2418306721129126886, guid: 829c1feb6fac8ac4797d80cee72e4053, type: 3}
   _playerLayer:
     serializedVersion: 2
@@ -287,7 +287,9 @@ MonoBehaviour:
     dropChance: 0.05
     minimumQuantity: 1
     maximumQuantity: 1
+    allowCrowdedLanding: 0
     stopDroppingAfterQuest: {fileID: 11400000, guid: 6324dfa94f7e4de2963efcd8da645389, type: 2}
+    guaranteedAfterQuestKills: 12
   spawnHeight: 0.35
   horizontalScatter: 0.65
   firstDropOffset: 0

@@ -20,13 +20,13 @@ PASS GiantHeart does not consume another class character's first drop
 PASS Fabric Piece configured as one item per clear
 PASS Dungeon guide includes Fabric Piece
 PASS Fabric icon uses the full cloth illustration
-PASS Clear return destination is village
+PASS Regression return map differs from configured village
 PASS Entering dungeon does not grant clear reward
 PASS Actual clear callback queues one reward batch
-PASS Clear reward waits for village arrival
+PASS Clear reward waits until the dungeon run ends
 PASS Duplicate boss event cannot queue extra rewards
 PASS Cleared run and pending reward survive save reload without duplication
-PASS Clear window opens after village scene arrival
+PASS Clear window opens on a return map other than the configured village
 PASS Arrival pays Fabric Piece exactly once
 PASS Clear window blocks gameplay and pauses game
 PASS Clear window shows dungeon title and actual reward
@@ -46,10 +46,14 @@ PASS Confirm button restores supplied normal sprite
 PASS Confirm closes window and releases input
 PASS Repeated confirm and repeated run ID cannot duplicate payment
 PASS Leaving an uncleared dungeon grants no reward
+PASS Legacy pending reward still names the old village
 PASS Full stack preserves pending reward without partial payout
 PASS Close X preserves unreceived reward
 PASS Freeing inventory space retries and pays saved pending reward
 PASS Close X releases pause after reward receipt
 PASS Claimed run receipt persists after save reload
 PASS No Unity runtime errors: 
-COMPLETE 53 checks passed
+COMPLETE 54 checks passed
+PASS Actual boss kill -> 30-second automatic exit -> MovementPrototype immediately shows clear window
+PASS Actual automatic return pays Fabric Piece exactly once
+PASS Visiting PrologueVilage afterwards does not reopen the clear window

@@ -204,7 +204,7 @@ public sealed partial class MON_Frog : PersistentBossController
             spitProjectilePrefab, spawnPosition, Quaternion.identity);
         projectile.Launch(direction, rangedProjectileSpeed,
             rangedTravelDistance, rangedDamage, this);
-        EnemyAttackAudio.PlayFor(this, "Audio/FrogSpitLaunchShort");
+        EnemyAttackAudio.PlayFor(this, "Audio/FrogSpitLaunchShort", .22f);
     }
 
     private IEnumerator JumpSlamRoutine()
@@ -229,7 +229,7 @@ public sealed partial class MON_Frog : PersistentBossController
             animator.Play(JumpState, 0, 0f);
         }
 
-        EnemyAttackAudio.PlayFor(this, "Audio/FrogJump");
+        EnemyAttackAudio.PlayFor(this, "Audio/FrogJump", .42f);
         float riseElapsed = 0f;
         while (riseElapsed < jumpApexTime && HP > 0f)
         {

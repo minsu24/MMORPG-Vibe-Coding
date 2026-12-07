@@ -26,6 +26,7 @@ MonoBehaviour:
     quantity: 3
   prerequisiteQuest: {fileID: 0}
   turnInDescription: 
+  trackerRouteFromOffer: "오른쪽 포탈로 공동묘지 이동"
   revealedMapScenes:
   - Cemetery
   mapOfferScene: PrologueVilage

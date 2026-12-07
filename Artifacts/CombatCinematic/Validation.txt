@@ -1,0 +1,19 @@
+PASS Dosa burst, teleport effects and shield are cleared immediately
+PASS Pending casters and projectile shooter are suspended
+PASS Late effects from killing-hit call stacks are rejected
+PASS Unrelated scenery remains
+PASS Original caster enabled states restore
+PASS Future combat effects work after cinematic
+PASS Monk charge cleanup releases its movement lock
+PASS Cancelled charge cannot release a later wave
+PASS Released wave is removed immediately even with paused lifetime
+PASS Monk can cast again after restoring gameplay
+PASS Sword slash, drawing trail and dash afterimages are cleared
+PASS Cleanup works while Time.timeScale is zero
+PASS Drawing state and movement lock are cleared
+PASS Actual skull-monk lethal hit starts farewell with no wave/projectile left visible
+PASS Late final-hit effects are suppressed during real farewell
+PASS Full real farewell dialogue and chapter completion finish normally
+PASS Player casters and movement restore after real farewell
+PASS No active player combat effects remain at completion
+PASS Destroying/replacing the player during a cinematic does not leak the combat lock

@@ -14,6 +14,7 @@ namespace EasternFantasy.Player
         [SerializeField, Min(0f)] private float projectileSpeed = 10f;
         [SerializeField, Min(0f)] private float maximumTravelDistance = 8f;
         [SerializeField] private Vector2 spawnOffset = new Vector2(0.4f, 0.25f);
+        [SerializeField, Min(0f)] private float basicAttackWalkingRecovery = 0.6f;
         [SerializeField, Min(0.01f)] private float burstShotInterval = 0.1f;
 
         private PlayerIdleAnimation playerAnimation;
@@ -56,7 +57,7 @@ namespace EasternFantasy.Player
                 isCritical);
 
             GetComponent<PlayerBasicAttackAudio>()?.Play();
-            playerAnimation.MarkBasicAttackHit(0.28f);
+            playerAnimation.MarkBasicAttackHit(0.28f, basicAttackWalkingRecovery);
             return true;
         }
 
@@ -115,10 +116,12 @@ namespace EasternFantasy.Player
             burstRoutine = null;
         }
 
-        private void OnDisable()
+        public void CancelBurstForEvasion()
         {
             if (burstRoutine != null) StopCoroutine(burstRoutine);
             burstRoutine = null;
         }
+
+        private void OnDisable() => CancelBurstForEvasion();
     }
 }

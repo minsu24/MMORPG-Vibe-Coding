@@ -141,7 +141,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1
   jumpSound: {fileID: 8300000, guid: 5b90ff3208f946078356d5f11ce5a8bf, type: 3}
-  jumpVolume: 0.2975
+  jumpVolume: 0.25
   jumpPitch: 1
   landingSound: {fileID: 0}
   landingVolume: 0.255
@@ -402,6 +402,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.Player.SwordswomanBasicAttack
   hitDelay: 0.375
+  hitWindow: 0.06
   recoveryDuration: 0.375
   attackOffset: {x: 1.05, y: 0.15}
   attackSize: {x: 1.8, y: 1.6}
@@ -431,13 +432,14 @@ MonoBehaviour:
   dashDuration: 0.25
   dashSound: {fileID: 8300000, guid: 639f0871441441c2bd1b13edd8648253, type: 3}
   dashSoundVolume: 0.425
-  doubleSlashOffset: {x: 1.6, y: 0.15}
-  doubleSlashSize: {x: 3, y: 1.8}
+  slashDashDistance: 3.2
+  slashDashDuration: 0.2
+  doubleSlashOffset: {x: 0.85, y: 0.15}
+  doubleSlashSize: {x: 2.15, y: 1.8}
   enemyLayers:
     serializedVersion: 2
     m_Bits: 0
   firstSlashSound: {fileID: 8300000, guid: 1b502ee32b304385b4c72d4b83ee4b72, type: 3}
-  secondSlashSound: {fileID: 8300000, guid: ad4126ffe9ce48eebb7787a567b53a27, type: 3}
   doubleSlashHitSound: {fileID: 8300000, guid: 10e555e5538f412196325f83f7da9fa8, type: 3}
   slashSoundVolume: 0.3825
   doubleSlashHitVolume: 0.34
@@ -600,7 +602,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.Player.PlayerBasicAttackAudio
   attackSound: {fileID: 8300000, guid: 180d20f1533a4a9889ce396193a50e6d, type: 3}
-  volume: 0.2975
+  volume: 0.24
 --- !u!114 &6300000000000000091
 MonoBehaviour:
   m_ObjectHideFlags: 0

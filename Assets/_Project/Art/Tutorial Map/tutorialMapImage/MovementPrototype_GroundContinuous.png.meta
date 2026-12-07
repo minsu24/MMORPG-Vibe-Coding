@@ -1,0 +1,2418 @@
+fileFormatVersion: 2
+guid: d8635b513f69f2b4fb0f416fe0aa0be1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5405620447610451557
+    second: MovementPrototype_GroundContinuous_0
+  - first:
+      213: 5299283126502223347
+    second: MovementPrototype_GroundContinuous_1
+  - first:
+      213: 1665757433469164417
+    second: MovementPrototype_GroundContinuous_2
+  - first:
+      213: 7928430572107914557
+    second: MovementPrototype_GroundContinuous_3
+  - first:
+      213: 2274599515976869083
+    second: MovementPrototype_GroundContinuous_4
+  - first:
+      213: -3841594053448652816
+    second: MovementPrototype_GroundContinuous_5
+  - first:
+      213: 4356582097704157846
+    second: MovementPrototype_GroundContinuous_6
+  - first:
+      213: -6672484635559886636
+    second: MovementPrototype_GroundContinuous_7
+  - first:
+      213: -2207076046320315941
+    second: MovementPrototype_GroundContinuous_8
+  - first:
+      213: 5097198536582167041
+    second: MovementPrototype_GroundContinuous_9
+  - first:
+      213: -9161823088071114100
+    second: MovementPrototype_GroundContinuous_10
+  - first:
+      213: 7373692612036484469
+    second: MovementPrototype_GroundContinuous_11
+  - first:
+      213: 8018943325979243127
+    second: MovementPrototype_GroundContinuous_12
+  - first:
+      213: 7021701622707241567
+    second: MovementPrototype_GroundContinuous_13
+  - first:
+      213: -2844080448953760237
+    second: MovementPrototype_GroundContinuous_14
+  - first:
+      213: -667411792622225662
+    second: MovementPrototype_GroundContinuous_15
+  - first:
+      213: -1741219542990449058
+    second: MovementPrototype_GroundContinuous_16
+  - first:
+      213: 7649486084523734906
+    second: MovementPrototype_GroundContinuous_17
+  - first:
+      213: -403081589960777010
+    second: MovementPrototype_GroundContinuous_18
+  - first:
+      213: 1565336007997275658
+    second: MovementPrototype_GroundContinuous_19
+  - first:
+      213: -8836105821359795032
+    second: MovementPrototype_GroundContinuous_20
+  - first:
+      213: 9084223665431955236
+    second: MovementPrototype_GroundContinuous_21
+  - first:
+      213: -7136005259684981953
+    second: MovementPrototype_GroundContinuous_22
+  - first:
+      213: 6107827001722474050
+    second: MovementPrototype_GroundContinuous_23
+  - first:
+      213: -1854335155610046865
+    second: MovementPrototype_GroundContinuous_24
+  - first:
+      213: 2279077497850286857
+    second: MovementPrototype_GroundContinuous_25
+  - first:
+      213: 634524316129183633
+    second: MovementPrototype_GroundContinuous_26
+  - first:
+      213: -1063633696480361359
+    second: MovementPrototype_GroundContinuous_27
+  - first:
+      213: 2273568640330994816
+    second: MovementPrototype_GroundContinuous_28
+  - first:
+      213: 7875374411227205048
+    second: MovementPrototype_GroundContinuous_29
+  - first:
+      213: -8383693461749804925
+    second: MovementPrototype_GroundContinuous_30
+  - first:
+      213: 1201613078513934110
+    second: MovementPrototype_GroundContinuous_31
+  - first:
+      213: 9103576262766419624
+    second: MovementPrototype_GroundContinuous_32
+  - first:
+      213: -8912958026767871613
+    second: MovementPrototype_GroundContinuous_33
+  - first:
+      213: 5702119269700465585
+    second: MovementPrototype_GroundContinuous_34
+  - first:
+      213: 3785636715492597491
+    second: MovementPrototype_GroundContinuous_35
+  - first:
+      213: 5399047930221611340
+    second: MovementPrototype_GroundContinuous_36
+  - first:
+      213: -9188459275374647953
+    second: MovementPrototype_GroundContinuous_37
+  - first:
+      213: 9180585331172105557
+    second: MovementPrototype_GroundContinuous_38
+  - first:
+      213: -7545090279309672835
+    second: MovementPrototype_GroundContinuous_39
+  - first:
+      213: -1271291731402374208
+    second: MovementPrototype_GroundContinuous_40
+  - first:
+      213: -5429855178421961257
+    second: MovementPrototype_GroundContinuous_41
+  - first:
+      213: 4069003491419781590
+    second: MovementPrototype_GroundContinuous_42
+  - first:
+      213: -8143618921523321152
+    second: MovementPrototype_GroundContinuous_43
+  - first:
+      213: -2246486768040292910
+    second: MovementPrototype_GroundContinuous_44
+  - first:
+      213: -8570641306888521033
+    second: MovementPrototype_GroundContinuous_45
+  - first:
+      213: -2137956242643093139
+    second: MovementPrototype_GroundContinuous_46
+  - first:
+      213: -7217543956423124519
+    second: MovementPrototype_GroundContinuous_47
+  - first:
+      213: 3669034698103659522
+    second: MovementPrototype_GroundContinuous_48
+  - first:
+      213: -4446686326202705007
+    second: MovementPrototype_GroundContinuous_49
+  - first:
+      213: 7990696610067837724
+    second: MovementPrototype_GroundContinuous_50
+  - first:
+      213: 6244065915678483227
+    second: MovementPrototype_GroundContinuous_51
+  - first:
+      213: 6269970851366699144
+    second: MovementPrototype_GroundContinuous_52
+  - first:
+      213: -3718088588529783073
+    second: MovementPrototype_GroundContinuous_53
+  - first:
+      213: 2358223870109418925
+    second: MovementPrototype_GroundContinuous_54
+  - first:
+      213: -947508969939276452
+    second: MovementPrototype_GroundContinuous_55
+  - first:
+      213: 3734230444714184898
+    second: MovementPrototype_GroundContinuous_56
+  - first:
+      213: 661151172319884398
+    second: MovementPrototype_GroundContinuous_57
+  - first:
+      213: -7256884959972073872
+    second: MovementPrototype_GroundContinuous_58
+  - first:
+      213: 3667551410531360580
+    second: MovementPrototype_GroundContinuous_59
+  - first:
+      213: 4466844691360382769
+    second: MovementPrototype_GroundContinuous_60
+  - first:
+      213: -3855400160612848644
+    second: MovementPrototype_GroundContinuous_61
+  - first:
+      213: 429475597344804687
+    second: MovementPrototype_GroundContinuous_62
+  - first:
+      213: -2257837634037879936
+    second: MovementPrototype_GroundContinuous_63
+  - first:
+      213: 2220373416594304471
+    second: MovementPrototype_GroundContinuous_64
+  - first:
+      213: 942057853980188290
+    second: MovementPrototype_GroundContinuous_65
+  - first:
+      213: 8815993175113611169
+    second: MovementPrototype_GroundContinuous_66
+  - first:
+      213: -7613397908333182062
+    second: MovementPrototype_GroundContinuous_67
+  - first:
+      213: 1619334746786344646
+    second: MovementPrototype_GroundContinuous_68
+  - first:
+      213: 547427734531415894
+    second: MovementPrototype_GroundContinuous_69
+  - first:
+      213: 4590949919254790471
+    second: MovementPrototype_GroundContinuous_70
+  - first:
+      213: 3354786127825617538
+    second: MovementPrototype_GroundContinuous_71
+  - first:
+      213: -4470190770800375585
+    second: MovementPrototype_GroundContinuous_72
+  - first:
+      213: 9091240724336458397
+    second: MovementPrototype_GroundContinuous_73
+  - first:
+      213: 2735753256341223955
+    second: MovementPrototype_GroundContinuous_74
+  - first:
+      213: 8858189203716436304
+    second: MovementPrototype_GroundContinuous_75
+  - first:
+      213: -6331592397542959219
+    second: MovementPrototype_GroundContinuous_76
+  - first:
+      213: 1655278209370425860
+    second: MovementPrototype_GroundContinuous_77
+  - first:
+      213: 3323656596273888421
+    second: MovementPrototype_GroundContinuous_78
+  - first:
+      213: 1075248017701137558
+    second: MovementPrototype_GroundContinuous_79
+  - first:
+      213: -8287538336816519143
+    second: MovementPrototype_GroundContinuous_80
+  - first:
+      213: 3136978395729344346
+    second: MovementPrototype_GroundContinuous_81
+  - first:
+      213: -3905748061079538521
+    second: MovementPrototype_GroundContinuous_82
+  - first:
+      213: 7652567272361965340
+    second: MovementPrototype_GroundContinuous_83
+  - first:
+      213: 4336504866876560955
+    second: MovementPrototype_GroundContinuous_84
+  - first:
+      213: -2385412018615327802
+    second: MovementPrototype_GroundContinuous_85
+  - first:
+      213: 2745947992682087659
+    second: MovementPrototype_GroundContinuous_86
+  - first:
+      213: -3170516625873602092
+    second: MovementPrototype_GroundContinuous_87
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 424.21875
+  spriteBorder: {x: 0, y: 1, z: 0, w: 300}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 628
+        width: 112
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b994795d7d06bf4b0800000000000000
+      internalID: -5405620447610451557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_1
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 659
+        width: 122
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fde26f3de5da8940800000000000000
+      internalID: 5299283126502223347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_2
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 642
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18b55e76f85fd1710800000000000000
+      internalID: 1665757433469164417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_3
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 642
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3dd6d44991770e60800000000000000
+      internalID: 7928430572107914557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_4
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 653
+        width: 72
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd4a31c5530019f10800000000000000
+      internalID: 2274599515976869083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_5
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 632
+        width: 29
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f7a0f0ef8aefaac0800000000000000
+      internalID: -3841594053448652816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_6
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 641
+        width: 47
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6928b70f550b57c30800000000000000
+      internalID: 4356582097704157846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_7
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 659
+        width: 28
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d0833883929663a0800000000000000
+      internalID: -6672484635559886636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_8
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 632
+        width: 154
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd1ddca8704ee51e0800000000000000
+      internalID: -2207076046320315941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_9
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 659
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10afe9a1013ecb640800000000000000
+      internalID: 5097198536582167041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_10
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 642
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c828c8c517aaad080800000000000000
+      internalID: -9161823088071114100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_11
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 632
+        width: 112
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d5b57fc5e945660800000000000000
+      internalID: 7373692612036484469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_12
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 634
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7727bf20872094f60800000000000000
+      internalID: 8018943325979243127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_13
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 657
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f52cf3c5c68127160800000000000000
+      internalID: 7021701622707241567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_14
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 626
+        width: 32
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3164a7776ebc788d0800000000000000
+      internalID: -2844080448953760237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_15
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 655
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20778ddb280ecb6f0800000000000000
+      internalID: -667411792622225662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_16
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 661
+        width: 39
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5616101d02f5d7e0800000000000000
+      internalID: -1741219542990449058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_17
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 632
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a77b45ea01f682a60800000000000000
+      internalID: 7649486084523734906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_18
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 632
+        width: 44
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec263e6fd67f76af0800000000000000
+      internalID: -403081589960777010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_19
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 655
+        width: 58
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0e3ec64ec039b510800000000000000
+      internalID: 1565336007997275658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_20
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 616
+        width: 29
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a496183298df5580800000000000000
+      internalID: -8836105821359795032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_21
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 677
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 427c44e1b45a11e70800000000000000
+      internalID: 9084223665431955236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_22
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 628
+        width: 130
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3358254601d7fc90800000000000000
+      internalID: -7136005259684981953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_23
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 675
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24e05332c4c53c450800000000000000
+      internalID: 6107827001722474050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_24
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 644
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6e285b20041446e0800000000000000
+      internalID: -1854335155610046865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_25
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 640
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 903d3f2c8e8e0af10800000000000000
+      internalID: 2279077497850286857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_26
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 624
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1974a30f0884ec800800000000000000
+      internalID: 634524316129183633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_27
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 640
+        width: 78
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1740726d9c63d31f0800000000000000
+      internalID: -1063633696480361359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_28
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 632
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 084956be1a65d8f10800000000000000
+      internalID: 2273568640330994816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_29
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 651
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bd066e2d43fa4d60800000000000000
+      internalID: 7875374411227205048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_30
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 642
+        width: 19
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38053aa173327ab80800000000000000
+      internalID: -8383693461749804925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_31
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 632
+        width: 81
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1f594e7abcfca010800000000000000
+      internalID: 1201613078513934110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_32
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 632
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aededfc066665e70800000000000000
+      internalID: 9103576262766419624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_33
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 634
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 381d884c5efce4480800000000000000
+      internalID: -8912958026767871613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_34
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 649
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b3f761c34ff12f40800000000000000
+      internalID: 5702119269700465585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_35
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 659
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fedc9b1988498430800000000000000
+      internalID: 3785636715492597491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_36
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 655
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c49ca26bc754dea40800000000000000
+      internalID: 5399047930221611340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_37
+      rect:
+        serializedVersion: 2
+        x: 1229
+        y: 638
+        width: 71
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f65a62ab8f80c7080800000000000000
+      internalID: -9188459275374647953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_38
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 639
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55ddca6c7bdf76f70800000000000000
+      internalID: 9180585331172105557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_39
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 624
+        width: 26
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7e7e77dd547a4790800000000000000
+      internalID: -7545090279309672835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_40
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 632
+        width: 80
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c3ced7e7e67b5ee0800000000000000
+      internalID: -1271291731402374208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_41
+      rect:
+        serializedVersion: 2
+        x: 1345
+        y: 632
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ddf75cdb7745a4b0800000000000000
+      internalID: -5429855178421961257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_42
+      rect:
+        serializedVersion: 2
+        x: 1436
+        y: 626
+        width: 87
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d976efed11087830800000000000000
+      internalID: 4069003491419781590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_43
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 642
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c6e374dcbd0cfe80800000000000000
+      internalID: -8143618921523321152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_44
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 639
+        width: 58
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ddc756df20e2d0e0800000000000000
+      internalID: -2246486768040292910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_45
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 632
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7babe9df327fe0980800000000000000
+      internalID: -8570641306888521033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_46
+      rect:
+        serializedVersion: 2
+        x: 1547
+        y: 639
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d69fdebef147452e0800000000000000
+      internalID: -2137956242643093139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_47
+      rect:
+        serializedVersion: 2
+        x: 1601
+        y: 634
+        width: 51
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d9d1a6030226db90800000000000000
+      internalID: -7217543956423124519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_48
+      rect:
+        serializedVersion: 2
+        x: 1607
+        y: 628
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20c1d095e970be230800000000000000
+      internalID: 3669034698103659522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_49
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 675
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19bd91b88523a42c0800000000000000
+      internalID: -4446686326202705007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_50
+      rect:
+        serializedVersion: 2
+        x: 1655
+        y: 640
+        width: 66
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13f207fa38a4ee60800000000000000
+      internalID: 7990696610067837724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_51
+      rect:
+        serializedVersion: 2
+        x: 1697
+        y: 640
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b13e32a2ed067a650800000000000000
+      internalID: 6244065915678483227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_52
+      rect:
+        serializedVersion: 2
+        x: 1731
+        y: 632
+        width: 90
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88004c30549630750800000000000000
+      internalID: 6269970851366699144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_53
+      rect:
+        serializedVersion: 2
+        x: 1756
+        y: 610
+        width: 15
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdeaf35c022b66cc0800000000000000
+      internalID: -3718088588529783073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_54
+      rect:
+        serializedVersion: 2
+        x: 1844
+        y: 632
+        width: 90
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da508be8d181ab020800000000000000
+      internalID: 2358223870109418925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_55
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 651
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5de549ac95c9d2f0800000000000000
+      internalID: -947508969939276452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_56
+      rect:
+        serializedVersion: 2
+        x: 1937
+        y: 663
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c053aefdc6a2d330800000000000000
+      internalID: 3734230444714184898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_57
+      rect:
+        serializedVersion: 2
+        x: 1947
+        y: 632
+        width: 49
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e64b5f00d71ec2900800000000000000
+      internalID: 661151172319884398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_58
+      rect:
+        serializedVersion: 2
+        x: 1993
+        y: 634
+        width: 67
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07e5df8d39d5a4b90800000000000000
+      internalID: -7256884959972073872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_59
+      rect:
+        serializedVersion: 2
+        x: 2057
+        y: 658
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44f543c8392c5e230800000000000000
+      internalID: 3667551410531360580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_60
+      rect:
+        serializedVersion: 2
+        x: 2079
+        y: 630
+        width: 42
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13fff57949b6dfd30800000000000000
+      internalID: 4466844691360382769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_61
+      rect:
+        serializedVersion: 2
+        x: 2085
+        y: 642
+        width: 57
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfbefaf0bfdde7ac0800000000000000
+      internalID: -3855400160612848644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_62
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2172
+        height: 638
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4f8f63c7cdc5f500800000000000000
+      internalID: 429475597344804687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_63
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 628
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08be9a662ac8aa0e0800000000000000
+      internalID: -2257837634037879936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_64
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 626
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dde2dcbbd950de10800000000000000
+      internalID: 2220373416594304471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_65
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 626
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e1b5080acd21d00800000000000000
+      internalID: 942057853980188290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_66
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 630
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a73ae86513b85a70800000000000000
+      internalID: 8815993175113611169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_67
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 624
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 293491c90f6c75690800000000000000
+      internalID: -7613397908333182062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_68
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 628
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cea5a26f58097610800000000000000
+      internalID: 1619334746786344646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_69
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 612
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65f11f8cf9ad89700800000000000000
+      internalID: 547427734531415894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_70
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 624
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7414acea0a456bf30800000000000000
+      internalID: 4590949919254790471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_71
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 626
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 282447675389e8e20800000000000000
+      internalID: 3354786127825617538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_72
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 616
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd8c6349d21b6f1c0800000000000000
+      internalID: -4470190770800375585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_73
+      rect:
+        serializedVersion: 2
+        x: 1709
+        y: 624
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9ab3a575439a2e70800000000000000
+      internalID: 9091240724336458397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_74
+      rect:
+        serializedVersion: 2
+        x: 2065
+        y: 628
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31a365d871957f520800000000000000
+      internalID: 2735753256341223955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_75
+      rect:
+        serializedVersion: 2
+        x: 2087
+        y: 624
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 051f7b8e52c9eea70800000000000000
+      internalID: 8858189203716436304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_76
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 620
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8753e9b24aa128a0800000000000000
+      internalID: -6331592397542959219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_77
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 602
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40a08f9e2cab8f610800000000000000
+      internalID: 1655278209370425860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_78
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 612
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5acf9489010002e20800000000000000
+      internalID: 3323656596273888421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_79
+      rect:
+        serializedVersion: 2
+        x: 1681
+        y: 610
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69ce48c006c0cee00800000000000000
+      internalID: 1075248017701137558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_80
+      rect:
+        serializedVersion: 2
+        x: 1689
+        y: 619
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 918ae9bbacfbcfc80800000000000000
+      internalID: -8287538336816519143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_81
+      rect:
+        serializedVersion: 2
+        x: 1697
+        y: 612
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a57b5810b39c88b20800000000000000
+      internalID: 3136978395729344346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_82
+      rect:
+        serializedVersion: 2
+        x: 2118
+        y: 620
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a4fe2df4defbc9c0800000000000000
+      internalID: -3905748061079538521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_83
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 597
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c173ae0a361633a60800000000000000
+      internalID: 7652567272361965340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_84
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 594
+        width: 11
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b361eec533c5e2c30800000000000000
+      internalID: 4336504866876560955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_85
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 604
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c36c73586055eed0800000000000000
+      internalID: -2385412018615327802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_86
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 610
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be4438396219b1620800000000000000
+      internalID: 2745947992682087659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MovementPrototype_GroundContinuous_87
+      rect:
+        serializedVersion: 2
+        x: 1748
+        y: 612
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d975584def0004d0800000000000000
+      internalID: -3170516625873602092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      MovementPrototype_GroundContinuous_0: -5405620447610451557
+      MovementPrototype_GroundContinuous_1: 5299283126502223347
+      MovementPrototype_GroundContinuous_10: -9161823088071114100
+      MovementPrototype_GroundContinuous_11: 7373692612036484469
+      MovementPrototype_GroundContinuous_12: 8018943325979243127
+      MovementPrototype_GroundContinuous_13: 7021701622707241567
+      MovementPrototype_GroundContinuous_14: -2844080448953760237
+      MovementPrototype_GroundContinuous_15: -667411792622225662
+      MovementPrototype_GroundContinuous_16: -1741219542990449058
+      MovementPrototype_GroundContinuous_17: 7649486084523734906
+      MovementPrototype_GroundContinuous_18: -403081589960777010
+      MovementPrototype_GroundContinuous_19: 1565336007997275658
+      MovementPrototype_GroundContinuous_2: 1665757433469164417
+      MovementPrototype_GroundContinuous_20: -8836105821359795032
+      MovementPrototype_GroundContinuous_21: 9084223665431955236
+      MovementPrototype_GroundContinuous_22: -7136005259684981953
+      MovementPrototype_GroundContinuous_23: 6107827001722474050
+      MovementPrototype_GroundContinuous_24: -1854335155610046865
+      MovementPrototype_GroundContinuous_25: 2279077497850286857
+      MovementPrototype_GroundContinuous_26: 634524316129183633
+      MovementPrototype_GroundContinuous_27: -1063633696480361359
+      MovementPrototype_GroundContinuous_28: 2273568640330994816
+      MovementPrototype_GroundContinuous_29: 7875374411227205048
+      MovementPrototype_GroundContinuous_3: 7928430572107914557
+      MovementPrototype_GroundContinuous_30: -8383693461749804925
+      MovementPrototype_GroundContinuous_31: 1201613078513934110
+      MovementPrototype_GroundContinuous_32: 9103576262766419624
+      MovementPrototype_GroundContinuous_33: -8912958026767871613
+      MovementPrototype_GroundContinuous_34: 5702119269700465585
+      MovementPrototype_GroundContinuous_35: 3785636715492597491
+      MovementPrototype_GroundContinuous_36: 5399047930221611340
+      MovementPrototype_GroundContinuous_37: -9188459275374647953
+      MovementPrototype_GroundContinuous_38: 9180585331172105557
+      MovementPrototype_GroundContinuous_39: -7545090279309672835
+      MovementPrototype_GroundContinuous_4: 2274599515976869083
+      MovementPrototype_GroundContinuous_40: -1271291731402374208
+      MovementPrototype_GroundContinuous_41: -5429855178421961257
+      MovementPrototype_GroundContinuous_42: 4069003491419781590
+      MovementPrototype_GroundContinuous_43: -8143618921523321152
+      MovementPrototype_GroundContinuous_44: -2246486768040292910
+      MovementPrototype_GroundContinuous_45: -8570641306888521033
+      MovementPrototype_GroundContinuous_46: -2137956242643093139
+      MovementPrototype_GroundContinuous_47: -7217543956423124519
+      MovementPrototype_GroundContinuous_48: 3669034698103659522
+      MovementPrototype_GroundContinuous_49: -4446686326202705007
+      MovementPrototype_GroundContinuous_5: -3841594053448652816
+      MovementPrototype_GroundContinuous_50: 7990696610067837724
+      MovementPrototype_GroundContinuous_51: 6244065915678483227
+      MovementPrototype_GroundContinuous_52: 6269970851366699144
+      MovementPrototype_GroundContinuous_53: -3718088588529783073
+      MovementPrototype_GroundContinuous_54: 2358223870109418925
+      MovementPrototype_GroundContinuous_55: -947508969939276452
+      MovementPrototype_GroundContinuous_56: 3734230444714184898
+      MovementPrototype_GroundContinuous_57: 661151172319884398
+      MovementPrototype_GroundContinuous_58: -7256884959972073872
+      MovementPrototype_GroundContinuous_59: 3667551410531360580
+      MovementPrototype_GroundContinuous_6: 4356582097704157846
+      MovementPrototype_GroundContinuous_60: 4466844691360382769
+      MovementPrototype_GroundContinuous_61: -3855400160612848644
+      MovementPrototype_GroundContinuous_62: 429475597344804687
+      MovementPrototype_GroundContinuous_63: -2257837634037879936
+      MovementPrototype_GroundContinuous_64: 2220373416594304471
+      MovementPrototype_GroundContinuous_65: 942057853980188290
+      MovementPrototype_GroundContinuous_66: 8815993175113611169
+      MovementPrototype_GroundContinuous_67: -7613397908333182062
+      MovementPrototype_GroundContinuous_68: 1619334746786344646
+      MovementPrototype_GroundContinuous_69: 547427734531415894
+      MovementPrototype_GroundContinuous_7: -6672484635559886636
+      MovementPrototype_GroundContinuous_70: 4590949919254790471
+      MovementPrototype_GroundContinuous_71: 3354786127825617538
+      MovementPrototype_GroundContinuous_72: -4470190770800375585
+      MovementPrototype_GroundContinuous_73: 9091240724336458397
+      MovementPrototype_GroundContinuous_74: 2735753256341223955
+      MovementPrototype_GroundContinuous_75: 8858189203716436304
+      MovementPrototype_GroundContinuous_76: -6331592397542959219
+      MovementPrototype_GroundContinuous_77: 1655278209370425860
+      MovementPrototype_GroundContinuous_78: 3323656596273888421
+      MovementPrototype_GroundContinuous_79: 1075248017701137558
+      MovementPrototype_GroundContinuous_8: -2207076046320315941
+      MovementPrototype_GroundContinuous_80: -8287538336816519143
+      MovementPrototype_GroundContinuous_81: 3136978395729344346
+      MovementPrototype_GroundContinuous_82: -3905748061079538521
+      MovementPrototype_GroundContinuous_83: 7652567272361965340
+      MovementPrototype_GroundContinuous_84: 4336504866876560955
+      MovementPrototype_GroundContinuous_85: -2385412018615327802
+      MovementPrototype_GroundContinuous_86: 2745947992682087659
+      MovementPrototype_GroundContinuous_87: -3170516625873602092
+      MovementPrototype_GroundContinuous_9: 5097198536582167041
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

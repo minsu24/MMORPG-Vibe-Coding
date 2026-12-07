@@ -39,7 +39,7 @@ public sealed class GiantRockProjectile : MonoBehaviour
         }
         // The supplied sheet points left; rotate it onto the actual flight direction.
         go.transform.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg - 180f);
-        rock.flightAudio = GiantAudioCue.Play(go, "Audio/GiantRockFlightLoop", .22f, true);
+        rock.flightAudio = GiantAudioCue.Play(go, "Audio/GiantRockFlightLoop", .12f, true);
         return rock;
     }
 
@@ -91,7 +91,7 @@ public sealed class GiantRockProjectile : MonoBehaviour
         if (flightAudio != null) flightAudio.Stop();
         if (collided)
         {
-            GiantAudioCue.Play(gameObject, "Audio/GiantRockImpact", .38f);
+            GiantAudioCue.Play(gameObject, "Audio/GiantRockImpact", .22f);
             GiantRockBreakEffect.Play(transform.position, breakFrames, visual, VisualWidth, velocity.x < 0f);
         }
         Destroy(gameObject);

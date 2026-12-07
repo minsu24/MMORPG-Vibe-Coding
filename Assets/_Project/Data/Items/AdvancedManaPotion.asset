@@ -29,6 +29,7 @@ MonoBehaviour:
   specialAbility: 0
   specialAbilityValue: 0
   consumableEffect: 2
+  monkQuestRewardReplacement: {fileID: 11400000, guid: 54cef61d75c74d65ad155e6a782e0cf0, type: 2}
   useAmount: 0.3
   restoreFractionOfMaximum: 1
   maximumStack: 99

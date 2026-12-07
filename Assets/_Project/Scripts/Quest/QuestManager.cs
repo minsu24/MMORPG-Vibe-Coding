@@ -18,6 +18,7 @@ namespace EasternFantasy.Quest
     {
         [SerializeField] private QuestDefinition definition;
         [SerializeField] private int currentAmount;
+        [SerializeField] private int collectionDropAttempts;
         [SerializeField] private QuestStatus status;
         public QuestProgress(QuestDefinition definition)
         {
@@ -28,6 +29,7 @@ namespace EasternFantasy.Quest
         public QuestDefinition Definition => definition;
         public int CurrentAmount { get => currentAmount; internal set => currentAmount = value; }
         public int CollectedAmount { get; internal set; }
+        internal int CollectionDropAttempts { get => collectionDropAttempts; set => collectionDropAttempts = value; }
         public QuestStatus Status { get => status; internal set => status = value; }
     }
 
@@ -167,6 +169,21 @@ namespace EasternFantasy.Quest
             return true;
         }
 
+        internal bool RecordCollectionDropAttempt(QuestDefinition definition, int limit)
+        {
+            QuestProgress progress = FindProgress(definition);
+            if (limit <= 0 || progress == null || progress.Status != QuestStatus.Active || definition.RequiredItem == null
+                || progress.CollectedAmount >= definition.RequiredItemAmount)
+                return false;
+
+            if (progress.CollectionDropAttempts < limit)
+            {
+                progress.CollectionDropAttempts++;
+                QuestsChanged?.Invoke();
+            }
+            return progress.CollectionDropAttempts >= limit;
+        }
+
         public bool CompleteQuest(QuestDefinition definition)
         {
             BindCollectionInventory();
@@ -176,16 +193,12 @@ namespace EasternFantasy.Quest
                 return false;
 
             progress.Status = QuestStatus.Completed;
-            var rewards = new Dictionary<ItemDefinition, int>();
-            foreach (var reward in definition.RewardItems)
-            {
-                if (reward == null || reward.Item == null || reward.Quantity <= 0) continue;
-                rewards.TryGetValue(reward.Item, out int amount);
-                rewards[reward.Item] = amount + reward.Quantity;
-            }
+            var inventory = FindFirstObjectByType<PlayerInventory>();
+            var characterClass = inventory != null ? inventory.CurrentClass
+                : EasternFantasy.CharacterSelection.CharacterSelectionState.SelectedClass;
+            var rewards = definition.GetItemRewards(characterClass);
             if (rewards.Count > 0 || definition.RequiredItem != null)
             {
-                var inventory = FindFirstObjectByType<PlayerInventory>();
                 if (inventory == null || !inventory.TryExchangeMaterialForItems(definition.RequiredItem,
                     definition.RequiredItem != null ? definition.RequiredItemAmount : 0, rewards))
                 {

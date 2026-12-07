@@ -11,7 +11,7 @@ namespace EasternFantasy.UI
         [SerializeField] private TMP_Text destination;
         [SerializeField] private RectTransform respawnButton;
 
-        public void Configure(bool isFirstDeath, bool isTutorialScene)
+        public void Configure(bool isFirstDeath, string destinationDescription)
         {
             if (title != null)
                 title.text = "가사상태";
@@ -22,9 +22,7 @@ namespace EasternFantasy.UI
             if (destination != null)
             {
                 destination.rectTransform.anchoredPosition = new Vector2(0f, isFirstDeath ? -225f : -150f);
-                destination.text = isTutorialScene
-                    ? "이 수련장에서는 시작 지점에서 부활합니다."
-                    : "부활 버튼을 누르면 가까운 마을에서 부활합니다.";
+                destination.text = destinationDescription;
             }
         }
     }

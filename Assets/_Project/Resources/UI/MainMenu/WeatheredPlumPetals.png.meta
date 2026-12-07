@@ -1,0 +1,5070 @@
+fileFormatVersion: 2
+guid: f368e8e180b5e0a43af39a4ca820659f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1913711491964174709
+    second: WeatheredPlumPetals_0
+  - first:
+      213: -3722528520725241797
+    second: WeatheredPlumPetals_1
+  - first:
+      213: 1870198563961403919
+    second: WeatheredPlumPetals_2
+  - first:
+      213: 5921751466247715611
+    second: WeatheredPlumPetals_3
+  - first:
+      213: 4758457368447054798
+    second: WeatheredPlumPetals_4
+  - first:
+      213: 4325306041588058352
+    second: WeatheredPlumPetals_5
+  - first:
+      213: 4333013443173559943
+    second: WeatheredPlumPetals_6
+  - first:
+      213: -838244532506071652
+    second: WeatheredPlumPetals_7
+  - first:
+      213: 5390443264060938808
+    second: WeatheredPlumPetals_8
+  - first:
+      213: 1839868542835793336
+    second: WeatheredPlumPetals_9
+  - first:
+      213: -2024552024112903380
+    second: WeatheredPlumPetals_10
+  - first:
+      213: 625120357548185178
+    second: WeatheredPlumPetals_11
+  - first:
+      213: -992639011679272270
+    second: WeatheredPlumPetals_12
+  - first:
+      213: -1493384120623077468
+    second: WeatheredPlumPetals_13
+  - first:
+      213: -807036016758768347
+    second: WeatheredPlumPetals_14
+  - first:
+      213: 7942888336210216455
+    second: WeatheredPlumPetals_15
+  - first:
+      213: 2926652981409987954
+    second: WeatheredPlumPetals_16
+  - first:
+      213: 3835500410466639764
+    second: WeatheredPlumPetals_17
+  - first:
+      213: -8599146514973978451
+    second: WeatheredPlumPetals_18
+  - first:
+      213: -1219051690641027364
+    second: WeatheredPlumPetals_19
+  - first:
+      213: 7638406402934123303
+    second: WeatheredPlumPetals_20
+  - first:
+      213: -6748074485255848266
+    second: WeatheredPlumPetals_21
+  - first:
+      213: -4624733634355108935
+    second: WeatheredPlumPetals_22
+  - first:
+      213: 4120565363497812805
+    second: WeatheredPlumPetals_23
+  - first:
+      213: -8151143977021523075
+    second: WeatheredPlumPetals_24
+  - first:
+      213: 6939708219838084631
+    second: WeatheredPlumPetals_25
+  - first:
+      213: -4775717284305609986
+    second: WeatheredPlumPetals_26
+  - first:
+      213: 3191485788834426654
+    second: WeatheredPlumPetals_27
+  - first:
+      213: -2963072020225561504
+    second: WeatheredPlumPetals_28
+  - first:
+      213: 5056818834647403583
+    second: WeatheredPlumPetals_29
+  - first:
+      213: -1857071523226012652
+    second: WeatheredPlumPetals_30
+  - first:
+      213: 6346064500957275690
+    second: WeatheredPlumPetals_31
+  - first:
+      213: 5338210000038876893
+    second: WeatheredPlumPetals_32
+  - first:
+      213: 5318722910346770680
+    second: WeatheredPlumPetals_33
+  - first:
+      213: 4465496452943711737
+    second: WeatheredPlumPetals_34
+  - first:
+      213: 4878709647019773925
+    second: WeatheredPlumPetals_35
+  - first:
+      213: 6351491574638412536
+    second: WeatheredPlumPetals_36
+  - first:
+      213: -921893984465638375
+    second: WeatheredPlumPetals_37
+  - first:
+      213: -2563200535855815076
+    second: WeatheredPlumPetals_38
+  - first:
+      213: -8484464909788114683
+    second: WeatheredPlumPetals_39
+  - first:
+      213: -5947323721501055691
+    second: WeatheredPlumPetals_40
+  - first:
+      213: 2102944970163489777
+    second: WeatheredPlumPetals_41
+  - first:
+      213: -3411965377647154587
+    second: WeatheredPlumPetals_42
+  - first:
+      213: -9024099470953978283
+    second: WeatheredPlumPetals_43
+  - first:
+      213: -8224740449514736781
+    second: WeatheredPlumPetals_44
+  - first:
+      213: 2167853451530599535
+    second: WeatheredPlumPetals_45
+  - first:
+      213: 6808052464130163941
+    second: WeatheredPlumPetals_46
+  - first:
+      213: 8111262133244326612
+    second: WeatheredPlumPetals_47
+  - first:
+      213: 5352997249759450464
+    second: WeatheredPlumPetals_48
+  - first:
+      213: -5074573474059079743
+    second: WeatheredPlumPetals_49
+  - first:
+      213: 494905020407378241
+    second: WeatheredPlumPetals_50
+  - first:
+      213: 7295387073217497864
+    second: WeatheredPlumPetals_51
+  - first:
+      213: 9152131430774418465
+    second: WeatheredPlumPetals_52
+  - first:
+      213: -2808345948646462661
+    second: WeatheredPlumPetals_53
+  - first:
+      213: -318332228321189314
+    second: WeatheredPlumPetals_54
+  - first:
+      213: -4786202077939526033
+    second: WeatheredPlumPetals_55
+  - first:
+      213: 4729487280254763897
+    second: WeatheredPlumPetals_56
+  - first:
+      213: 2132052617617900261
+    second: WeatheredPlumPetals_57
+  - first:
+      213: -7538899058961167235
+    second: WeatheredPlumPetals_58
+  - first:
+      213: 9137618575508868701
+    second: WeatheredPlumPetals_59
+  - first:
+      213: 6437779275609427984
+    second: WeatheredPlumPetals_60
+  - first:
+      213: -1867130319725480754
+    second: WeatheredPlumPetals_61
+  - first:
+      213: 2577260816924868937
+    second: WeatheredPlumPetals_62
+  - first:
+      213: 4446614782163896379
+    second: WeatheredPlumPetals_63
+  - first:
+      213: 7003035412422112360
+    second: WeatheredPlumPetals_64
+  - first:
+      213: -7811346988931900534
+    second: WeatheredPlumPetals_65
+  - first:
+      213: 5479115955245682820
+    second: WeatheredPlumPetals_66
+  - first:
+      213: -2396619096308930944
+    second: WeatheredPlumPetals_67
+  - first:
+      213: -3702049972848384663
+    second: WeatheredPlumPetals_68
+  - first:
+      213: -631616763080590775
+    second: WeatheredPlumPetals_69
+  - first:
+      213: 3890514881795502091
+    second: WeatheredPlumPetals_70
+  - first:
+      213: 2587323395685100759
+    second: WeatheredPlumPetals_71
+  - first:
+      213: 2705604023450582808
+    second: WeatheredPlumPetals_72
+  - first:
+      213: 8148354968307181670
+    second: WeatheredPlumPetals_73
+  - first:
+      213: -5977940876452627472
+    second: WeatheredPlumPetals_74
+  - first:
+      213: 8239244104526243477
+    second: WeatheredPlumPetals_75
+  - first:
+      213: 899359179643215123
+    second: WeatheredPlumPetals_76
+  - first:
+      213: -2165783626639479659
+    second: WeatheredPlumPetals_77
+  - first:
+      213: 3193922281134579318
+    second: WeatheredPlumPetals_78
+  - first:
+      213: -1850231290679476518
+    second: WeatheredPlumPetals_79
+  - first:
+      213: -6588064149721690027
+    second: WeatheredPlumPetals_80
+  - first:
+      213: -5636269059095264779
+    second: WeatheredPlumPetals_81
+  - first:
+      213: -7224488944305826227
+    second: WeatheredPlumPetals_82
+  - first:
+      213: -2151590487431101122
+    second: WeatheredPlumPetals_83
+  - first:
+      213: -6153077852697537567
+    second: WeatheredPlumPetals_84
+  - first:
+      213: -6193421714764452862
+    second: WeatheredPlumPetals_85
+  - first:
+      213: 3893875155577351545
+    second: WeatheredPlumPetals_86
+  - first:
+      213: 4666038039654236214
+    second: WeatheredPlumPetals_87
+  - first:
+      213: -4023419664552723881
+    second: WeatheredPlumPetals_88
+  - first:
+      213: -8414637382909176778
+    second: WeatheredPlumPetals_89
+  - first:
+      213: 8866951976585791855
+    second: WeatheredPlumPetals_90
+  - first:
+      213: 899868452985035012
+    second: WeatheredPlumPetals_91
+  - first:
+      213: -310902917773155539
+    second: WeatheredPlumPetals_92
+  - first:
+      213: -3359728125916054905
+    second: WeatheredPlumPetals_93
+  - first:
+      213: -3877058805821050485
+    second: WeatheredPlumPetals_94
+  - first:
+      213: -1002706689844329315
+    second: WeatheredPlumPetals_95
+  - first:
+      213: 4315032942685821727
+    second: WeatheredPlumPetals_96
+  - first:
+      213: -8932421344948081136
+    second: WeatheredPlumPetals_97
+  - first:
+      213: -5738414565080963170
+    second: WeatheredPlumPetals_98
+  - first:
+      213: 4889276857394079305
+    second: WeatheredPlumPetals_99
+  - first:
+      213: 4332617173167421543
+    second: WeatheredPlumPetals_100
+  - first:
+      213: 591037660979482845
+    second: WeatheredPlumPetals_101
+  - first:
+      213: -725661289681791378
+    second: WeatheredPlumPetals_102
+  - first:
+      213: 2335252345131475641
+    second: WeatheredPlumPetals_103
+  - first:
+      213: -2105532098923984444
+    second: WeatheredPlumPetals_104
+  - first:
+      213: -6314731576392877134
+    second: WeatheredPlumPetals_105
+  - first:
+      213: -5440828787261676577
+    second: WeatheredPlumPetals_106
+  - first:
+      213: -532512711200717080
+    second: WeatheredPlumPetals_107
+  - first:
+      213: 5233946440249536299
+    second: WeatheredPlumPetals_108
+  - first:
+      213: 3065799191583881808
+    second: WeatheredPlumPetals_109
+  - first:
+      213: 2984155498282790567
+    second: WeatheredPlumPetals_110
+  - first:
+      213: 6905974627057693693
+    second: WeatheredPlumPetals_111
+  - first:
+      213: 6014696088816585231
+    second: WeatheredPlumPetals_112
+  - first:
+      213: 4715487826623356247
+    second: WeatheredPlumPetals_113
+  - first:
+      213: -2067094664634349341
+    second: WeatheredPlumPetals_114
+  - first:
+      213: -3346734333106043474
+    second: WeatheredPlumPetals_115
+  - first:
+      213: -6260931046915485000
+    second: WeatheredPlumPetals_116
+  - first:
+      213: 8592189883069791898
+    second: WeatheredPlumPetals_117
+  - first:
+      213: 6753827826506990311
+    second: WeatheredPlumPetals_118
+  - first:
+      213: -7226037094133387322
+    second: WeatheredPlumPetals_119
+  - first:
+      213: -8889687969830781823
+    second: WeatheredPlumPetals_120
+  - first:
+      213: -8035925365792765520
+    second: WeatheredPlumPetals_121
+  - first:
+      213: 1860640202549067849
+    second: WeatheredPlumPetals_122
+  - first:
+      213: 6792831053743204892
+    second: WeatheredPlumPetals_123
+  - first:
+      213: -4284309420000045787
+    second: WeatheredPlumPetals_124
+  - first:
+      213: -2125402027721851458
+    second: WeatheredPlumPetals_125
+  - first:
+      213: -6362672092314553660
+    second: WeatheredPlumPetals_126
+  - first:
+      213: -2288798630054635874
+    second: WeatheredPlumPetals_127
+  - first:
+      213: -597905648577980401
+    second: WeatheredPlumPetals_128
+  - first:
+      213: 8461043215835226447
+    second: WeatheredPlumPetals_129
+  - first:
+      213: -7229222290866636221
+    second: WeatheredPlumPetals_130
+  - first:
+      213: 4710118948251803380
+    second: WeatheredPlumPetals_131
+  - first:
+      213: -7229045973291053799
+    second: WeatheredPlumPetals_132
+  - first:
+      213: -4840889562722316678
+    second: WeatheredPlumPetals_133
+  - first:
+      213: -6261038192557569746
+    second: WeatheredPlumPetals_134
+  - first:
+      213: -3900108027432451298
+    second: WeatheredPlumPetals_135
+  - first:
+      213: 3344530202883481614
+    second: WeatheredPlumPetals_136
+  - first:
+      213: 2035381102871348880
+    second: WeatheredPlumPetals_137
+  - first:
+      213: -5181524608058223528
+    second: WeatheredPlumPetals_138
+  - first:
+      213: 3887603584961274204
+    second: WeatheredPlumPetals_139
+  - first:
+      213: 923139383988934383
+    second: WeatheredPlumPetals_140
+  - first:
+      213: -8284332930614097658
+    second: WeatheredPlumPetals_141
+  - first:
+      213: -4265037591203876051
+    second: WeatheredPlumPetals_142
+  - first:
+      213: -3389947181802898656
+    second: WeatheredPlumPetals_143
+  - first:
+      213: -596477922148292484
+    second: WeatheredPlumPetals_144
+  - first:
+      213: -3757634321833351733
+    second: WeatheredPlumPetals_145
+  - first:
+      213: -2226477265766126001
+    second: WeatheredPlumPetals_146
+  - first:
+      213: 5665083802270264269
+    second: WeatheredPlumPetals_147
+  - first:
+      213: -9098937088996343711
+    second: WeatheredPlumPetals_148
+  - first:
+      213: 6506874965445796567
+    second: WeatheredPlumPetals_149
+  - first:
+      213: -770449492562767553
+    second: WeatheredPlumPetals_150
+  - first:
+      213: 104834595384212309
+    second: WeatheredPlumPetals_151
+  - first:
+      213: -361830159708458940
+    second: WeatheredPlumPetals_152
+  - first:
+      213: -527734639746939383
+    second: WeatheredPlumPetals_153
+  - first:
+      213: 8408591200674839828
+    second: WeatheredPlumPetals_154
+  - first:
+      213: -7525548267380079271
+    second: WeatheredPlumPetals_155
+  - first:
+      213: 6428817050399511679
+    second: WeatheredPlumPetals_156
+  - first:
+      213: 6958173810716177923
+    second: WeatheredPlumPetals_157
+  - first:
+      213: 902639053110393400
+    second: WeatheredPlumPetals_158
+  - first:
+      213: 6605430443600696012
+    second: WeatheredPlumPetals_159
+  - first:
+      213: 7212443675541587633
+    second: WeatheredPlumPetals_160
+  - first:
+      213: 3491885423021558320
+    second: WeatheredPlumPetals_161
+  - first:
+      213: 2354554869453866817
+    second: WeatheredPlumPetals_162
+  - first:
+      213: 7145857303487739281
+    second: WeatheredPlumPetals_163
+  - first:
+      213: -4347241279166794807
+    second: WeatheredPlumPetals_164
+  - first:
+      213: 7898322599610490689
+    second: WeatheredPlumPetals_165
+  - first:
+      213: 6262324745228980287
+    second: WeatheredPlumPetals_166
+  - first:
+      213: -6494882976903412134
+    second: WeatheredPlumPetals_167
+  - first:
+      213: -437426547450860906
+    second: WeatheredPlumPetals_168
+  - first:
+      213: 7347587099185473967
+    second: WeatheredPlumPetals_169
+  - first:
+      213: -1075925755145272738
+    second: WeatheredPlumPetals_170
+  - first:
+      213: 4601328638629820785
+    second: WeatheredPlumPetals_171
+  - first:
+      213: -2465093898308583684
+    second: WeatheredPlumPetals_172
+  - first:
+      213: -3677043916525393021
+    second: WeatheredPlumPetals_173
+  - first:
+      213: 5004749814231590237
+    second: WeatheredPlumPetals_174
+  - first:
+      213: -3930538205099895757
+    second: WeatheredPlumPetals_175
+  - first:
+      213: 6591947534267975162
+    second: WeatheredPlumPetals_176
+  - first:
+      213: 4222986722067475388
+    second: WeatheredPlumPetals_177
+  - first:
+      213: -6794745519992156948
+    second: WeatheredPlumPetals_178
+  - first:
+      213: -6274567841909979287
+    second: WeatheredPlumPetals_179
+  - first:
+      213: -8554327941030305156
+    second: WeatheredPlumPetals_180
+  - first:
+      213: 2881797250571430337
+    second: WeatheredPlumPetals_181
+  - first:
+      213: -2588374904211643251
+    second: WeatheredPlumPetals_182
+  - first:
+      213: 1743917491863497907
+    second: WeatheredPlumPetals_183
+  - first:
+      213: -8682542483338340701
+    second: WeatheredPlumPetals_184
+  - first:
+      213: 6214068098878898814
+    second: WeatheredPlumPetals_185
+  - first:
+      213: -6722947239120939595
+    second: WeatheredPlumPetals_186
+  - first:
+      213: 5687605662837774897
+    second: WeatheredPlumPetals_187
+  - first:
+      213: -1269218429829254801
+    second: WeatheredPlumPetals_188
+  - first:
+      213: 1798552795899648394
+    second: WeatheredPlumPetals_189
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 578
+        width: 614
+        height: 672
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5718b11767ede8a10800000000000000
+      internalID: 1913711491964174709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_1
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 1226
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3069ef780ce65cc0800000000000000
+      internalID: -3722528520725241797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_2
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 1243
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0a7d586fa744f910800000000000000
+      internalID: 1870198563961403919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_3
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 1207
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1bf7d175994e2250800000000000000
+      internalID: 5921751466247715611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_4
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 1207
+        width: 33
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec37025e3cf690240800000000000000
+      internalID: 4758457368447054798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_5
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 1231
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f805b9ade2960c30800000000000000
+      internalID: 4325306041588058352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_6
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 1190
+        width: 67
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78e2a5fe4c4f12c30800000000000000
+      internalID: 4333013443173559943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_7
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 1197
+        width: 29
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9def05f905fd54f0800000000000000
+      internalID: -838244532506071652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_8
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 1221
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83adf30c693beca40800000000000000
+      internalID: 5390443264060938808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_9
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 1187
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bd942111b6888910800000000000000
+      internalID: 1839868542835793336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_10
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 1201
+        width: 27
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2bc37d19a857e3e0800000000000000
+      internalID: -2024552024112903380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_11
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 1197
+        width: 37
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a56568537afdca800800000000000000
+      internalID: 625120357548185178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_12
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 1193
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b289aef3107932f0800000000000000
+      internalID: -992639011679272270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_13
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 1207
+        width: 29
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a76d09fd0f664be0800000000000000
+      internalID: -1493384120623077468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_14
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 1197
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52db524c405dcc4f0800000000000000
+      internalID: -807036016758768347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_15
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 1209
+        width: 27
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 706476acbdeca3e60800000000000000
+      internalID: 7942888336210216455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_16
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 1173
+        width: 58
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27db7c9616f8d9820800000000000000
+      internalID: 2926652981409987954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_17
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 1195
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49f9abd4d4f6a3530800000000000000
+      internalID: 3835500410466639764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_18
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 1180
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da0107b0ec1b9a880800000000000000
+      internalID: -8599146514973978451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_19
+      rect:
+        serializedVersion: 2
+        x: 735
+        y: 1164
+        width: 52
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cde808832fe051fe0800000000000000
+      internalID: -1219051690641027364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_20
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 1189
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b25f84722110a60800000000000000
+      internalID: 7638406402934123303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_21
+      rect:
+        serializedVersion: 2
+        x: 1113
+        y: 1187
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6beb27c22060a52a0800000000000000
+      internalID: -6748074485255848266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_22
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 1169
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b3667f2345a1dfb0800000000000000
+      internalID: -4624733634355108935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_23
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 477
+        width: 668
+        height: 711
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 543c01dcd503f2930800000000000000
+      internalID: 4120565363497812805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_24
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 1160
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7b31905db151ee80800000000000000
+      internalID: -8151143977021523075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_25
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 1179
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 716be489bdbce4060800000000000000
+      internalID: 6939708219838084631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1141
+        width: 55
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efa5549ce6e39bdb0800000000000000
+      internalID: -4775717284305609986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_27
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 1169
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1fee2d6a6f6a4c20800000000000000
+      internalID: 3191485788834426654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_28
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 1123
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06c6e8652bd01e6d0800000000000000
+      internalID: -2963072020225561504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_29
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1059
+        width: 51
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3cc9ac10fd6d2640800000000000000
+      internalID: 5056818834647403583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_30
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 1088
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 414be9fe94b5a36e0800000000000000
+      internalID: -1857071523226012652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_31
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 994
+        width: 57
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a26664d6a00c11850800000000000000
+      internalID: 6346064500957275690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 59
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd651c446b1251a40800000000000000
+      internalID: 5338210000038876893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_33
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 1059
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f873f1ae46efc940800000000000000
+      internalID: 5318722910346770680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_34
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 1025
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fd0a7f5d51a8fd30800000000000000
+      internalID: 4465496452943711737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_35
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 907
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef82e05398a4b340800000000000000
+      internalID: 4878709647019773925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_36
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 778
+        width: 100
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f2853c7fe7052850800000000000000
+      internalID: 6351491574638412536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_37
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 933
+        width: 11
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91c2b573e46c433f0800000000000000
+      internalID: -921893984465638375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_38
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 949
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c56293c61bead6cd0800000000000000
+      internalID: -2563200535855815076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_39
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 926
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50110defd10214a80800000000000000
+      internalID: -8484464909788114683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 871
+        width: 5
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 535eca7e59cd67da0800000000000000
+      internalID: -5947323721501055691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 835
+        width: 51
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fb0ac8fe492f2d10800000000000000
+      internalID: 2102944970163489777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_42
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 875
+        width: 29
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56ae86ff09346a0d0800000000000000
+      internalID: -3411965377647154587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_43
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 816
+        width: 35
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5566ff7c755f3c280800000000000000
+      internalID: -9024099470953978283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_44
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 849
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37333e0432adbdd80800000000000000
+      internalID: -8224740449514736781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_45
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 822
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6cf5977a33c51e10800000000000000
+      internalID: 2167853451530599535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_46
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 797
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e483b045af0b7e50800000000000000
+      internalID: 6808052464130163941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_47
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 795
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d2fa145fedf09070800000000000000
+      internalID: 8111262133244326612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_48
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 775
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0651e8323aaa94a40800000000000000
+      internalID: 5352997249759450464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_49
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 696
+        width: 44
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cfa614cf4e7399b0800000000000000
+      internalID: -5074573474059079743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_50
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 676
+        width: 85
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14170f27e714ed600800000000000000
+      internalID: 494905020407378241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_51
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 708
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80b0b16f3eb6e3560800000000000000
+      internalID: 7295387073217497864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_52
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 693
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12c2ff4db07e20f70800000000000000
+      internalID: 9152131430774418465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_53
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 704
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3b258c2d30c609d0800000000000000
+      internalID: -2808345948646462661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_54
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 706
+        width: 40
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e326b52668e059bf0800000000000000
+      internalID: -318332228321189314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_55
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 714
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f669d29819ef39db0800000000000000
+      internalID: -4786202077939526033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_56
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 708
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 973405d9f9382a140800000000000000
+      internalID: 4729487280254763897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_57
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 706
+        width: 104
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e28e834f82969d10800000000000000
+      internalID: 2132052617617900261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_58
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 658
+        width: 52
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7cc719af33706790800000000000000
+      internalID: -7538899058961167235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_59
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 712
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5e87366ea75fce70800000000000000
+      internalID: 9137618575508868701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_60
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 708
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01052117426975950800000000000000
+      internalID: 6437779275609427984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_61
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 708
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec4b66fddde9616e0800000000000000
+      internalID: -1867130319725480754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_62
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 674
+        width: 33
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 941075ede0544c320800000000000000
+      internalID: 2577260816924868937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_63
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 666
+        width: 23
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3841efc59c85bd30800000000000000
+      internalID: 4446614782163896379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_64
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 652
+        width: 57
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 864b6ea9a97cf2160800000000000000
+      internalID: 7003035412422112360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_65
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 696
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8b9563cc45889390800000000000000
+      internalID: -7811346988931900534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_66
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 696
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48018938eeab90c40800000000000000
+      internalID: 5479115955245682820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_67
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 685
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 086a69631af7dbed0800000000000000
+      internalID: -2396619096308930944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_68
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 660
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 965a0abf92daf9cc0800000000000000
+      internalID: -3702049972848384663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_69
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 674
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94a366286eb0c37f0800000000000000
+      internalID: -631616763080590775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_70
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 660
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b00bac21ca2edf530800000000000000
+      internalID: 3890514881795502091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_71
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 662
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dc2ede8be408e320800000000000000
+      internalID: 2587323395685100759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_72
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 658
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81fb3a0468c3c8520800000000000000
+      internalID: 2705604023450582808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_73
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 658
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6682dbdfba5c41170800000000000000
+      internalID: 8148354968307181670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_74
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 658
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fbf0c202761a0da0800000000000000
+      internalID: -5977940876452627472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_75
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 636
+        width: 45
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 596a4041cdca75270800000000000000
+      internalID: 8239244104526243477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_76
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 637
+        width: 23
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31dde1ca86a2b7c00800000000000000
+      internalID: 899359179643215123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_77
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 660
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59cebc1344791f1e0800000000000000
+      internalID: -2165783626639479659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_78
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 660
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67e5b3f7467135c20800000000000000
+      internalID: 3193922281134579318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_79
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 647
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adebcbea178a256e0800000000000000
+      internalID: -1850231290679476518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_80
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 652
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5505a569f8e7294a0800000000000000
+      internalID: -6588064149721690027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_81
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 650
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f10a1a2723f7c1b0800000000000000
+      internalID: -5636269059095264779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_82
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 641
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d461ae605957dbb90800000000000000
+      internalID: -7224488944305826227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_83
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 638
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e354f8ee9d30422e0800000000000000
+      internalID: -2151590487431101122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_84
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 648
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e3d3aa1b40eb9aa0800000000000000
+      internalID: -6153077852697537567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_85
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 644
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20c264bb3cb8c0aa0800000000000000
+      internalID: -6193421714764452862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_86
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 644
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97d28e7c2d2d90630800000000000000
+      internalID: 3893875155577351545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_87
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 642
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6300d0610e811c040800000000000000
+      internalID: 4666038039654236214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_88
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 638
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75a7300d121f928c0800000000000000
+      internalID: -4023419664552723881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_89
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 556
+        width: 119
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 634d9f502e3393b80800000000000000
+      internalID: -8414637382909176778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_90
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 642
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6908d4f7ddbd0b70800000000000000
+      internalID: 8866951976585791855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_91
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 553
+        width: 104
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 409d0cc1799fc7c00800000000000000
+      internalID: 899868452985035012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_92
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 608
+        width: 43
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d23af7a81737fabf0800000000000000
+      internalID: -310902917773155539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_93
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 621
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78a72e0f119df51d0800000000000000
+      internalID: -3359728125916054905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_94
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 632
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b817cb1ce8be13ac0800000000000000
+      internalID: -3877058805821050485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_95
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 597
+        width: 17
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d94cbe1049ba512f0800000000000000
+      internalID: -1002706689844329315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_96
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 626
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1b95ee699312eb30800000000000000
+      internalID: 4315032942685821727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_97
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 616
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01ea04edc1aa90480800000000000000
+      internalID: -8932421344948081136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_98
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 618
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e97eb624b5e0d50b0800000000000000
+      internalID: -5738414565080963170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_99
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 604
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9462385b5633ad340800000000000000
+      internalID: 4889276857394079305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_100
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 608
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 768b6622d5c802c30800000000000000
+      internalID: 4332617173167421543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_101
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 620
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd05f870f99c33800800000000000000
+      internalID: 591037660979482845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_102
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 592
+        width: 41
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e66d349d6eeede5f0800000000000000
+      internalID: -725661289681791378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_103
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 618
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b2a57c92ab786020800000000000000
+      internalID: 2335252345131475641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_104
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 618
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c9047c26b5a7c2e0800000000000000
+      internalID: -2105532098923984444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_105
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 564
+        width: 40
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bbf82196119d58a0800000000000000
+      internalID: -6314731576392877134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_106
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 594
+        width: 9
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd36c837b0b4e74b0800000000000000
+      internalID: -5440828787261676577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_107
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 596
+        width: 30
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e64082b2822c98f0800000000000000
+      internalID: -532512711200717080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_108
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 566
+        width: 37
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2f6e788e86b2a840800000000000000
+      internalID: 5233946440249536299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_109
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 578
+        width: 27
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05a79071f18eb8a20800000000000000
+      internalID: 3065799191583881808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_110
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 608
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aeacad6d99d96920800000000000000
+      internalID: 2984155498282790567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_111
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 604
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df372a97553f6df50800000000000000
+      internalID: 6905974627057693693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_112
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 602
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0a08ddb93e787350800000000000000
+      internalID: 6014696088816585231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_113
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 612
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75d5090d137c07140800000000000000
+      internalID: 4715487826623356247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_114
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 588
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e84d5dba543053e0800000000000000
+      internalID: -2067094664634349341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_115
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 473
+        width: 111
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea54c951bd20e81d0800000000000000
+      internalID: -3346734333106043474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_116
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 597
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b253697264bc19a0800000000000000
+      internalID: -6260931046915485000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_117
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 596
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9e741fdc279d3770800000000000000
+      internalID: 8592189883069791898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_118
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 578
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e20919ff9a6abd50800000000000000
+      internalID: 6753827826506990311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_119
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 578
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cf226e4c85f7bb90800000000000000
+      internalID: -7226037094133387322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_120
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 568
+        width: 11
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18c3c2a14eb71a480800000000000000
+      internalID: -8889687969830781823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_121
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 568
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b90f5ab478aa7090800000000000000
+      internalID: -8035925365792765520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_122
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 518
+        width: 35
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9408fb7f76252d910800000000000000
+      internalID: 1860640202549067849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_123
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 0
+        width: 610
+        height: 567
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1a2b997adbf44e50800000000000000
+      internalID: 6792831053743204892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_124
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 537
+        width: 13
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 525990128431b84c0800000000000000
+      internalID: -4284309420000045787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_125
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 566
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebd7ebcdd1e0182e0800000000000000
+      internalID: -2125402027721851458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_126
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 536
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c2bc43617f33b7a0800000000000000
+      internalID: -6362672092314553660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_127
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 509
+        width: 25
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e965135c5cd8c30e0800000000000000
+      internalID: -2288798630054635874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_128
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 0
+        width: 430
+        height: 565
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f085f4ffaffc3b7f0800000000000000
+      internalID: -597905648577980401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_129
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 318
+        width: 87
+        height: 215
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f41661de9f9ab6570800000000000000
+      internalID: 8461043215835226447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_130
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 471
+        width: 43
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34afe86e0a4acab90800000000000000
+      internalID: -7229222290866636221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_131
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 513
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fe92686a34bd5140800000000000000
+      internalID: 4710118948251803380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_132
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 425
+        width: 59
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91dc4090df44dab90800000000000000
+      internalID: -7229045973291053799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_133
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 266
+        width: 158
+        height: 230
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7e4a014794b1dcb0800000000000000
+      internalID: -4840889562722316678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_134
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 449
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e29c37fafe25c19a0800000000000000
+      internalID: -6261038192557569746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_135
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 396
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e134d37a96800e9c0800000000000000
+      internalID: -3900108027432451298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_136
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 393
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e006f6bdf782a6e20800000000000000
+      internalID: 3344530202883481614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_137
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 355
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 096803344502f3c10800000000000000
+      internalID: 2035381102871348880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_138
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 355
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8549eb562d68718b0800000000000000
+      internalID: -5181524608058223528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_139
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 365
+        width: 53
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c51e625fcda83f530800000000000000
+      internalID: 3887603584961274204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_140
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 344
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe655d4f066afcc00800000000000000
+      internalID: 923139383988934383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_141
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 345
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6090da58713280d80800000000000000
+      internalID: -8284332930614097658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_142
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 343
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d23fa9e68ea8fc4c0800000000000000
+      internalID: -4265037591203876051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_143
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 312
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02b3d45bffc74f0d0800000000000000
+      internalID: -3389947181802898656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_144
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 228
+        width: 60
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c78ecf57d72e8b7f0800000000000000
+      internalID: -596477922148292484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_145
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 315
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc5ae4b3e733adbc0800000000000000
+      internalID: -3757634321833351733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_146
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 316
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4ee68129b6f911e0800000000000000
+      internalID: -2226477265766126001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_147
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 33
+        width: 67
+        height: 299
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcb632904bb6e9e40800000000000000
+      internalID: 5665083802270264269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_148
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 6
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1600fb00de41ab180800000000000000
+      internalID: -9098937088996343711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_149
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 251
+        width: 39
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d267416e401d4a50800000000000000
+      internalID: 6506874965445796567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_150
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 272
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f319a6eb440de45f0800000000000000
+      internalID: -770449492562767553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_151
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 280
+        width: 22
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55b3c025282747100800000000000000
+      internalID: 104834595384212309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_152
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 254
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 440fd8503658afaf0800000000000000
+      internalID: -361830159708458940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_153
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 182
+        width: 66
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9060736242c1da8f0800000000000000
+      internalID: -527734639746939383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_154
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 230
+        width: 14
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41df2b9752151b470800000000000000
+      internalID: 8408591200674839828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_155
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 228
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95501ce09b1ef8790800000000000000
+      internalID: -7525548267380079271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_156
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 222
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f749907cb0fb73950800000000000000
+      internalID: 6428817050399511679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_157
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 208
+        width: 14
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 306f9210736609060800000000000000
+      internalID: 6958173810716177923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_158
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 124
+        width: 70
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83a3a09bf61d68c00800000000000000
+      internalID: 902639053110393400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_159
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 226
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc2de5bcdf33bab50800000000000000
+      internalID: 6605430443600696012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_160
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 226
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b64b2b4f4fb71460800000000000000
+      internalID: 7212443675541587633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_161
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 111
+        width: 51
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03a809b9a4ba57030800000000000000
+      internalID: 3491885423021558320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_162
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 215
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 147c6f5cd2f0da020800000000000000
+      internalID: 2354554869453866817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_163
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 216
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 195740e6b5f2b2360800000000000000
+      internalID: 7145857303487739281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_164
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 180
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c3395ad61f7ba3c0800000000000000
+      internalID: -4347241279166794807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_165
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 184
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14f1937ae8a7c9d60800000000000000
+      internalID: 7898322599610490689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_166
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 198
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3013833d2f38e650800000000000000
+      internalID: 6262324745228980287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_167
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 168
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a56c0f7085a8dd5a0800000000000000
+      internalID: -6494882976903412134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_168
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 83
+        width: 92
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69aadd76fd2fde9f0800000000000000
+      internalID: -437426547450860906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_169
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 184
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa9613b998fd7f560800000000000000
+      internalID: 7347587099185473967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_170
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 178
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e524fd7e93b8111f0800000000000000
+      internalID: -1075925755145272738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_171
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 183
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 179bc5894043bdf30800000000000000
+      internalID: 4601328638629820785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_172
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 160
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfe755df82a3acdd0800000000000000
+      internalID: -2465093898308583684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_173
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 134
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38b2efb2a0488fcc0800000000000000
+      internalID: -3677043916525393021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_174
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 111
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d55e9f29071747540800000000000000
+      internalID: 5004749814231590237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_175
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 114
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3345becc35ce379c0800000000000000
+      internalID: -3930538205099895757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_176
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 81
+        width: 36
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af50e065b5d4b7b50800000000000000
+      internalID: 6591947534267975162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_177
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 103
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbbe504ac001b9a30800000000000000
+      internalID: 4222986722067475388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_178
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 83
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cecc0bd13f634b1a0800000000000000
+      internalID: -6794745519992156948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_179
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 61
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 967cdd7bac14ce8a0800000000000000
+      internalID: -6274567841909979287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_180
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 81
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c72a0b67f0ce84980800000000000000
+      internalID: -8554327941030305156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_181
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 53
+        width: 29
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c9e10bb4533ef720800000000000000
+      internalID: 2881797250571430337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_182
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 77
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d84ede80dbe341cd0800000000000000
+      internalID: -2588374904211643251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_183
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 62
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bc2d1c18b3a33810800000000000000
+      internalID: 1743917491863497907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_184
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 79
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a6516d0d99618780800000000000000
+      internalID: -8682542483338340701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_185
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 61
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7283cb230ecc3650800000000000000
+      internalID: 6214068098878898814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_186
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 63
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b5d0801b1b43b2a0800000000000000
+      internalID: -6722947239120939595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_187
+      rect:
+        serializedVersion: 2
+        x: 735
+        y: 55
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13a12f3573f6eee40800000000000000
+      internalID: 5687605662837774897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_188
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 23
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f61f5ab0094d26ee0800000000000000
+      internalID: -1269218429829254801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeatheredPlumPetals_189
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 23
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a89526d1d3eb5f810800000000000000
+      internalID: 1798552795899648394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      WeatheredPlumPetals_0: 1913711491964174709
+      WeatheredPlumPetals_1: -3722528520725241797
+      WeatheredPlumPetals_10: -2024552024112903380
+      WeatheredPlumPetals_100: 4332617173167421543
+      WeatheredPlumPetals_101: 591037660979482845
+      WeatheredPlumPetals_102: -725661289681791378
+      WeatheredPlumPetals_103: 2335252345131475641
+      WeatheredPlumPetals_104: -2105532098923984444
+      WeatheredPlumPetals_105: -6314731576392877134
+      WeatheredPlumPetals_106: -5440828787261676577
+      WeatheredPlumPetals_107: -532512711200717080
+      WeatheredPlumPetals_108: 5233946440249536299
+      WeatheredPlumPetals_109: 3065799191583881808
+      WeatheredPlumPetals_11: 625120357548185178
+      WeatheredPlumPetals_110: 2984155498282790567
+      WeatheredPlumPetals_111: 6905974627057693693
+      WeatheredPlumPetals_112: 6014696088816585231
+      WeatheredPlumPetals_113: 4715487826623356247
+      WeatheredPlumPetals_114: -2067094664634349341
+      WeatheredPlumPetals_115: -3346734333106043474
+      WeatheredPlumPetals_116: -6260931046915485000
+      WeatheredPlumPetals_117: 8592189883069791898
+      WeatheredPlumPetals_118: 6753827826506990311
+      WeatheredPlumPetals_119: -7226037094133387322
+      WeatheredPlumPetals_12: -992639011679272270
+      WeatheredPlumPetals_120: -8889687969830781823
+      WeatheredPlumPetals_121: -8035925365792765520
+      WeatheredPlumPetals_122: 1860640202549067849
+      WeatheredPlumPetals_123: 6792831053743204892
+      WeatheredPlumPetals_124: -4284309420000045787
+      WeatheredPlumPetals_125: -2125402027721851458
+      WeatheredPlumPetals_126: -6362672092314553660
+      WeatheredPlumPetals_127: -2288798630054635874
+      WeatheredPlumPetals_128: -597905648577980401
+      WeatheredPlumPetals_129: 8461043215835226447
+      WeatheredPlumPetals_13: -1493384120623077468
+      WeatheredPlumPetals_130: -7229222290866636221
+      WeatheredPlumPetals_131: 4710118948251803380
+      WeatheredPlumPetals_132: -7229045973291053799
+      WeatheredPlumPetals_133: -4840889562722316678
+      WeatheredPlumPetals_134: -6261038192557569746
+      WeatheredPlumPetals_135: -3900108027432451298
+      WeatheredPlumPetals_136: 3344530202883481614
+      WeatheredPlumPetals_137: 2035381102871348880
+      WeatheredPlumPetals_138: -5181524608058223528
+      WeatheredPlumPetals_139: 3887603584961274204
+      WeatheredPlumPetals_14: -807036016758768347
+      WeatheredPlumPetals_140: 923139383988934383
+      WeatheredPlumPetals_141: -8284332930614097658
+      WeatheredPlumPetals_142: -4265037591203876051
+      WeatheredPlumPetals_143: -3389947181802898656
+      WeatheredPlumPetals_144: -596477922148292484
+      WeatheredPlumPetals_145: -3757634321833351733
+      WeatheredPlumPetals_146: -2226477265766126001
+      WeatheredPlumPetals_147: 5665083802270264269
+      WeatheredPlumPetals_148: -9098937088996343711
+      WeatheredPlumPetals_149: 6506874965445796567
+      WeatheredPlumPetals_15: 7942888336210216455
+      WeatheredPlumPetals_150: -770449492562767553
+      WeatheredPlumPetals_151: 104834595384212309
+      WeatheredPlumPetals_152: -361830159708458940
+      WeatheredPlumPetals_153: -527734639746939383
+      WeatheredPlumPetals_154: 8408591200674839828
+      WeatheredPlumPetals_155: -7525548267380079271
+      WeatheredPlumPetals_156: 6428817050399511679
+      WeatheredPlumPetals_157: 6958173810716177923
+      WeatheredPlumPetals_158: 902639053110393400
+      WeatheredPlumPetals_159: 6605430443600696012
+      WeatheredPlumPetals_16: 2926652981409987954
+      WeatheredPlumPetals_160: 7212443675541587633
+      WeatheredPlumPetals_161: 3491885423021558320
+      WeatheredPlumPetals_162: 2354554869453866817
+      WeatheredPlumPetals_163: 7145857303487739281
+      WeatheredPlumPetals_164: -4347241279166794807
+      WeatheredPlumPetals_165: 7898322599610490689
+      WeatheredPlumPetals_166: 6262324745228980287
+      WeatheredPlumPetals_167: -6494882976903412134
+      WeatheredPlumPetals_168: -437426547450860906
+      WeatheredPlumPetals_169: 7347587099185473967
+      WeatheredPlumPetals_17: 3835500410466639764
+      WeatheredPlumPetals_170: -1075925755145272738
+      WeatheredPlumPetals_171: 4601328638629820785
+      WeatheredPlumPetals_172: -2465093898308583684
+      WeatheredPlumPetals_173: -3677043916525393021
+      WeatheredPlumPetals_174: 5004749814231590237
+      WeatheredPlumPetals_175: -3930538205099895757
+      WeatheredPlumPetals_176: 6591947534267975162
+      WeatheredPlumPetals_177: 4222986722067475388
+      WeatheredPlumPetals_178: -6794745519992156948
+      WeatheredPlumPetals_179: -6274567841909979287
+      WeatheredPlumPetals_18: -8599146514973978451
+      WeatheredPlumPetals_180: -8554327941030305156
+      WeatheredPlumPetals_181: 2881797250571430337
+      WeatheredPlumPetals_182: -2588374904211643251
+      WeatheredPlumPetals_183: 1743917491863497907
+      WeatheredPlumPetals_184: -8682542483338340701
+      WeatheredPlumPetals_185: 6214068098878898814
+      WeatheredPlumPetals_186: -6722947239120939595
+      WeatheredPlumPetals_187: 5687605662837774897
+      WeatheredPlumPetals_188: -1269218429829254801
+      WeatheredPlumPetals_189: 1798552795899648394
+      WeatheredPlumPetals_19: -1219051690641027364
+      WeatheredPlumPetals_2: 1870198563961403919
+      WeatheredPlumPetals_20: 7638406402934123303
+      WeatheredPlumPetals_21: -6748074485255848266
+      WeatheredPlumPetals_22: -4624733634355108935
+      WeatheredPlumPetals_23: 4120565363497812805
+      WeatheredPlumPetals_24: -8151143977021523075
+      WeatheredPlumPetals_25: 6939708219838084631
+      WeatheredPlumPetals_26: -4775717284305609986
+      WeatheredPlumPetals_27: 3191485788834426654
+      WeatheredPlumPetals_28: -2963072020225561504
+      WeatheredPlumPetals_29: 5056818834647403583
+      WeatheredPlumPetals_3: 5921751466247715611
+      WeatheredPlumPetals_30: -1857071523226012652
+      WeatheredPlumPetals_31: 6346064500957275690
+      WeatheredPlumPetals_32: 5338210000038876893
+      WeatheredPlumPetals_33: 5318722910346770680
+      WeatheredPlumPetals_34: 4465496452943711737
+      WeatheredPlumPetals_35: 4878709647019773925
+      WeatheredPlumPetals_36: 6351491574638412536
+      WeatheredPlumPetals_37: -921893984465638375
+      WeatheredPlumPetals_38: -2563200535855815076
+      WeatheredPlumPetals_39: -8484464909788114683
+      WeatheredPlumPetals_4: 4758457368447054798
+      WeatheredPlumPetals_40: -5947323721501055691
+      WeatheredPlumPetals_41: 2102944970163489777
+      WeatheredPlumPetals_42: -3411965377647154587
+      WeatheredPlumPetals_43: -9024099470953978283
+      WeatheredPlumPetals_44: -8224740449514736781
+      WeatheredPlumPetals_45: 2167853451530599535
+      WeatheredPlumPetals_46: 6808052464130163941
+      WeatheredPlumPetals_47: 8111262133244326612
+      WeatheredPlumPetals_48: 5352997249759450464
+      WeatheredPlumPetals_49: -5074573474059079743
+      WeatheredPlumPetals_5: 4325306041588058352
+      WeatheredPlumPetals_50: 494905020407378241
+      WeatheredPlumPetals_51: 7295387073217497864
+      WeatheredPlumPetals_52: 9152131430774418465
+      WeatheredPlumPetals_53: -2808345948646462661
+      WeatheredPlumPetals_54: -318332228321189314
+      WeatheredPlumPetals_55: -4786202077939526033
+      WeatheredPlumPetals_56: 4729487280254763897
+      WeatheredPlumPetals_57: 2132052617617900261
+      WeatheredPlumPetals_58: -7538899058961167235
+      WeatheredPlumPetals_59: 9137618575508868701
+      WeatheredPlumPetals_6: 4333013443173559943
+      WeatheredPlumPetals_60: 6437779275609427984
+      WeatheredPlumPetals_61: -1867130319725480754
+      WeatheredPlumPetals_62: 2577260816924868937
+      WeatheredPlumPetals_63: 4446614782163896379
+      WeatheredPlumPetals_64: 7003035412422112360
+      WeatheredPlumPetals_65: -7811346988931900534
+      WeatheredPlumPetals_66: 5479115955245682820
+      WeatheredPlumPetals_67: -2396619096308930944
+      WeatheredPlumPetals_68: -3702049972848384663
+      WeatheredPlumPetals_69: -631616763080590775
+      WeatheredPlumPetals_7: -838244532506071652
+      WeatheredPlumPetals_70: 3890514881795502091
+      WeatheredPlumPetals_71: 2587323395685100759
+      WeatheredPlumPetals_72: 2705604023450582808
+      WeatheredPlumPetals_73: 8148354968307181670
+      WeatheredPlumPetals_74: -5977940876452627472
+      WeatheredPlumPetals_75: 8239244104526243477
+      WeatheredPlumPetals_76: 899359179643215123
+      WeatheredPlumPetals_77: -2165783626639479659
+      WeatheredPlumPetals_78: 3193922281134579318
+      WeatheredPlumPetals_79: -1850231290679476518
+      WeatheredPlumPetals_8: 5390443264060938808
+      WeatheredPlumPetals_80: -6588064149721690027
+      WeatheredPlumPetals_81: -5636269059095264779
+      WeatheredPlumPetals_82: -7224488944305826227
+      WeatheredPlumPetals_83: -2151590487431101122
+      WeatheredPlumPetals_84: -6153077852697537567
+      WeatheredPlumPetals_85: -6193421714764452862
+      WeatheredPlumPetals_86: 3893875155577351545
+      WeatheredPlumPetals_87: 4666038039654236214
+      WeatheredPlumPetals_88: -4023419664552723881
+      WeatheredPlumPetals_89: -8414637382909176778
+      WeatheredPlumPetals_9: 1839868542835793336
+      WeatheredPlumPetals_90: 8866951976585791855
+      WeatheredPlumPetals_91: 899868452985035012
+      WeatheredPlumPetals_92: -310902917773155539
+      WeatheredPlumPetals_93: -3359728125916054905
+      WeatheredPlumPetals_94: -3877058805821050485
+      WeatheredPlumPetals_95: -1002706689844329315
+      WeatheredPlumPetals_96: 4315032942685821727
+      WeatheredPlumPetals_97: -8932421344948081136
+      WeatheredPlumPetals_98: -5738414565080963170
+      WeatheredPlumPetals_99: 4889276857394079305
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

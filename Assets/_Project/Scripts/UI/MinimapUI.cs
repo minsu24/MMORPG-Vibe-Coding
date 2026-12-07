@@ -24,7 +24,7 @@ namespace EasternFantasy.UI
         [SerializeField] private Sprite activeQuestSprite;
         [SerializeField] private Sprite readyQuestSprite;
         [SerializeField, Min(0.1f)] private float mapPadding = 1.5f;
-        [SerializeField, Range(1f, 1.5f)] private float mapZoom = 1.2f;
+        [SerializeField, Range(1f, 1.5f)] private float mapZoom = 1.5f;
         [SerializeField] private Color terrainColor = new Color(0.32f, 0.43f, 0.41f, 1f);
 
         private sealed class Marker
@@ -185,7 +185,7 @@ namespace EasternFantasy.UI
             float scale = Mathf.Min(viewportSize.x / worldBounds.width, viewportSize.y / worldBounds.height);
             contentSize = worldBounds.size * scale;
             mapContent.sizeDelta = contentSize;
-            regionName.text = MapLocationNames.GetDisplayName(scene.name);
+            regionName.text = MapLocationNames.GetEntranceDisplayName(scene.name);
 
             var scenery = GetComponent<MinimapSceneMap>();
             if (scenery != null) scenery.Rebuild(mapContent, worldBounds);

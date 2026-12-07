@@ -6,17 +6,22 @@ public sealed class GiantAudioCue : MonoBehaviour
 {
     private AudioSource source;
     private float age, duration, volume;
+    private float fullVolumeRadius, audibleRadius;
     private bool paused, looping, useDistanceFalloff;
 
-    public static GiantAudioCue Play(GameObject context, string resource, float volume, bool loop = false, float startSeconds = 0f)
-        => Play(context, Resources.Load<AudioClip>(resource), volume, loop, startSeconds);
+    public static GiantAudioCue Play(GameObject context, string resource, float volume, bool loop = false,
+        float startSeconds = 0f, float fullVolumeRadius = 1.5f, float audibleRadius = 10f)
+        => Play(context, Resources.Load<AudioClip>(resource), volume, loop, startSeconds,
+            fullVolumeRadius: fullVolumeRadius, audibleRadius: audibleRadius);
 
     public static GiantAudioCue Play(GameObject context, AudioClip clip, float volume, bool loop = false,
-        float startSeconds = 0f, bool useDistanceFalloff = true)
+        float startSeconds = 0f, bool useDistanceFalloff = true, float fullVolumeRadius = 1.5f,
+        float audibleRadius = 10f)
     {
         if (context == null || clip == null) return null;
         if (useDistanceFalloff && !loop
-            && LocalAmbientAudio2D.GetPlayerVolumeAt(context.transform.position, volume) <= 0f) return null;
+            && LocalAmbientAudio2D.GetPlayerVolumeAt(context.transform.position, volume, fullVolumeRadius, audibleRadius) <= 0f)
+            return null;
         var go = new GameObject(context.name + " " + clip.name + " Audio");
         SceneManager.MoveGameObjectToScene(go, context.scene);
         go.transform.position = context.transform.position;
@@ -24,6 +29,8 @@ public sealed class GiantAudioCue : MonoBehaviour
         var cue = go.AddComponent<GiantAudioCue>();
         cue.volume = volume;
         cue.useDistanceFalloff = useDistanceFalloff;
+        cue.fullVolumeRadius = fullVolumeRadius;
+        cue.audibleRadius = audibleRadius;
         float start = Mathf.Clamp(startSeconds, 0f, Mathf.Max(0f, clip.length - .01f));
         cue.duration = clip.length - start;
         cue.looping = loop;
@@ -43,7 +50,7 @@ public sealed class GiantAudioCue : MonoBehaviour
     private void Update() => Tick(Time.deltaTime);
 
     private float GetVolume() => useDistanceFalloff
-        ? LocalAmbientAudio2D.GetPlayerVolumeAt(transform.position, volume)
+        ? LocalAmbientAudio2D.GetPlayerVolumeAt(transform.position, volume, fullVolumeRadius, audibleRadius)
         : volume;
 
     private void Tick(float deltaTime)

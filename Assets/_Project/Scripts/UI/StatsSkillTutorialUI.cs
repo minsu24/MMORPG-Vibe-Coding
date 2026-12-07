@@ -38,20 +38,17 @@ namespace EasternFantasy.UI
         private RectTransform canvasRect;
         private PetCompanionTutorialUI guide;
         private RectTransform[] targets;
-        private Canvas quickCanvas;
-        private bool quickCanvasWasEnabled;
         private readonly Dictionary<RectTransform, LayoutState> layouts = new Dictionary<RectTransform, LayoutState>();
         private struct LayoutState { public Vector3 Position, Scale; }
         private static readonly string[] Titles = {
             "1. 능력치 창 직접 열기", "2. 스킬창 직접 열기", "3. 패시브 스킬",
-            "4. 액티브 스킬", "5. 스킬 직접 배우기", "6. 액티브 단축키 등록" };
+            "4. 액티브 스킬", "5. 스킬 직접 배우기" };
         private static readonly string[] Messages = {
             "C키로 능력치 창을 직접 열어 보세요.",
             "현재 능력치를 확인했나요?\nK키로 스킬창을 직접 열어 보세요.",
             "배우면 능력이 자동으로 적용되는 스킬이에요.\n직접 사용하거나 단축키에 등록할 필요가 없어요.",
-            "직접 사용해 공격하거나 특별한 효과를 내는 스킬이에요.\n자원 소모와 재사용 대기시간을 확인하세요.",
-            "레벨업마다 스킬 포인트를 1 얻어요.\n원하는 스킬의 + 버튼을 눌러 직접 배워 보세요.",
-            "배운 액티브는 드래그 앤 드롭으로 단축키에 등록할 수 있어요.\nQ·W·E·R·A·S·D·F로 사용해요." };
+            "직접 사용해 공격하거나 특별한 효과를 내는 스킬이에요.\n1차 전직과 선행 스킬 조건을 충족하면 배울 수 있어요.",
+            "레벨업마다 스킬 포인트를 1 얻어요.\n배울 수 있는 스킬의 + 버튼을 눌러 보세요." };
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetSession() { shownClasses.Clear(); finishedClasses.Clear(); practicedClasses.Clear(); active = null; }
@@ -113,10 +110,6 @@ namespace EasternFantasy.UI
             overlay.transform.SetParent(canvasObject.transform, false); guide = overlay.GetComponent<PetCompanionTutorialUI>();
             targets = new RectTransform[Titles.Length];
             Capture(stats.TutorialTarget); Capture(skills.TutorialTarget);
-            if (QuickSlotBarUI.Instance != null) {
-                quickCanvas = QuickSlotBarUI.Instance.GetComponentInParent<Canvas>().rootCanvas;
-                quickCanvasWasEnabled = quickCanvas.enabled;
-            }
             Canvas.ForceUpdateCanvases();
             guide.ShowCustom(stats.TutorialFont, "스탯·스킬 튜토리얼", Titles, Messages, targets, PrepareStep, Complete, true, false);
             guide.SetCompactBottomLayout();
@@ -170,11 +163,10 @@ namespace EasternFantasy.UI
             }
             else {
                 stats.SetOpen(false); skills.SetOpenForTutorial(true); PlacePanel(skills.TutorialTarget);
-                targets[step] = step == 4 ? skills.TutorialTarget : step == 5 && QuickSlotBarUI.Instance != null ? QuickSlotBarUI.Instance.TutorialTarget : SkillTarget(step);
+                targets[step] = step == 4 ? skills.TutorialTarget : SkillTarget(step);
                 if (step == 4) guide.RequireAction("선행 스킬·전직 조건을 확인하고 + 버튼을 눌러 주세요.");
-                else guide.SetControlsHint(step == 5 ? "Space 또는 안내 완료" : "Space 또는 다음");
+                else guide.SetControlsHint("Space 또는 다음");
             }
-            if (quickCanvas != null) quickCanvas.enabled = step == 5 || quickCanvasWasEnabled;
             Canvas.ForceUpdateCanvases();
         }
         private RectTransform SkillTarget(int step)
@@ -261,7 +253,6 @@ namespace EasternFantasy.UI
             if (skills != null) skills.SetOpenForTutorial(false);
             foreach (var pair in layouts) if (pair.Key != null) { pair.Key.position = pair.Value.Position; pair.Key.localScale = pair.Value.Scale; }
             layouts.Clear();
-            if (quickCanvas != null) quickCanvas.enabled = quickCanvasWasEnabled;
             if (playerInput != null) playerInput.enabled = inputWasEnabled;
             FindFirstObjectByType<PlayerMovement2D>()?.ClearInput();
             GameTimeController.SetPaused(this, false);

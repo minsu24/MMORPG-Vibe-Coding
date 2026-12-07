@@ -41,6 +41,7 @@ public sealed class WillOWispProjectile : MonoBehaviour
 
     public void StageCompanionVolleyOrb(SpriteRenderer source)
     {
+        if (!TrackCompanionEffect(source)) return;
         hitbox.enabled = false;
         SetFlightArtwork(source);
     }
@@ -48,11 +49,18 @@ public sealed class WillOWispProjectile : MonoBehaviour
     public void LaunchAtEnemy(Vector2 targetPosition, float attackDamage, SpriteRenderer source, EnemyController target,
         bool homeToTarget = false)
     {
+        if (!TrackCompanionEffect(source)) return;
         fromCompanion = true;
         homesToEnemy = homeToTarget;
         enemyTarget = target;
         float seconds = Vector2.Distance(body.position, targetPosition) / 10f;
         BeginFlight(targetPosition, seconds, 0f, attackDamage, source);
+    }
+
+    private bool TrackCompanionEffect(SpriteRenderer source)
+    {
+        var pet = source != null ? source.GetComponentInParent<PetCompanionActor>() : null;
+        return PlayerCombatEffect.Track(gameObject, pet != null ? pet.Owner : null);
     }
 
     private void BeginFlight(Vector2 targetPosition, float seconds, float height, float attackDamage, SpriteRenderer source)

@@ -98,6 +98,7 @@ namespace EasternFantasy.Player
         }
 
         public string CompanionId => companionId;
+        public PlayerEntity Owner => owner;
         public string DisplayName => displayName;
         public string Description => description;
         public ItemDefinition SummonItem => summonItem;
@@ -185,6 +186,7 @@ namespace EasternFantasy.Player
         {
             if (!isActiveAndEnabled || progress == null || !progress.IsEquipped) return "동행요괴를 장착해 주세요";
             if (owner == null || owner.IsDead || Time.timeScale <= 0f) return "지금 사용할 수 없습니다";
+            if (SanctuaryZone.Contains(owner.transform)) return "안전지대에서는 사용할 수 없습니다.";
             if (IsUsingActiveSkill) return "동행요괴가 기술을 시전 중입니다";
             if (UsesWispVolley) return FindWispTargets().Length > 0 ? string.Empty : "범위 안에 적이 없습니다";
             var enemy = owner.LastAttackTarget;
@@ -380,6 +382,18 @@ namespace EasternFantasy.Player
                 Subscribe();
             }
             UpdateFollowTrail();
+            if (SanctuaryZone.Contains(owner.transform))
+            {
+                CancelWispVolley();
+                skillPhase = SkillPhase.None;
+                target = attackTarget = approachTarget = null;
+                cycle.CancelAttack();
+                returningAfterSkill = false;
+                resetFollowTrail = true;
+                MoveTo(OwnerPosition(), returnSpeed);
+                PlayAnimation("Companion_Idle");
+                return;
+            }
             if (IsUsingActiveSkill) { resetFollowTrail = true; AdvanceActiveSkill(); return; }
             if (returningAfterSkill)
             {

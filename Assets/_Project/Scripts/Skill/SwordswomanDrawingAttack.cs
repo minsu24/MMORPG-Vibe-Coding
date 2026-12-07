@@ -40,6 +40,8 @@ namespace EasternFantasy.Skill
         private bool chargePaused;
         private float direction;
         public bool IsActive { get; private set; }
+        private SkillResourcePayment.Payment payment;
+        public SkillResourcePayment.Payment DashRefund => IsActive && !released ? payment : default;
 
         private void Awake()
         {
@@ -64,7 +66,7 @@ namespace EasternFantasy.Skill
                 || movement.IsMovementLocked || movement.IsDashing
                 || !SkillResourcePayment.CanAfford(entity, skill)) return false;
             if (!animationController.TryRequestSkillAnimation("SwordDrawing")) return false;
-            if (!SkillResourcePayment.TrySpend(entity, skill))
+            if (!SkillResourcePayment.TrySpend(entity, skill, out payment))
             {
                 animationController.FinishSkillAnimation();
                 return false;
@@ -79,10 +81,21 @@ namespace EasternFantasy.Skill
             return true;
         }
 
+        public bool CancelForDash()
+        {
+            if (!IsActive) return false;
+            bool refund = !released;
+            if (refund) payment.Refund(entity);
+            if (drawingRoutine != null) StopCoroutine(drawingRoutine);
+            FinishDrawing();
+            return refund;
+        }
+
         // Invoked by the ninth frame's animation event. Duplicate events cannot hit twice.
         public void Release()
         {
-            if (!IsActive || released || entity.IsDead || entity.isKnockback) return;
+            if (SanctuaryZone.Contains(transform)) return;
+            if (!IsActive || released || entity.IsDead) return;
             released = true;
             StopChargeSound();
             if (releaseSound != null)
@@ -133,6 +146,7 @@ namespace EasternFantasy.Skill
 
         private void ApplyPathHit(Vector2 center, Vector2 size)
         {
+            if (SanctuaryZone.Contains(transform)) return;
             PhysicsScene2D physics = gameObject.scene.GetPhysicsScene2D();
             ContactFilter2D filter = new ContactFilter2D
             {
@@ -157,7 +171,7 @@ namespace EasternFantasy.Skill
                 // Keep damage/visual feedback, and replace the throttled shared sound per target.
                 enemy.TakeDamage(damage, critical, true, hitSound, hitSound != null ? 0f : 1f);
                 float dealt = Mathf.Max(0f, before - enemy.HP);
-                if (dealt > 0f) CombatImpactFeedback.PlayIndividualImpactSound(hitPosition, hitSound, hitSoundVolume, critical);
+                if (dealt > 0f) CombatImpactFeedback.PlayIndividualImpactSound(hitPosition, hitSound, hitSoundVolume, critical, entity);
                 entity.ApplyLifeSteal(dealt);
                 if (enemy.HP > 0f) enemy.ApplyKnockback(direction);
             }
@@ -166,7 +180,7 @@ namespace EasternFantasy.Skill
         private IEnumerator WaitForDrawing()
         {
             yield return null;
-            while (animationController.IsAttacking && !entity.IsDead && !entity.isKnockback)
+            while (animationController.IsAttacking && !entity.IsDead)
                 yield return null;
             FinishDrawing();
         }
@@ -202,7 +216,7 @@ namespace EasternFantasy.Skill
         private void Update()
         {
             if (!IsActive || released || chargeAudio == null) return;
-            if (entity.IsDead || entity.isKnockback || !animationController.IsAttacking)
+            if (entity.IsDead || !animationController.IsAttacking)
             { StopChargeSound(); return; }
             if (Time.timeScale <= 0f)
             {
@@ -217,6 +231,7 @@ namespace EasternFantasy.Skill
 
         private void FinishDrawing()
         {
+            payment = default;
             StopChargeSound();
             IsActive = false;
             drawingRoutine = null;

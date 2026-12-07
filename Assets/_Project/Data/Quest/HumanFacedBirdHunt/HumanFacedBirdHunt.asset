@@ -30,6 +30,10 @@ MonoBehaviour:
     quantity: 1
   - item: {fileID: 11400000, guid: 865a3ebfc4004fcfb33a71e1348e5902, type: 2}
     quantity: 1
+  - item: {fileID: 11400000, guid: 54cef61d75c74d65ad155e6a782e0cf0, type: 2}
+    quantity: 5
+  - item: {fileID: 11400000, guid: 7ccbc99bb59d4818935789e8ac2a06a5, type: 2}
+    quantity: 5
   completeAfterTurnInDialogue: 1
   prerequisiteQuest: {fileID: 11400000, guid: 6324dfa94f7e4de2963efcd8da645389, type: 2}
   turnInDescription: "\uC0AC\uCC30 \uC678\uACFD \uAE38 \uC911\uAC04\uC5D0 \uC788\uB294

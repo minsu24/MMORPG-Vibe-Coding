@@ -60,7 +60,10 @@ namespace EasternFantasy.UI
                 return;
             }
             if (SaveGameService.IsRestoring || GameplayHudVisibility.IsMenuScene || PortalSceneTransition.IsTransitioning || SceneLoadingScreen.IsVisible) return;
-            var pending = DungeonRewardProgress.Pending.FirstOrDefault(value => value.returnScene == SceneManager.GetActiveScene().name && value.runId != dismissedRun);
+            // A run returns to its entry map, which can differ from the definition's village.
+            // Wait until the run has ended, then also allow older saved rewards on any gameplay map.
+            if (DungeonRunController.Instance != null) return;
+            var pending = DungeonRewardProgress.Pending.FirstOrDefault(value => value.runId != dismissedRun);
             if (pending == null) return;
             var actor = FindFirstObjectByType<PlayerInventory>();
             if (actor == null || actor.GetComponent<PlayerEntity>().IsDead) return;

@@ -157,7 +157,7 @@ public sealed class FarmCartAttack : EnemyController
         warning.color = new Color(1f, 0.8f, 0.45f, 0.6f);
         warningEnds = Time.time + warningDuration;
         // The original clip's quiet lead-in is longer than this warning phase.
-        FarmCartPhaseAudio.Play(go, "Audio/FarmCartWarningLoop", .3f, true);
+        FarmCartPhaseAudio.Play(go, "Audio/FarmCartWarningLoop", .19f, true);
     }
 
     private void FirePendingShot()

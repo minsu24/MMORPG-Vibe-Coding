@@ -1,0 +1,5 @@
+PASS Transparent center and outside verified
+PASS Short panel 207.38 px, tall panel 442 px
+PASS Corner size stays 36.66667 UI units at both heights
+PASS Sprite uses 220 px nine-slice borders and no center fill
+PASS Decorative frame does not intercept input

@@ -41,6 +41,8 @@ namespace EasternFantasy.UI
             public bool keepBgm = true;
             public AudioClip newBgm;
             [Range(0f, 1f)] public float bgmVolume = .16f;
+            public AudioClip musicAccent;
+            [Min(0f)] public float musicAccentAt;
             public bool enableSfx;
             public AudioClip sfx;
             [Min(0f)] public float sfxAt;

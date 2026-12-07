@@ -8,10 +8,12 @@ namespace EasternFantasy.EquipmentUpgrade
     public sealed class EquipmentUpgradeBlacksmith : MonoBehaviour
     {
         [SerializeField] private DialogueSequence greetingDialogue;
+        [SerializeField] private DialogueSequence tutorialDialogue;
         [Header("Optional existing UI prefabs for maps opened directly")]
         [SerializeField] private GameObject upgradeWindowPrefab;
         [SerializeField] private GameObject dialogueUiPrefab;
         private DialogueManager manager;
+        private DialogueSequence activeDialogue;
         public DialogueSequence GreetingDialogue => greetingDialogue;
 
         private void Awake() => GroundContactShadow.AttachToNpc(gameObject);
@@ -29,7 +31,10 @@ namespace EasternFantasy.EquipmentUpgrade
             manager = current;
             manager.DialogueCompleted += OnCompleted;
             manager.DialogueEnded += OnEnded;
-            if (!manager.StartDialogue(greetingDialogue)) StopWaiting();
+            activeDialogue = tutorialDialogue;
+            if (tutorialDialogue != null && DialogueTrigger.TryPlayOnce(manager, tutorialDialogue)) return;
+            activeDialogue = greetingDialogue;
+            if (!manager.StartDialogue(activeDialogue)) StopWaiting();
         }
         private void CreateUi(GameObject prefab)
         {
@@ -38,7 +43,7 @@ namespace EasternFantasy.EquipmentUpgrade
         }
         private void OnCompleted(DialogueSequence sequence)
         {
-            if (sequence != greetingDialogue) return;
+            if (sequence != activeDialogue) return;
             StopAllCoroutines();
             StopWaiting();
             if (isActiveAndEnabled) EquipmentUpgradeWindowUI.Instance?.Open();
@@ -61,6 +66,7 @@ namespace EasternFantasy.EquipmentUpgrade
                 manager.DialogueEnded -= OnEnded;
             }
             manager = null;
+            activeDialogue = null;
         }
         private void OnDisable() { StopAllCoroutines(); StopWaiting(); }
     }

@@ -18,5 +18,13 @@ public sealed class PersistentGameplayUI : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(gameObject);
         EasternFantasy.UI.GameplayHudVisibility.Attach(gameObject);
+        var dialogue = GetComponentInChildren<EasternFantasy.Dialogue.DialogueManager>(true);
+        var dialogueCanvas = dialogue != null ? dialogue.DialogueCanvas : null;
+        foreach (var canvas in GetComponentsInChildren<Canvas>(true))
+        {
+            if (dialogueCanvas != null && (canvas == dialogueCanvas
+                || dialogueCanvas.transform.IsChildOf(canvas.transform))) continue;
+            EasternFantasy.UI.GameplayHudVisibility.Attach(canvas.gameObject);
+        }
     }
 }

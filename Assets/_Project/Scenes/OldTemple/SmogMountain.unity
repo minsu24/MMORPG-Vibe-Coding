@@ -2978,7 +2978,7 @@ MonoBehaviour:
   - {fileID: 1450231739}
   - {fileID: 344595984}
   spawnedMonsterRoot: {fileID: 865599475}
-  maximumAlive: 10
+  maximumAlive: 9
   initialSpawnDelay: 0
   refillInterval: 10
   spawnContactGraceSeconds: 0.7
@@ -3614,7 +3614,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 184049735916397767, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.87
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 184049735916397767, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3878,7 +3878,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 184049735916397767, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.87
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 184049735916397767, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_LocalPosition.z

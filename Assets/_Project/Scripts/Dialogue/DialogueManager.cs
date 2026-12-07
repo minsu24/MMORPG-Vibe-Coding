@@ -61,6 +61,12 @@ namespace EasternFantasy.Dialogue
         private Action<bool> pendingQuestDecision;
         private string pendingQuestTitle;
         private bool isWaitingForQuestDecision;
+        private RectTransform dialoguePanel;
+        private RectTransform dialoguePanelParent;
+        private Vector3 dialoguePanelScale;
+        private float dialoguePanelWidth;
+        private float dialoguePanelBottomPosition;
+        private float lastDialogueCanvasWidth;
 
         public static DialogueManager Instance { get; private set; }
         public bool IsDialogueActive { get; private set; }
@@ -90,6 +96,7 @@ namespace EasternFantasy.Dialogue
             }
 
             Instance = this;
+            PrepareDialogueLayout();
             if (dialogueRoot != null)
                 dialogueRoot.SetActive(false);
             if (portraitRoot != null)
@@ -98,8 +105,65 @@ namespace EasternFantasy.Dialogue
                 questChoiceRoot.SetActive(false);
         }
 
+        private void PrepareDialogueLayout()
+        {
+            dialoguePanel = dialogueRoot != null ? dialogueRoot.transform as RectTransform : null;
+            if (dialoguePanel == null) return;
+
+            dialoguePanelParent = dialoguePanel.parent as RectTransform;
+            dialoguePanelScale = dialoguePanel.localScale;
+            dialoguePanelWidth = dialoguePanel.rect.width;
+            dialoguePanelBottomPosition = dialoguePanel.anchoredPosition.y;
+
+            if (dialogueText != null)
+            {
+                var scroll = dialogueText.GetComponentInParent<ScrollRect>(true);
+                var rect = scroll != null ? (RectTransform)scroll.transform : dialogueText.rectTransform;
+                rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 1720f);
+                if (rect.parent == dialoguePanel)
+                    AnchorDialogueSpan(rect, 0f, 1f, dialoguePanelWidth);
+            }
+
+            var artwork = dialoguePanel.Find("WidePanelArtwork") as RectTransform;
+            if (artwork == null) return;
+
+            // The two plain sections absorb extra width while the corner and center artwork keeps its size.
+            var leftStrip = artwork.Find("PanelPart1") as RectTransform;
+            var center = artwork.Find("PanelPart2") as RectTransform;
+            var rightStrip = artwork.Find("PanelPart3") as RectTransform;
+            var rightEnd = artwork.Find("PanelPart4") as RectTransform;
+            if (leftStrip != null) AnchorDialogueSpan(leftStrip, 0f, .5f, dialoguePanelWidth);
+            if (center != null) AnchorDialogueSpan(center, .5f, .5f, dialoguePanelWidth);
+            if (rightStrip != null) AnchorDialogueSpan(rightStrip, .5f, 1f, dialoguePanelWidth);
+            if (rightEnd != null) AnchorDialogueSpan(rightEnd, 1f, 1f, dialoguePanelWidth);
+        }
+
+        private static void AnchorDialogueSpan(RectTransform rect, float leftAnchor, float rightAnchor, float parentWidth)
+        {
+            float left = rect.anchorMin.x * parentWidth + rect.offsetMin.x;
+            float right = rect.anchorMax.x * parentWidth + rect.offsetMax.x;
+            rect.anchorMin = new Vector2(leftAnchor, rect.anchorMin.y);
+            rect.anchorMax = new Vector2(rightAnchor, rect.anchorMax.y);
+            rect.offsetMin = new Vector2(left - leftAnchor * parentWidth, rect.offsetMin.y);
+            rect.offsetMax = new Vector2(right - rightAnchor * parentWidth, rect.offsetMax.y);
+        }
+
+        private void FitDialogueToCanvas()
+        {
+            if (dialoguePanelParent == null || dialoguePanelWidth <= 0f || dialoguePanelScale.x <= 0f) return;
+            float canvasWidth = dialoguePanelParent.rect.width;
+            if (canvasWidth <= 0f || Mathf.Approximately(canvasWidth, lastDialogueCanvasWidth)) return;
+
+            lastDialogueCanvasWidth = canvasWidth;
+            float scale = Mathf.Min(1f, canvasWidth / (dialoguePanelWidth * dialoguePanelScale.x));
+            dialoguePanel.localScale = dialoguePanelScale * scale;
+            dialoguePanel.anchoredPosition = new Vector2(dialoguePanel.anchoredPosition.x, dialoguePanelBottomPosition * scale);
+            dialoguePanel.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, canvasWidth / dialoguePanel.localScale.x);
+        }
+
         private void Update()
         {
+            if (IsDialogueActive) FitDialogueToCanvas();
             if (EasternFantasy.UI.SettingsMenuController.BlocksGameplayShortcuts) return;
             if (!IsDialogueActive || Time.frameCount == questChoiceResolvedFrame)
                 return;
@@ -199,6 +263,7 @@ namespace EasternFantasy.Dialogue
             if (portraitRoot != null)
                 portraitRoot.SetActive(true);
             dialogueRoot.SetActive(true);
+            FitDialogueToCanvas();
             ShowAdvanceHint();
 
             DialogueStarted?.Invoke();

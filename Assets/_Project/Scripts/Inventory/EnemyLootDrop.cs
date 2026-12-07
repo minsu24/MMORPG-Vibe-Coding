@@ -1,8 +1,10 @@
 using System;
+using System.Linq;
 using EasternFantasy.CharacterSelection;
 using EasternFantasy.Player;
 using EasternFantasy.Quest;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace EasternFantasy.Inventory
 {
@@ -13,15 +15,23 @@ namespace EasternFantasy.Inventory
         [SerializeField, Range(0f, 1f)] private float dropChance = 1f;
         [SerializeField, Min(1)] private int minimumQuantity = 1;
         [SerializeField, Min(1)] private int maximumQuantity = 1;
+        [Tooltip("Keep a successful drop when the supporting surface has no free landing spot.")]
+        [SerializeField] private bool allowCrowdedLanding;
         [SerializeField] private QuestDefinition stopDroppingAfterQuest;
+        [Tooltip("Guarantee this drop after this many kills while the linked quest needs the item. Zero disables the guarantee.")]
+        [SerializeField, Min(0)] private int guaranteedAfterQuestKills;
 
         public ItemDefinition Item => item;
         public float DropChance => dropChance;
         public int MinimumQuantity => minimumQuantity;
         public int MaximumQuantity => maximumQuantity;
+        internal bool AllowCrowdedLanding => allowCrowdedLanding;
 
         internal bool IsBlockedByQuest(QuestManager quests) => stopDroppingAfterQuest != null && quests != null
             && quests.FindProgress(stopDroppingAfterQuest)?.Status == QuestStatus.Completed;
+
+        internal bool ReachedQuestDropLimit(QuestManager quests) => guaranteedAfterQuestKills > 0 && quests != null
+            && quests.RecordCollectionDropAttempt(stopDroppingAfterQuest, guaranteedAfterQuestKills);
     }
 
     [DisallowMultipleComponent]
@@ -38,6 +48,9 @@ namespace EasternFantasy.Inventory
         [Tooltip("Use only this drop table, skipping the global common material roll.")]
         [SerializeField] private bool overridesCommonLoot;
         public bool OverridesCommonLoot => overridesCommonLoot;
+        internal WorldItemPickup PickupPrefab => pickupPrefab;
+        internal ItemDefinition[] TutorialLoot => drops.Where(drop => drop?.Item?.IsTutorialGoblinLoot == true)
+            .Select(drop => drop.Item).ToArray();
 
         [Tooltip("Only drop weapons that the active player class can equip.")]
         [SerializeField] private bool filterWeaponsByPlayerClass;
@@ -77,12 +90,23 @@ namespace EasternFantasy.Inventory
             if (floor == null) floor = floorCollider;
             CharacterClassId playerClass = PlayerClassRuntime.ActiveDefinition != null
                 ? PlayerClassRuntime.ActiveDefinition.ClassId : CharacterSelectionState.SelectedClass;
-            int dropIndex = 0;
+            // Reserve the landing position for the class weapon before scattering materials.
+            ItemDefinition starter = TutorialLoot.FirstOrDefault(item => item.IsTutorialStarterWeapon && item.CanBeEquippedBy(playerClass));
+            bool placedStarter = starter != null && FirstDropProgress.CanDrop(starter);
+            if (placedStarter) SpawnTutorialLoot(pickupPrefab, gameObject.scene, transform.position, starter, floor);
+            int dropIndex = placedStarter ? 1 : 0;
+            var quests = QuestManager.Instance;
             foreach (EnemyDropEntry drop in drops)
             {
-                if (drop == null || drop.IsBlockedByQuest(QuestManager.Instance)
-                    || !CanDropForClass(drop.Item, playerClass) || !FirstDropProgress.CanDrop(drop.Item) ||
-                    UnityEngine.Random.value > drop.DropChance)
+                if (drop == null || drop.IsBlockedByQuest(quests)
+                    || drop.Item?.IsTutorialStarterWeapon == true
+                    || !CanDropForClass(drop.Item, playerClass) || !FirstDropProgress.CanDrop(drop.Item))
+                    continue;
+
+                bool guaranteed = drop.ReachedQuestDropLimit(quests)
+                    && !FindObjectsByType<WorldItemPickup>(FindObjectsSortMode.None).Any(pickup =>
+                        pickup.gameObject.scene == gameObject.scene && !pickup.IsCollected && pickup.Item == drop.Item);
+                if (!guaranteed && UnityEngine.Random.value > drop.DropChance)
                     continue;
 
                 int minimum = Mathf.Max(1, drop.MinimumQuantity);
@@ -92,17 +116,17 @@ namespace EasternFantasy.Inventory
                 float spacing = Mathf.Max(pickupPrefab.VisualWidth + 0.12f, horizontalScatter);
                 float scatter = dropIndex == 0 ? firstDropOffset : ((dropIndex + 1) / 2) * (dropIndex % 2 == 1 ? spacing : -spacing);
                 dropIndex++;
-                if (!DropPlacement2D.TryFindLanding(floor, transform.position,
+                bool hasFreeLanding = DropPlacement2D.TryFindLanding(floor, transform.position,
                     transform.position.x + scatter, pickupPrefab.VisualWidth * 0.5f,
-                    out Vector3 landing))
+                    out Vector3 landing);
+                if (!hasFreeLanding)
                 {
-                    if (drop.DropChance < 1f)
+                    if (drop.DropChance < 1f && !drop.AllowCrowdedLanding && !guaranteed)
                     {
                         Debug.LogWarning($"No free Floor landing spot for {drop.Item.DisplayName}.", this);
                         continue;
                     }
-                    // Guaranteed loot must still spawn if the landing area is full.
-                    // Its physical drop body will settle on the supporting surface.
+                    // Let the physical drop settle on the supporting surface near the enemy.
                     landing = transform.position;
                 }
 
@@ -111,8 +135,22 @@ namespace EasternFantasy.Inventory
                     transform.position + Vector3.up * spawnHeight,
                     Quaternion.identity);
                 UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(pickup.gameObject, gameObject.scene);
-                pickup.Initialize(drop.Item, quantity, landing);
+                pickup.Initialize(drop.Item, quantity, landing, placeOnLanding: drop.Item.IsTutorialGoblinLoot,
+                    allowCrowdedLanding: !hasFreeLanding && (drop.AllowCrowdedLanding || guaranteed),
+                    protectReward: enemy is PersistentBossController boss && boss.HasOneTimeLoot);
             }
+        }
+
+        internal static WorldItemPickup SpawnTutorialLoot(WorldItemPickup prefab, Scene scene,
+            Vector3 origin, ItemDefinition item, Collider2D floor = null)
+        {
+            if (floor == null) floor = DropPlacement2D.FindSupport(scene, origin);
+            if (!DropPlacement2D.TryFindLanding(floor, origin, origin.x, prefab.VisualWidth * .5f, out var landing))
+                landing = origin;
+            var pickup = Instantiate(prefab, origin + Vector3.up * .35f, Quaternion.identity);
+            SceneManager.MoveGameObjectToScene(pickup.gameObject, scene);
+            pickup.Initialize(item, 1, landing, placeOnLanding: true);
+            return pickup;
         }
 
         private void OnValidate()

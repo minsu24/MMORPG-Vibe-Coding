@@ -116,7 +116,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: 7
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1661600199, guid: 382a68e44daf23649b33f949a0121a8b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -231,7 +231,7 @@ MonoBehaviour:
   nameplateShowDistance: 4
   nameplateHitDuration: 5
   _maxHP: 140
-  _attackPower: 20
+  _attackPower: 30
   _moveSpeed: 1.6
   detectionShape: 1
   _detectRange: 5
@@ -241,7 +241,7 @@ MonoBehaviour:
   patrolMaxWait: 2.5
   patrolMinSpeedFactor: 0.7
   _reward_EXP: 600
-  _rewardYeopjeon: 5
+  _rewardYeopjeon: 30
   currencyPickupPrefab: {fileID: 2418306721129126886, guid: 829c1feb6fac8ac4797d80cee72e4053, type: 3}
   _playerLayer:
     serializedVersion: 2
@@ -278,6 +278,9 @@ MonoBehaviour:
     dropChance: 0.7
     minimumQuantity: 1
     maximumQuantity: 1
+    allowCrowdedLanding: 1
+    stopDroppingAfterQuest: {fileID: 0}
+    guaranteedAfterQuestKills: 0
   spawnHeight: 0.35
   horizontalScatter: 0.65
   firstDropOffset: 0

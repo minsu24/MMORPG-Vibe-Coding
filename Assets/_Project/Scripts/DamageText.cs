@@ -66,6 +66,8 @@ public class DamageText : MonoBehaviour
 
     public void Setup(float damageAmount, bool isCritical)
     {
+        if (MON_SkullMonk.IsDeathCinematicActive || EasternFantasy.Player.PlayerCombatEffect.IsCinematicActive)
+        { gameObject.SetActive(false); Destroy(gameObject); return; }
         textMesh.text = isCritical ? $"CRIT! {damageAmount:F0}" : $"{damageAmount:F0}";
         critical = isCritical;
         textMesh.fontSize = normalFontSize * (critical ? 1.35f : 1f);

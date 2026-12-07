@@ -38,6 +38,7 @@ namespace EasternFantasy.Player
         private float speedBeforeSkill;
         private float basicAttackClipLength;
         private float basicAttackChainAt = float.PositiveInfinity;
+        private float basicAttackWalkAt = float.PositiveInfinity;
         private bool wasKnockedBack;
         private bool stopGroundedSkillMovement;
 
@@ -45,9 +46,19 @@ namespace EasternFantasy.Player
         public bool IsAttacking { get; private set; }
         public bool IsBasicAttackActive { get; private set; }
         public bool IsStationaryAttackActive => IsAttacking && (IsBasicAttackActive || stopGroundedSkillMovement);
+        public bool IsAttackWalkingLocked => IsStationaryAttackActive
+            && (!IsBasicAttackActive || Time.time < basicAttackWalkAt);
         public int BasicAttackSequence { get; private set; }
         public bool CanChainBasicAttack => IsBasicAttackActive && Time.time >= basicAttackChainAt;
+        public bool CanPerformEvasionAction => isActiveAndEnabled
+            && !SanctuaryZone.Contains(transform)
+            && (playerEntity == null || (!playerEntity.IsDead && !playerEntity.isKnockback))
+            && (inputReader == null || inputReader.CanPerformEvasionAction);
+        public bool HasSkillAnimation(string stateName) => animator != null
+            && animator.HasState(0, Animator.StringToHash("Base Layer." + stateName));
         public bool CanPerformCombatAction => isActiveAndEnabled
+            && !SanctuaryZone.Contains(transform)
+            && !SanctuaryZone.Contains(transform)
             && (playerEntity == null || (!playerEntity.IsDead && !playerEntity.isKnockback))
             && (movement == null || (!movement.IsMovementLocked && !movement.IsDashing))
             && (inputReader == null || inputReader.CanPerformCombatAction);
@@ -83,7 +94,7 @@ namespace EasternFantasy.Player
             if (IsBasicAttackActive && !CanPerformCombatAction) CancelBasicAttack();
             if (playerEntity != null && playerEntity.IsDead)
                 return;
-            if (playerEntity != null && playerEntity.isKnockback)
+            if (playerEntity != null && playerEntity.isKnockback && !playerEntity.HasCastSuperArmor)
             {
                 if (!wasKnockedBack) FinishSkillAnimation();
                 wasKnockedBack = true;
@@ -127,6 +138,7 @@ namespace EasternFantasy.Player
             IsBasicAttackActive = true;
             BasicAttackSequence++;
             basicAttackChainAt = float.PositiveInfinity;
+            basicAttackWalkAt = float.PositiveInfinity;
             lockAttackFacing = lockFacing;
             RefreshAttackFacing();
             movement?.StopMovementForGroundedAttack();
@@ -158,7 +170,7 @@ namespace EasternFantasy.Player
                 && current.normalizedTime >= clipTime / basicAttackClipLength;
         }
 
-        public void MarkBasicAttackHit(float recoveryDuration)
+        public void MarkBasicAttackHit(float recoveryDuration, float walkingRecovery = float.PositiveInfinity)
         {
             // A lethal hit can open dialogue and cancel this attack inside ApplyHit.
             // Its remaining callback must not re-lock facing after that cancellation.
@@ -166,6 +178,7 @@ namespace EasternFantasy.Player
             lockAttackFacing = true;
             // Preserve a short follow-through before a skill can replace the basic attack.
             basicAttackChainAt = Time.time + Mathf.Min(0.1f, recoveryDuration * 0.35f);
+            basicAttackWalkAt = Time.time + walkingRecovery;
         }
 
         public bool TryRequestThrow()

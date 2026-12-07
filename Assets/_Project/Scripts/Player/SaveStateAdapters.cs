@@ -12,6 +12,7 @@ namespace EasternFantasy.Inventory
         internal void CaptureSave(SaveGameData data)
         {
             data.equipmentInventoryUnified = true;
+            data.firstWeaponEquipped = HasEquippedFirstWeapon;
             data.caveBellTitleGranted = caveBellTitleGranted;
             data.pendingCaveBellTitle = SaveAssetCatalog.Id(pendingCaveBellTitle);
             data.caveBellTitleTutorialItem = SaveAssetCatalog.Id(CaveBellTitleTutorialItem);
@@ -27,12 +28,19 @@ namespace EasternFantasy.Inventory
         internal void RestoreSave(SaveGameData data)
         {
             initialized = true; items.Clear(); equippedItems.Clear();
+            // Older saves that already reached the village must still be able to leave the tutorial map.
+            HasEquippedFirstWeapon = data.firstWeaponEquipped
+                || EasternFantasy.UI.MapRegionDiscovery.IsSceneVisited("PrologueVilage")
+                || data.scene == "PrologueVilage";
             caveBellTitleGranted = data.caveBellTitleGranted;
             pendingCaveBellTitle = caveBellTitleGranted ? null : SaveAssetCatalog.Resolve<ItemDefinition>(data.pendingCaveBellTitle);
             CaveBellTitleTutorialItem = SaveAssetCatalog.Resolve<ItemDefinition>(data.caveBellTitleTutorialItem);
             foreach (var entry in data.items)
             {
                 var item = SaveAssetCatalog.Resolve<ItemDefinition>(entry.id);
+                // Old Monk saves may already contain the mana-regeneration quest ring.
+                // Substitute its class variant while preserving slot and equipped state.
+                if (item != null && item.IsAccessory) item = item.GetQuestRewardFor(CurrentClass);
                 if (item == null || entry.quantity <= 0) continue;
                 int slot = entry.slot;
                 if (!data.equipmentInventoryUnified && item.Category == ItemCategory.Accessory)
@@ -52,7 +60,11 @@ namespace EasternFantasy.Inventory
                     }
                 }
                 items.Add(new InventoryStack(item, entry.quantity, slot));
-                if (entry.equipped && CanEquip(item)) equippedItems[item.EquipmentSlot] = item;
+                if (entry.equipped && CanEquip(item))
+                {
+                    equippedItems[item.EquipmentSlot] = item;
+                    if (item.IsTutorialStarterWeapon) HasEquippedFirstWeapon = true;
+                }
                 if (entry.secondRingEquipped && item.EquipmentSlot == EquipmentSlot.Ring && CanEquip(item) &&
                     (!entry.equipped || entry.quantity >= 2))
                     equippedItems[EquipmentSlot.Ring2] = item;
@@ -102,10 +114,12 @@ namespace EasternFantasy.Skill
             data.skillPoints = skillPoints;
             foreach (var pair in skillLevels) data.skills.Add(new SavedSkill { id = SaveAssetCatalog.Id(pair.Key), level = pair.Value });
             data.quickSlots = quickSlots.Select(SaveAssetCatalog.Id).ToArray();
+            data.classSkillShortcutUsed = HasUsedClassSkillShortcut;
         }
         internal void RestoreSave(SaveGameData data)
         {
             skillPoints = Mathf.Max(0, data.skillPoints);
+            HasUsedClassSkillShortcut = data.classSkillShortcutUsed;
             skillLevels.Clear(); companionSkills.Clear(); companionCooldownEnds.Clear(); EnsureSkillState();
             foreach (var entry in data.skills)
             {
@@ -148,7 +162,9 @@ namespace EasternFantasy.Quest
     {
         internal void CaptureSave(SaveGameData data)
         {
-            foreach (var quest in quests) data.quests.Add(new SavedQuest { id = SaveAssetCatalog.Id(quest.Definition), amount = quest.CurrentAmount, status = (int)quest.Status });
+            foreach (var quest in quests)
+                data.quests.Add(new SavedQuest { id = SaveAssetCatalog.Id(quest.Definition), amount = quest.CurrentAmount,
+                    status = (int)quest.Status, collectionDropAttempts = quest.CollectionDropAttempts });
         }
         internal void RestoreSave(SaveGameData data)
         {
@@ -158,7 +174,8 @@ namespace EasternFantasy.Quest
             {
                 var definition = SaveAssetCatalog.Resolve<QuestDefinition>(entry.id);
                 if (definition == null) continue;
-                quests.Add(new QuestProgress(definition) { CurrentAmount = Mathf.Clamp(entry.amount, 0, definition.RequiredAmount), Status = (QuestStatus)Mathf.Clamp(entry.status, 0, 2) });
+                quests.Add(new QuestProgress(definition) { CurrentAmount = Mathf.Clamp(entry.amount, 0, definition.RequiredAmount),
+                    Status = (QuestStatus)Mathf.Clamp(entry.status, 0, 2), CollectionDropAttempts = Mathf.Max(0, entry.collectionDropAttempts) });
                 EasternFantasy.UI.MapRegionDiscovery.RevealQuestDestinations(definition);
             }
             BindCollectionInventory();
@@ -177,7 +194,7 @@ namespace EasternFantasy.Quest
             StopAllCoroutines();
             if (Relic != null) Destroy(Relic.gameObject);
             Relic = null; inspectingInventory = null;
-            offerPending = inspecting = claiming = explanationPending = equipmentPresentationPending = false;
+            inspecting = claiming = explanationPending = equipmentPresentationPending = false;
             defeated = data.toadDefeated; hasDeathPosition = data.toadHasPosition; deathPosition = data.toadPosition;
             RefreshBindings(); RefreshProgress();
         }

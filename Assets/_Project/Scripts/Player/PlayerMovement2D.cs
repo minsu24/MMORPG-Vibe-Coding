@@ -56,6 +56,23 @@ namespace EasternFantasy.Player
         private int dashEnemyMask;
 
         public bool IsGrounded { get; private set; }
+        public bool CanDropThrough
+        {
+            get
+            {
+                if (!IsGrounded || IsMovementLocked || IsDashing) return false;
+                bool hasSupport = false;
+                // At seams, every supporting collider must allow dropping.
+                for (int i = 0; i < groundHitCount; i++)
+                {
+                    RaycastHit2D hit = groundHits[i];
+                    if (!IsSupportingGroundHit(hit)) continue;
+                    if (!IsOneWayPlatform(hit.collider)) return false;
+                    hasSupport = true;
+                }
+                return hasSupport;
+            }
+        }
         // Measured from an executed jump, not the buffered input or a ledge fall.
         public bool IsInJumpEvadeWindow(float minimumAge, float maximumAge)
         {
@@ -165,26 +182,20 @@ namespace EasternFantasy.Player
                 || bodyCollider.bounds.min.y >= hit.collider.bounds.max.y - settings.GroundCheckDistance;
         }
 
+        private bool IsSupportingGroundHit(RaycastHit2D hit) =>
+            IsGroundHit(hit) && hit.distance <= supportDistance + 0.01f;
+
         private bool TryDropThrough()
         {
-            // Every surface actually supporting the player must allow dropping.
-            // This also handles the seam between adjacent platform colliders.
+            if (!CanDropThrough) return false;
             for (int i = 0; i < groundHitCount; i++)
             {
                 RaycastHit2D hit = groundHits[i];
-                if (!IsGroundHit(hit) || hit.distance > supportDistance + 0.01f) continue;
-                if (!IsOneWayPlatform(hit.collider)) return false;
-            }
-            bool dropped = false;
-            for (int i = 0; i < groundHitCount; i++)
-            {
-                RaycastHit2D hit = groundHits[i];
-                if (!IsGroundHit(hit) || hit.distance > supportDistance + 0.01f) continue;
+                if (!IsSupportingGroundHit(hit)) continue;
                 ignoredPlatforms.Add(hit.collider);
                 Physics2D.IgnoreCollision(bodyCollider, hit.collider, true);
-                dropped = true;
             }
-            return dropped;
+            return true;
         }
 
         private void RestorePlatformCollisions(bool restoreAll = false)
@@ -207,6 +218,10 @@ namespace EasternFantasy.Player
         public bool CanDash => isActiveAndEnabled && body != null && bodyCollider != null
             && !IsMovementLocked && !IsDashing && !isPadJumping && playerEntity != null
             && !playerEntity.IsDead && !playerEntity.isKnockback;
+
+        // Casters must verify that any current movement lock/dash belongs to their own skill.
+        public bool CanDashAfterSkillCancel => isActiveAndEnabled && body != null && bodyCollider != null
+            && !isPadJumping && playerEntity != null && !playerEntity.IsDead && !playerEntity.isKnockback;
 
         public bool BeginDash(float direction, float distance, float duration)
         {
@@ -472,7 +487,8 @@ namespace EasternFantasy.Player
             Vector2 velocity = body.linearVelocity;
             float moveSpeed = playerEntity != null ? playerEntity.Speed : settings.MoveSpeed;
             bool canMove = playerEntity == null || (!playerEntity.IsDead && !playerEntity.isKnockback);
-            if (canMove) velocity.x = IsGroundedAttackMovementLocked ? 0f : moveInput * moveSpeed;
+            bool walkingLocked = IsGrounded && playerIdleAnimation != null && playerIdleAnimation.IsAttackWalkingLocked;
+            if (canMove) velocity.x = walkingLocked ? 0f : moveInput * moveSpeed;
             else
             {
                 ClearInput();

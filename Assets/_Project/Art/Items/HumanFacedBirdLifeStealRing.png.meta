@@ -1,0 +1,442 @@
+fileFormatVersion: 2
+guid: 792a622032ea16346ade902a05076620
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7894101401840984158
+    second: HumanFacedBirdLifeStealRing_0
+  - first:
+      213: -1894772029403975291
+    second: HumanFacedBirdLifeStealRing_1
+  - first:
+      213: 9062340849181665426
+    second: HumanFacedBirdLifeStealRing_2
+  - first:
+      213: -4696913052840245930
+    second: HumanFacedBirdLifeStealRing_3
+  - first:
+      213: -5157430903355810336
+    second: HumanFacedBirdLifeStealRing_4
+  - first:
+      213: -6070049953032116139
+    second: HumanFacedBirdLifeStealRing_5
+  - first:
+      213: -1560276262653134692
+    second: HumanFacedBirdLifeStealRing_6
+  - first:
+      213: 5673421427384791216
+    second: HumanFacedBirdLifeStealRing_7
+  - first:
+      213: 2865525453943527192
+    second: HumanFacedBirdLifeStealRing_8
+  - first:
+      213: 5326196667434240952
+    second: HumanFacedBirdLifeStealRing_9
+  - first:
+      213: 6953597232577245580
+    second: HumanFacedBirdLifeStealRing_10
+  - first:
+      213: -5472046721233933872
+    second: HumanFacedBirdLifeStealRing_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HumanFacedBirdLifeStealRing_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1219
+        height: 1220
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5025a5766b7d8d60800000000000000
+      internalID: 7894101401840984158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HumanFacedBirdLifeStealRing_1
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 1174
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 581b701d0ea64b5e0800000000000000
+      internalID: -1894772029403975291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HumanFacedBirdLifeStealRing_2
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 1175
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2982cfcecf6e3cd70800000000000000
+      internalID: 9062340849181665426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HumanFacedBirdLifeStealRing_3
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 1154
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 655cf88b67631deb0800000000000000
+      internalID: -4696913052840245930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HumanFacedBirdLifeStealRing_4
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 1136
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eddadb2bef1d68b0800000000000000
+      internalID: -5157430903355810336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HumanFacedBirdLifeStealRing_5
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 1124
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 558e4ac6ab9d2cba0800000000000000
+      internalID: -6070049953032116139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HumanFacedBirdLifeStealRing_6
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 1126
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c98f51d7109c85ae0800000000000000
+      internalID: -1560276262653134692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HumanFacedBirdLifeStealRing_7
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 1134
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b03c58aaba0cbe40800000000000000
+      internalID: 5673421427384791216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HumanFacedBirdLifeStealRing_8
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 570
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 817d429d73464c720800000000000000
+      internalID: 2865525453943527192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HumanFacedBirdLifeStealRing_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 310
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bb894e46a37ae940800000000000000
+      internalID: 5326196667434240952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HumanFacedBirdLifeStealRing_10
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 182
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c81f7ee57d3208060800000000000000
+      internalID: 6953597232577245580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HumanFacedBirdLifeStealRing_11
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 144
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d9a28acf726f04b0800000000000000
+      internalID: -5472046721233933872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      HumanFacedBirdLifeStealRing_0: 7894101401840984158
+      HumanFacedBirdLifeStealRing_1: -1894772029403975291
+      HumanFacedBirdLifeStealRing_10: 6953597232577245580
+      HumanFacedBirdLifeStealRing_11: -5472046721233933872
+      HumanFacedBirdLifeStealRing_2: 9062340849181665426
+      HumanFacedBirdLifeStealRing_3: -4696913052840245930
+      HumanFacedBirdLifeStealRing_4: -5157430903355810336
+      HumanFacedBirdLifeStealRing_5: -6070049953032116139
+      HumanFacedBirdLifeStealRing_6: -1560276262653134692
+      HumanFacedBirdLifeStealRing_7: 5673421427384791216
+      HumanFacedBirdLifeStealRing_8: 2865525453943527192
+      HumanFacedBirdLifeStealRing_9: 5326196667434240952
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

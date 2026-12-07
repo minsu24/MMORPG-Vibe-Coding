@@ -43,6 +43,7 @@ namespace EasternFantasy.Player
 
         private PlayerMovement2D playerController;
         private SwordswomanDrawingAttack drawingAttack;
+        private MonkSkillCaster monkSkillCaster;
         private PlayerProgression playerProgression;
         private PlayerSkillSystem playerSkillSystem;
         private PlayerInventory playerInventory;
@@ -114,12 +115,16 @@ namespace EasternFantasy.Player
         public float DamageReduction => Mathf.Clamp(baseDamageReduction +
             (activeDamageReduction + (reductionPotion != null ? reductionPotion.UseAmount : 0f)
                 + (playerInventory != null ? playerInventory.EquippedDamageReduction : 0f)) * 100f, 0f, 100f);
-        public float LifeStealRate => lifeStealRate;
+        public float LifeStealRate => Mathf.Clamp01(lifeStealRate
+            + (playerInventory != null ? playerInventory.EquippedLifeStealRate : 0f));
         public float CriticalChance => criticalChance;
         public float CriticalDamageMultiplier => criticalDamageMultiplier;
         public string ClassName => statGrowth != null ? statGrowth.ClassName : "DOSA";
         public string ResourceName => statGrowth != null ? statGrowth.ResourceName : "MP";
         public bool IsDead => HP <= 0f;
+        public bool HasCastSuperArmor => !IsDead
+            && ((drawingAttack != null && drawingAttack.IsActive)
+                || (monkSkillCaster != null && monkSkillCaster.IsCastingEnergyWave));
         public bool IsCrowdControlImmune => playerController != null && playerController.IsDashing;
         public bool IsDamageImmune => isInvincible || IsCrowdControlImmune;
         public bool AdminInvulnerability { get; internal set; }
@@ -145,6 +150,7 @@ namespace EasternFantasy.Player
             playerLayer = LayerMask.NameToLayer("Player");
             playerController =   GetComponent<PlayerMovement2D>();
             drawingAttack = GetComponent<SwordswomanDrawingAttack>();
+            monkSkillCaster = GetComponent<MonkSkillCaster>();
             spriteRenderers = GetComponentsInChildren<SpriteRenderer>(true);
         }
 
@@ -286,8 +292,9 @@ namespace EasternFantasy.Player
 
         public void ApplyLifeSteal(float dealtDamage)
         {
-            if (dealtDamage > 0f && lifeStealRate > 0f && !IsDead)
-                HP += dealtDamage * lifeStealRate;
+            float rate = LifeStealRate;
+            if (dealtDamage > 0f && rate > 0f && !IsDead)
+                HP += dealtDamage * rate;
         }
 
         public bool RestoreHealth(float amount)
@@ -475,8 +482,8 @@ namespace EasternFantasy.Player
         public void ApplyKnockback(float direction)
         {
             if (IsDead || IsCrowdControlImmune) return;
-            // Drawing has super armor, while damage and post-hit invincibility still apply.
-            if (drawingAttack != null && drawingAttack.IsActive)
+            // Burst casts resist hit interruption; damage and normal post-hit invincibility still apply.
+            if (HasCastSuperArmor)
             {
                 StartCoroutine(InvincibleCoroutine());
                 return;

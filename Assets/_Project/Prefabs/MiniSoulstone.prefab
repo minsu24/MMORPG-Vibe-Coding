@@ -127,3 +127,4 @@ MonoBehaviour:
   respawnOffset: {x: 1.5, y: 1.6}
   interactionRange: 2.5
   framesPerSecond: 8
+  autoActivateOnEntry: 1

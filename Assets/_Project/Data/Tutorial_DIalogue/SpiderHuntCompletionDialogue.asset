@@ -20,6 +20,11 @@ MonoBehaviour:
       \uB355\uBD84\uC5D0 \uB3D9\uAD74\uC744 \uBE60\uC838\uB098\uAC08 \uC218 \uC788\uAC8C
       \uB418\uC5C8\uC2B5\uB2C8\uB2E4. \uC815\uB9D0 \uAC10\uC0AC\uD569\uB2C8\uB2E4."
     classOverrides: []
+    firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
   - speaker: 1
     text: "\uC694\uAD34\uB97C \uC7A1\uC73C\uC2DC\uB294 \uBAA8\uC2B5\uC744 \uBCF4\uB2C8
       \uB3C4\uB825\uC774 \uB192\uC73C\uC2E0 \uBD84 \uAC19\uC2B5\uB2C8\uB2E4..."
@@ -30,20 +35,30 @@ MonoBehaviour:
     - characterClass: 2
       text: "\uC694\uAD34\uB97C \uC7A1\uC73C\uC2DC\uB294 \uBAA8\uC2B5\uC744 \uBCF4\uB2C8
         \uC218\uD589\uC744 \uB9CE\uC774 \uD558\uC168\uB098 \uBD05\uB2C8\uB2E4.."
+    firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
   - speaker: 0
     text: "\uAD1C\uCC2E\uC73C\uC2ED\uB2C8\uAE4C? "
     classOverrides:
     - characterClass: 2
       text: "\uAD1C\uCC2E\uC73C\uC138\uC694?"
+    firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
   - speaker: 1
-    text: "\uC608... \uC55E\uC5D0 \uAC15\uB825\uD55C \uB450\uAEBC\uBE44\uAC00 \uC788\uB294\uB370
-      \uC81C \uD798\uC73C\uB860 \uB3C4\uC800\uD788 \uC774\uAE38 \uC218\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4."
+    text: "\uC608\u2026 \uB2E4\uCE5C \uACF3\uC740 \uC26C\uBA74 \uB098\uC744 \uAC81\uB2C8\uB2E4.
+      \uB3C4\uC640\uC8FC\uC154\uC11C \uC815\uB9D0 \uAC10\uC0AC\uD569\uB2C8\uB2E4.
+      \uC774\uAC74 \uC791\uC740 \uBCF4\uB2F5\uC774\uB2C8 \uBC1B\uC544 \uC8FC\uC138\uC694."
     classOverrides: []
-  - speaker: 0
-    text: "\uC81C\uAC00 \uCC98\uB9AC\uD558\uACA0\uC2B5\uB2C8\uB2E4. "
-    classOverrides:
-    - characterClass: 2
-      text: "\uC81C\uAC00.. \uD574\uBCFC\uAC8C\uC694!"
-  - speaker: 1
-    text: "\uBD80\uB514 \uC870\uC2EC\uD558\uC2DC\uAE38..."
-    classOverrides: []
+    firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
+  useDefaultTypingSpeedForVoice: 0
+  completionExperience: 0

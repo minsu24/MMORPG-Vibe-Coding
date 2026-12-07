@@ -115,7 +115,7 @@ namespace EasternFantasy.UI
                 return;
             ItemDefinition item = inventory != null ? inventory.GetEquipped(slot) : null;
             if (item != null)
-                tooltip?.Show(item, inventory);
+                tooltip?.Show(item, inventory, transform as RectTransform);
         }
 
         public void OnPointerExit(PointerEventData eventData)

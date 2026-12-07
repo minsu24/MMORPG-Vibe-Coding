@@ -16,11 +16,14 @@ namespace EasternFantasy.UI
 
         private PlayerInventory inventory;
         private int slotIndex;
+        private QuickSlotDragUI slotDrag;
 
         public void Initialize(PlayerInventory playerInventory, int index)
         {
             inventory = playerInventory;
             slotIndex = index;
+            slotDrag = GetComponent<QuickSlotDragUI>() ?? gameObject.AddComponent<QuickSlotDragUI>();
+            slotDrag.Initialize(() => GetItem());
             if (hotkeyText != null)
                 hotkeyText.text = (index + 1).ToString();
             Refresh();
@@ -52,6 +55,16 @@ namespace EasternFantasy.UI
 
         public void OnDrop(PointerEventData eventData)
         {
+            var quickSource = eventData.pointerDrag != null
+                ? eventData.pointerDrag.GetComponent<QuickConsumableSlotUI>() : null;
+            if (quickSource != null)
+            {
+                if (inventory != null && quickSource.inventory == inventory
+                    && quickSource.slotDrag != null && quickSource.slotDrag.IsDragging
+                    && quickSource.slotDrag.Content == quickSource.GetItem())
+                    inventory.SwapConsumableSlots(quickSource.slotIndex, slotIndex);
+                return;
+            }
             InventorySlotUI source = eventData.pointerDrag != null
                 ? eventData.pointerDrag.GetComponent<InventorySlotUI>() : null;
             if (source != null && inventory != null)
@@ -60,6 +73,7 @@ namespace EasternFantasy.UI
 
         public void OnPointerClick(PointerEventData eventData)
         {
+            if (eventData.dragging) return;
             if (inventory == null)
                 return;
             if ((eventData.button == PointerEventData.InputButton.Left || eventData.button == PointerEventData.InputButton.Right)
@@ -72,5 +86,7 @@ namespace EasternFantasy.UI
                 else inventory.TryUseConsumableSlot(slotIndex);
             }
         }
+        private ItemDefinition GetItem() => inventory != null && slotIndex >= 0
+            && slotIndex < inventory.ConsumableSlots.Count ? inventory.ConsumableSlots[slotIndex] : null;
     }
 }

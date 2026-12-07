@@ -13,15 +13,15 @@ namespace EasternFantasy.Opening
     public sealed class OpeningCutsceneManager : MonoBehaviour
     {
         public const string SceneName = "OpeningCutscene";
-        private const string SeenKey = "Opening.Seen.v1";
+        private const string SeenKey = "Opening.SeenBeforeGameplay";
         private const string SubtitlesKey = "Opening.Subtitles";
-        private static bool replayRequested;
+        private static bool sceneLoadRequested;
+        private static string pendingGameplayScene;
         private static readonly int CameraData = Shader.PropertyToID("_CameraData");
         private static readonly int EffectData = Shader.PropertyToID("_EffectData");
         private static readonly int WipeData = Shader.PropertyToID("_WipeData");
 
         [SerializeField] private OpeningSceneData[] scenes;
-        [SerializeField] private string firstDestination = "MainScreen";
         [SerializeField] private string replayDestination = "MainScreen";
         [SerializeField] private bool allowNextScene = true;
         [SerializeField] private RawImage artwork;
@@ -52,31 +52,58 @@ namespace EasternFantasy.Opening
         private int activeSubtitle = -2;
         private Vector2 subtitleRestPosition;
 
+        public static bool HasSeen => PlayerPrefs.GetInt(SeenKey, 0) == 1;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetPlaybackRequest() => replayRequested = false;
+        private static void ResetPlaybackRequest()
+        {
+            sceneLoadRequested = false;
+            pendingGameplayScene = null;
+        }
+
+        public static bool TryPlayBeforeGameplay(string gameplayScene)
+        {
+            if (HasSeen || string.IsNullOrWhiteSpace(gameplayScene) || !Application.CanStreamedLevelBeLoaded(gameplayScene))
+                return false;
+
+            return RequestPlayback(gameplayScene);
+        }
 
         public static void ReplayFromTitle()
         {
-            if (replayRequested) return;
+            if (HasSeen) RequestPlayback(null);
+        }
+
+        private static bool RequestPlayback(string gameplayScene)
+        {
+            if (sceneLoadRequested) return true;
             if (!Application.CanStreamedLevelBeLoaded(SceneName))
             {
                 Debug.LogError("빌드 씬 목록에 OpeningCutscene을 추가하세요.");
-                return;
+                return false;
             }
 
-            replayRequested = true;
+            pendingGameplayScene = gameplayScene;
+            sceneLoadRequested = true;
             SceneManager.LoadScene(SceneName);
+            return true;
         }
 
         private IEnumerator Start()
         {
-            bool replay = replayRequested;
-            replayRequested = false;
-            bool seen = PlayerPrefs.GetInt(SeenKey, 0) == 1;
-            // 에디터에서 전용 씬을 직접 열고 재생하면 언제든 연출을 확인할 수 있습니다.
-            bool preview = Application.isEditor && !replay;
-            bool play = replay || preview || !seen;
-            string destination = replay || (seen && !preview) ? replayDestination : firstDestination;
+            foreach (var button in FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (button.gameObject.scene != gameObject.scene || button == nextHitArea) continue;
+                var label = button.GetComponentInChildren<TMP_Text>(true);
+                if (label == null) continue;
+                string control = button == nextSceneButton ? "Next" : button.name;
+                if (control == "Next" || control == "Skip" || control == "Subtitles")
+                    OrnateCornerButton.PlacePlayback(button, label, control);
+            }
+            string gameplayScene = pendingGameplayScene;
+            ResetPlaybackRequest();
+            bool firstPlay = gameplayScene != null;
+            string destination = gameplayScene ?? replayDestination;
             fadePanel.alpha = 1f;
 
             if (!Application.CanStreamedLevelBeLoaded(destination))
@@ -85,53 +112,58 @@ namespace EasternFantasy.Opening
                 yield break;
             }
 
-            if (play)
+            yield return PlayOpening(firstPlay);
+            if (firstPlay && PortalSceneTransition.TryLoad(destination, null, showLoadingScreen: true))
+                yield break;
+
+            yield return SceneManager.LoadSceneAsync(destination);
+        }
+
+        private IEnumerator PlayOpening(bool recordFirstPlay)
+        {
+            showSubtitles = PlayerPrefs.GetInt(SubtitlesKey, 1) == 1;
+            AudioListener.volume = PlayerPrefs.GetFloat("Settings.MasterVolume", 1f);
+            nextHitArea.gameObject.SetActive(allowNextScene);
+            if (nextSceneButton != null) nextSceneButton.gameObject.SetActive(allowNextScene);
+            if (allowNextScene && nextSceneClip != null)
             {
-                showSubtitles = PlayerPrefs.GetInt(SubtitlesKey, 1) == 1;
-                AudioListener.volume = PlayerPrefs.GetFloat("Settings.MasterVolume", 1f);
-                nextHitArea.gameObject.SetActive(allowNextScene);
-                if (nextSceneButton != null) nextSceneButton.gameObject.SetActive(allowNextScene);
-                if (allowNextScene && nextSceneClip != null)
-                {
-                    UIButtonClickAudio.SuppressDefaultClick(nextHitArea);
-                    nextSceneAudio = gameObject.AddComponent<AudioSource>();
-                    nextSceneAudio.playOnAwake = false;
-                    nextSceneAudio.spatialBlend = 0f;
-                    nextSceneAudio.clip = nextSceneClip;
-                    nextSceneAudio.volume = 0.45f;
-                }
-                RefreshSubtitleButton();
-                subtitleRestPosition = subtitleText.rectTransform.anchoredPosition;
-                illustration = new Material(illustrationMaterial);
-                artwork.material = illustration;
-                video.frameReady += OnVideoFrame;
-                video.loopPointReached += OnVideoEnd;
-                video.errorReceived += OnVideoError;
-                video.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
-                video.audioOutputMode = VideoAudioOutputMode.AudioSource;
-                video.controlledAudioTrackCount = 1;
-                video.SetTargetAudioSource(0, videoAudio);
+                UIButtonClickAudio.SuppressDefaultClick(nextHitArea);
+                nextSceneAudio = gameObject.AddComponent<AudioSource>();
+                nextSceneAudio.playOnAwake = false;
+                nextSceneAudio.spatialBlend = 0f;
+                nextSceneAudio.clip = nextSceneClip;
+                nextSceneAudio.volume = 0.45f;
+            }
+            RefreshSubtitleButton();
+            subtitleRestPosition = subtitleText.rectTransform.anchoredPosition;
+            illustration = new Material(illustrationMaterial);
+            artwork.material = illustration;
+            video.frameReady += OnVideoFrame;
+            video.loopPointReached += OnVideoEnd;
+            video.errorReceived += OnVideoError;
+            video.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
+            video.audioOutputMode = VideoAudioOutputMode.AudioSource;
+            video.controlledAudioTrackCount = 1;
+            video.SetTargetAudioSource(0, videoAudio);
 
-                bool playedScene = false;
-                foreach (OpeningSceneData scene in scenes)
-                {
-                    if (skipAll) break;
-                    if (scene == null) continue;
-                    advance = false;
-                    yield return PlayScene(scene);
-                    playedScene = true;
-                }
+            bool playedScene = false;
+            foreach (OpeningSceneData scene in scenes)
+            {
+                if (skipAll) break;
+                if (scene == null) continue;
+                advance = false;
+                yield return PlayScene(scene);
+                playedScene = true;
+            }
 
-                if (!replay && !preview && !seen && (playedScene || skipAll))
-                {
-                    PlayerPrefs.SetInt(SeenKey, 1);
-                    PlayerPrefs.Save();
-                }
+            if (recordFirstPlay && (playedScene || skipAll))
+            {
+                PlayerPrefs.SetInt(SeenKey, 1);
+                PlayerPrefs.Save();
             }
 
             finishing = true;
             bgm.Stop();
-            yield return SceneManager.LoadSceneAsync(destination);
         }
 
         private void Update()

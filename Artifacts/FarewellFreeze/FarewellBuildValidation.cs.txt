@@ -1,0 +1,102 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using EasternFantasy.Player;
+using EasternFantasy.Skill;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+// Temporary standalone regression fixture; removed from Assets after the QA build.
+public sealed class FarewellBuildValidation : MonoBehaviour
+{
+    public GameObject monkPrefab, swordPrefab;
+    public string reportDirectory;
+    public string editorScenario = "monk";
+    private PlayerEntity actor;
+    private bool walking, faultInjected;
+    private float started;
+    private string scenario, report;
+    private const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+    private static T Field<T>(object owner, string name) => (T)owner.GetType().GetField(name, Hidden).GetValue(owner);
+    private IEnumerator Start()
+    {
+        DontDestroyOnLoad(gameObject);
+        Application.runInBackground = true;
+        started = Time.realtimeSinceStartup;
+        var args = Environment.GetCommandLineArgs();
+        scenario = Array.IndexOf(args, "-farewellCase") >= 0 ? args[Array.IndexOf(args, "-farewellCase") + 1] : editorScenario;
+        Directory.CreateDirectory(reportDirectory);
+        report = Path.Combine(reportDirectory, scenario + ".txt");
+        File.WriteAllText(report, "Standalone farewell regression: " + scenario + "\n");
+        yield return SceneManager.LoadSceneAsync("OldTemple - Center");
+        var root = new GameObject("Inactive QA spawn"); root.SetActive(false);
+        var clone = Instantiate(scenario == "sword" ? swordPrefab : monkPrefab, root.transform);
+        DestroyImmediate(clone.GetComponent<PlayerClassRuntime>());
+        clone.SetActive(false); clone.transform.SetParent(null); Destroy(root);
+        clone.SetActive(true);
+        actor = clone.GetComponent<PlayerEntity>(); actor.isInvincible = true;
+        actor.Energy?.Gain(1000); actor.RestoreMana(1000);
+        yield return null;
+        var boss = FindFirstObjectByType<MON_SkullMonk>();
+        Check(boss != null, "Real boss loaded");
+        typeof(EnemyController).GetField("player", Hidden).SetValue(boss, actor.gameObject);
+        typeof(EnemyController).GetField("playerController", Hidden).SetValue(boss, actor.GetComponent<PlayerMovement2D>());
+        typeof(EnemyController).GetField("playerEntity", Hidden).SetValue(boss, actor);
+        typeof(MON_SkullMonk).GetField("requireIntroDialogue", Hidden).SetValue(boss, false);
+        boss.Speed = 0f; // Keep the lethal-hit target in range during the long charge.
+        typeof(EnemyController).GetField("_moveSpeed", Hidden).SetValue(boss, 0f);
+        typeof(MON_SkullMonk).GetMethod("FinishAttack", Hidden).Invoke(boss, null);
+        typeof(MON_SkullMonk).GetField("nextAttackAt", Hidden).SetValue(boss, float.PositiveInfinity);
+        actor.GetComponent<PlayerMovement2D>().TeleportTo(boss.transform.position + new Vector3(-4,-1,0), Quaternion.identity);
+        typeof(PlayerInputReader).GetField("hasFocus", Hidden).SetValue(actor.GetComponent<PlayerInputReader>(), true);
+        boss.HP = 1;
+        yield return new WaitForSecondsRealtime(.2f);
+        actor.GetComponent<PlayerIdleAnimation>().SetCinematicMovement(1, false);
+        var caster = scenario == "sword" ? (MonoBehaviour)actor.GetComponent<SwordswomanSkillCaster>() : actor.GetComponent<MonkSkillCaster>();
+        var skill = Field<SkillDefinition>(caster, scenario == "sword" ? "drawingSkill" : "energyWaveSkill");
+        Field<Dictionary<SkillDefinition,int>>(actor.GetComponent<PlayerSkillSystem>(), "skillLevels")[skill] = 1;
+        bool cast = scenario == "sword" ? ((SwordswomanSkillCaster)caster).TryCast(skill) : ((MonkSkillCaster)caster).TryCast(skill);
+        Check(cast, "Real skill cast");
+        float end = Time.realtimeSinceStartup + 10;
+        while (!MON_SkullMonk.IsDeathCinematicActive && Time.realtimeSinceStartup < end) yield return null;
+        File.AppendAllText(report, "DIAGNOSTIC player=" + actor.transform.position + " boss=" + boss.transform.position + " hp=" + boss.HP + " facing=" + actor.GetComponent<PlayerIdleAnimation>().FacingDirectionX + "\n");
+        Check(MON_SkullMonk.IsDeathCinematicActive, "Skill delivered lethal hit");
+        end = Time.realtimeSinceStartup + 35;
+        while (MON_SkullMonk.IsDeathCinematicActive && Time.realtimeSinceStartup < end)
+        {
+            var dialogue = EasternFantasy.Dialogue.DialogueManager.Instance;
+            if (dialogue != null && dialogue.IsDialogueActive) dialogue.Advance();
+            if (scenario == "fault" && !faultInjected)
+            {
+                var overlay = Field<GameObject>(boss, "deathOverlay");
+                if (overlay != null) { DestroyImmediate(overlay); faultInjected = true; }
+            }
+            yield return null;
+        }
+        Check(!MON_SkullMonk.IsDeathCinematicActive, "Farewell completed or recovered from injected failure");
+        Check(Time.timeScale > 0f, "Gameplay time resumed");
+        Check(!actor.GetComponent<PlayerMovement2D>().IsMovementLocked, "Movement lock released");
+        Check(actor.GetComponent<Rigidbody2D>().constraints == RigidbodyConstraints2D.FreezeRotation, "Original physics constraints restored");
+        Check(actor.GetComponent<PlayerInputReader>().CanControlGameplay, "Gameplay input available");
+        Check(caster.enabled && !PlayerCombatEffect.IsCinematicActive, "Combat restored");
+        float x = actor.transform.position.x;
+        walking = true;
+        yield return new WaitForSecondsRealtime(.4f);
+        walking = false;
+        Check(Mathf.Abs(actor.transform.position.x - x) > .2f, "Player physically walked after farewell");
+        File.AppendAllText(report, "COMPLETE\n");
+        Application.Quit(0);
+    }
+    private void LateUpdate()
+    {
+        if (walking && actor != null) actor.GetComponent<PlayerMovement2D>().SetMoveInput(-1);
+        if (Time.realtimeSinceStartup - started > 70) { File.AppendAllText(report, "FAIL timeout\n"); Application.Quit(2); }
+    }
+    private void Check(bool success, string message)
+    {
+        File.AppendAllText(report, (success ? "PASS " : "FAIL ") + message + "\n");
+        if (!success) { Application.Quit(1); throw new InvalidOperationException(message); }
+    }
+}

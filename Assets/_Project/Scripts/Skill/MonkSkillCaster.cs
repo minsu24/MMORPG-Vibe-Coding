@@ -8,7 +8,7 @@ namespace EasternFantasy.Skill
     [DisallowMultipleComponent]
     [RequireComponent(typeof(MonkEnergy))]
     [RequireComponent(typeof(PlayerEntity))]
-    public sealed class MonkSkillCaster : MonoBehaviour, IPlayerSkillCaster
+    public sealed class MonkSkillCaster : MonoBehaviour, IPlayerSkillCaster, IPlayerEvasionSkillCaster, ISkillCooldownReset
     {
         [SerializeField] private SkillDefinition straightPunchSkill;
         [SerializeField] private SkillDefinition parrySkill;
@@ -39,6 +39,7 @@ namespace EasternFantasy.Skill
         private readonly Collider2D[] hitBuffer = new Collider2D[32];
         private readonly HashSet<EnemyController> hitEnemies = new HashSet<EnemyController>();
         private readonly Dictionary<SkillDefinition, float> cooldownEnds = new Dictionary<SkillDefinition, float>();
+        public void ResetSkillCooldowns() => cooldownEnds.Clear();
         private PlayerEntity entity;
         private MonkEnergy energy;
         private PlayerSkillSystem skillSystem;
@@ -53,6 +54,7 @@ namespace EasternFantasy.Skill
         private Coroutine dashRoutine;
         private Coroutine waveRoutine;
         private MonkEnergyWave activeWave;
+        public bool IsCastingEnergyWave => waveRoutine != null;
         private PlayerMovement2D movement;
         private bool wavePending;
         private float waveDirection;
@@ -65,6 +67,8 @@ namespace EasternFantasy.Skill
         private float punchHitWindowEnd;
         private float punchDamage;
         private bool punchCritical;
+        private SkillResourcePayment.Payment punchPayment, wavePayment;
+        public bool IsEvasionSkill(SkillDefinition skill) => skill != null && skill == dashSkill;
 
         private struct PunchHit
         {
@@ -92,6 +96,7 @@ namespace EasternFantasy.Skill
 
         public bool TryCast(SkillDefinition skill)
         {
+            if (IsEvasionSkill(skill)) return TryDash();
             if (!isActiveAndEnabled || !animationController.CanPerformCombatAction
                 || skill == null || entity.IsDead || entity.isKnockback || Time.timeScale <= 0f
                 || skillSystem == null || skillSystem.GetSkillLevel(skill) <= 0
@@ -114,20 +119,6 @@ namespace EasternFantasy.Skill
                 hitEnemies.Clear();
                 punchRoutine = StartCoroutine(WaitForPunch());
             }
-            else if (skill == dashSkill)
-            {
-                if (movement == null || !movement.CanDash || animationController == null
-                    || !animationController.TryRequestSkillAnimation("MonkDash", dashDuration))
-                    return false;
-                // Movement direction is independent of the punch sprite's inversion.
-                if (!movement.BeginDash(animationController.FacingDirectionX,
-                    skill.GetDashDistance(skillSystem.GetSkillLevel(skill)), dashDuration))
-                {
-                    animationController.FinishSkillAnimation();
-                    return false;
-                }
-                dashRoutine = StartCoroutine(WaitForDash());
-            }
             else if (skill == parrySkill)
             {
                 energy.BeginParry(parryWindow);
@@ -147,12 +138,55 @@ namespace EasternFantasy.Skill
             }
             else return false;
 
-            if (!SkillResourcePayment.TrySpend(entity, skill)) return false;
-            if (skill == dashSkill) PlayDashSound();
+            if (!SkillResourcePayment.TrySpend(entity, skill, out var payment)) return false;
+            if (skill == straightPunchSkill) punchPayment = payment;
+            if (skill == energyWaveSkill) wavePayment = payment;
             if (skill == energyWaveSkill) PlayWaveChargeSound();
             float cooldown = skillSystem.GetCooldownSeconds(skill);
             if (cooldown > 0f)
                 cooldownEnds[skill] = Time.time + cooldown;
+            return true;
+        }
+
+        private bool TryDash()
+        {
+            var refund = waveRoutine != null && wavePending ? wavePayment
+                : punchActive && lastStrike == 0 ? punchPayment : default;
+            if (!isActiveAndEnabled || Time.timeScale <= 0f || animationController == null
+                || !animationController.CanPerformEvasionAction || !animationController.HasSkillAnimation("MonkDash")
+                || movement == null || !movement.CanDashAfterSkillCancel || movement.IsDashing
+                || (movement.IsMovementLocked && waveRoutine == null) || dashRoutine != null
+                || skillSystem == null || skillSystem.GetSkillLevel(dashSkill) <= 0
+                || GetCooldownRemaining(dashSkill) > 0f || !SkillResourcePayment.CanAfford(entity, dashSkill, refund)) return false;
+
+            if (punchActive)
+            {
+                if (lastStrike == 0) { punchPayment.Refund(entity); cooldownEnds.Remove(straightPunchSkill); }
+                if (punchRoutine != null) StopCoroutine(punchRoutine);
+                punchRoutine = null;
+                ClearPunch();
+            }
+            if (waveRoutine != null)
+            {
+                if (wavePending) { wavePayment.Refund(entity); cooldownEnds.Remove(energyWaveSkill); }
+                StopCoroutine(waveRoutine);
+                waveRoutine = null;
+                wavePending = false;
+                wavePayment = default;
+                StopWaveChargeSound(true);
+                movement.SetMovementLocked(false);
+                // A released wave keeps its own lifetime and hit history.
+            }
+            animationController.FinishSkillAnimation();
+            if (!animationController.TryRequestSkillAnimation("MonkDash", dashDuration)) return false;
+            if (!movement.BeginDash(animationController.FacingDirectionX,
+                dashSkill.GetDashDistance(skillSystem.GetSkillLevel(dashSkill)), dashDuration))
+            { animationController.FinishSkillAnimation(); return false; }
+            if (!SkillResourcePayment.TrySpend(entity, dashSkill))
+            { movement.EndDash(); animationController.FinishSkillAnimation(); return false; }
+            PlayDashSound();
+            cooldownEnds[dashSkill] = Time.time + skillSystem.GetCooldownSeconds(dashSkill);
+            dashRoutine = StartCoroutine(WaitForDash());
             return true;
         }
 
@@ -202,7 +236,7 @@ namespace EasternFantasy.Skill
         private void Update()
         {
             if (!wavePending || waveChargeAudio == null) return;
-            if (entity.IsDead || entity.isKnockback || !animationController.IsAttacking)
+            if (entity.IsDead || !animationController.IsAttacking)
             {
                 wavePending = false;
                 StopWaveChargeSound(false);
@@ -254,12 +288,13 @@ namespace EasternFantasy.Skill
             if (movement != null) movement.SetMovementLocked(false);
             wavePending = false;
             StopWaveChargeSound(false);
+            wavePayment = default;
             waveRoutine = null;
         }
 
         public void OnEnergyWaveRelease()
         {
-            if (!wavePending || entity.IsDead || entity.isKnockback) return;
+            if (!wavePending || entity.IsDead) return;
             wavePending = false;
             StopWaveChargeSound(false);
             activeWave = MonkEnergyWave.Launch(wavePrefab, entity, energy, waveDirection,
@@ -315,6 +350,7 @@ namespace EasternFantasy.Skill
 
         private void ApplyPunchHits(int strike)
         {
+            if (SanctuaryZone.Contains(transform)) return;
             Vector2 center = (Vector2)transform.position
                 + new Vector2(punchOffset.x * punchDirection, punchOffset.y);
             ContactFilter2D filter = new ContactFilter2D
@@ -363,6 +399,7 @@ namespace EasternFantasy.Skill
                 Vector3 offset = new Vector3(strike == 1 ? -0.18f : 0.18f,
                     strike == 1 ? 0f : 0.2f, 0f);
                 GameObject text = Instantiate(hit.TextPrefab, origin + offset, Quaternion.identity);
+                PlayerCombatEffect.Track(text, entity);
                 text.GetComponent<DamageText>()?.Setup(punchDamage, punchCritical);
             }
             if (showImpact && punchImpactPrefab != null)
@@ -370,6 +407,7 @@ namespace EasternFantasy.Skill
                 GameObject impact = Instantiate(punchImpactPrefab,
                     hit.Enemy != null ? hit.Enemy.transform.position + hit.ImpactOffset
                         : hit.ImpactPosition, Quaternion.identity);
+                if (!PlayerCombatEffect.Track(impact, entity)) return;
                 Vector3 scale = impact.transform.localScale;
                 scale.x = Mathf.Abs(scale.x) * punchDirection;
                 impact.transform.localScale = scale;
@@ -378,6 +416,7 @@ namespace EasternFantasy.Skill
 
         private void ClearPunch()
         {
+            punchPayment = default;
             punchActive = false;
             punchHitWindowEnd = 0f;
             hitEnemies.Clear();
@@ -398,7 +437,11 @@ namespace EasternFantasy.Skill
             if (punchRoutine != null) StopCoroutine(punchRoutine);
             punchRoutine = null;
             ClearPunch();
-            if (waveRoutine != null) StopCoroutine(waveRoutine);
+            if (waveRoutine != null)
+            {
+                StopCoroutine(waveRoutine);
+                if (animationController != null) animationController.FinishSkillAnimation();
+            }
             waveRoutine = null;
             wavePending = false;
             if (activeWave != null) Destroy(activeWave.gameObject);

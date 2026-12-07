@@ -138,6 +138,7 @@ namespace EasternFantasy.Saving
             player.GetComponent<PlayerInputReader>().enabled = inputEnabled;
             Physics2D.SyncTransforms();
             loading = null; ready = true; IsRestoring = false;
+            ProtectedLootProgress.TryCollectReady(player.GetComponent<PlayerInventory>());
             SceneLoadingScreen.Report(0.8f);
             MapRegionDiscovery.RecordSceneEntry(SceneManager.GetActiveScene().name);
             MonsterCodexDiscovery.RecordSceneEntry(SceneManager.GetActiveScene().name);
@@ -145,6 +146,8 @@ namespace EasternFantasy.Saving
             if (!PortalSceneTransition.IsTransitioning)
                 yield return SceneLoadingScreen.Finish();
             player.GetComponent<PlayerAdvancementSystem>()?.ResumeAfterSaveLoad();
+            // Show overflow retention after the loading cover has gone away.
+            ProtectedLootProgress.ReleaseAll(player.GetComponent<PlayerInventory>());
             Bind();
             nextSave = Time.unscaledTime + AutosaveSeconds;
             RequestSave();
@@ -167,6 +170,7 @@ namespace EasternFantasy.Saving
         private static void RestoreWorld(SaveGameData data)
         {
             EasternFantasy.Inventory.FirstDropProgress.RestoreSave(data);
+            ProtectedLootProgress.RestoreSave(data);
             DungeonRewardProgress.RestoreSave(data);
             SoulstoneProgress.RestoreSave(data);
             FirstDeathGuideCompleted = data.firstDeathGuide;
@@ -183,7 +187,11 @@ namespace EasternFantasy.Saving
         {
             // Dungeon Awake starts a run and clears its defeats, so reinstate them before boss Start.
             if (IsRestoring && loading != null) PersistentBossController.RestoreSave(loading);
-            if (ready) requestedSave = Time.unscaledTime + 2f;
+            if (ready)
+            {
+                ProtectedLootProgress.ReleaseAll(player != null ? player.GetComponent<PlayerInventory>() : null);
+                requestedSave = Time.unscaledTime + 2f;
+            }
         }
         private void Bind()
         {
@@ -203,6 +211,13 @@ namespace EasternFantasy.Saving
             if (QuestManager.Instance != null) QuestManager.Instance.QuestsChanged -= RequestSave;
         }
         private void RequestSave() => requestedSave = Time.unscaledTime + 1f;
+        internal static void RequestCheckpoint() { if (Instance != null) Instance.RequestSave(); }
+        public static void CollectUnclaimedImportantLoot()
+        {
+            if (Instance == null || !Instance.ready || IsRestoring || Instance.player == null || Instance.player.IsDead
+                || Instance.characterClass != CharacterSelectionState.SelectedClass) return;
+            ProtectedLootProgress.ReleaseAll(Instance.player.GetComponent<PlayerInventory>());
+        }
         public static void BeginAdminSession()
         {
             if (IsAdminSession || IsDemoSession) return;
@@ -215,6 +230,9 @@ namespace EasternFantasy.Saving
         private void Update()
         {
             if (!ready || IsRestoring || IsDemoSession || IsAdminSession || protectedSave) return;
+            if (player != null && !player.IsDead && characterClass == CharacterSelectionState.SelectedClass
+                && !MON_SkullMonk.IsDeathCinematicActive && IsGameplayScene(SceneManager.GetActiveScene().name))
+                ProtectedLootProgress.TryCollectReady(player.GetComponent<PlayerInventory>());
             if (Time.unscaledTime < Mathf.Min(nextSave, requestedSave)) return;
             SaveNow(out _);
             nextSave = Time.unscaledTime + AutosaveSeconds; requestedSave = float.PositiveInfinity;
@@ -281,6 +299,7 @@ namespace EasternFantasy.Saving
             SoulstoneProgress.CaptureSave(data);
             EasternFantasy.Inventory.FirstDropProgress.CaptureSave(data);
             DungeonRewardProgress.CaptureSave(data);
+            ProtectedLootProgress.CaptureSave(data);
             return data;
         }
         internal static SaveGameData Read(CharacterClassId id, out bool protectedFile)
@@ -341,7 +360,7 @@ namespace EasternFantasy.Saving
         }
         private void OnApplicationPause(bool paused) { if (paused) SaveNow(out _); }
         private void OnApplicationFocus(bool focused) { if (!focused) SaveNow(out _); }
-        private void OnApplicationQuit() { SaveNow(out _); quitting = true; }
+        private void OnApplicationQuit() { CollectUnclaimedImportantLoot(); SaveNow(out _); quitting = true; }
         private void OnDestroy()
         {
             if (Instance != this) return;

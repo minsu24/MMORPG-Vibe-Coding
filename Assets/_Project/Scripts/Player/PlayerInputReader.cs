@@ -41,8 +41,14 @@ namespace EasternFantasy.Player
             && !IsGameplayWindowOpen;
 
         public bool CanPerformCombatAction => CanControlGameplay
+            && !SanctuaryZone.Contains(transform)
+            && !SanctuaryZone.Contains(transform)
             && (entity == null || !entity.isKnockback)
             && movement != null && !movement.IsMovementLocked && !movement.IsDashing;
+
+        public bool CanPerformEvasionAction => CanControlGameplay
+            && !SanctuaryZone.Contains(transform)
+            && (entity == null || !entity.isKnockback);
 
         internal static bool IsGameplayWindowOpen =>
             EasternFantasy.UI.DungeonClearWindowUI.IsOpen ||
@@ -58,7 +64,6 @@ namespace EasternFantasy.Player
             || (EasternFantasy.UI.PetCompanionWindowUI.Instance != null && EasternFantasy.UI.PetCompanionWindowUI.Instance.IsOpen)
             || (EasternFantasy.UI.MapWindowUI.Instance != null && EasternFantasy.UI.MapWindowUI.Instance.IsOpen)
             || (EasternFantasy.UI.ScrollCodexWindowUI.Instance != null && EasternFantasy.UI.ScrollCodexWindowUI.Instance.IsOpen)
-            || (EasternFantasy.Dungeon.DungeonRunController.Instance != null && EasternFantasy.Dungeon.DungeonRunController.Instance.IsExitPromptOpen)
             || (EasternFantasy.UI.DungeonWindowUI.Instance != null && EasternFantasy.UI.DungeonWindowUI.Instance.IsOpen)
             || (EasternFantasy.UI.EquipmentUpgradeWindowUI.Instance != null && EasternFantasy.UI.EquipmentUpgradeWindowUI.Instance.IsOpen);
 
@@ -138,6 +143,10 @@ namespace EasternFantasy.Player
                 return;
             }
             if (jump.WasPressedThisFrame()) movement.RequestJump(moveValue.y < -0.5f);
+            if (attack.WasPressedThisFrame() && SanctuaryZone.Contains(transform))
+                EasternFantasy.UI.SystemNoticeUI.ShowFailure("안전지대에서는 공격할 수 없습니다.", this);
+            if (attack.WasPressedThisFrame() && SanctuaryZone.Contains(transform))
+                EasternFantasy.UI.SystemNoticeUI.ShowFailure("안전지대에서는 공격할 수 없습니다.", this);
             if (!CanPerformCombatAction) attackBuffer.Suppress();
             else if (attackBuffer.Read(attack.WasPressedThisFrame(), attack.IsPressed(),
                 repeatAttackWhileHeld, Time.time, attackBufferDuration)

@@ -64,7 +64,12 @@ namespace EasternFantasy.UI
                 source.loop = false;
                 source.spatialBlend = 0f;
                 source.ignoreListenerPause = click;
-                source.volume = cue == UIFeedbackCue.Click ? .25f : .3f;
+                source.volume = cue switch
+                {
+                    UIFeedbackCue.Click => .18f,
+                    UIFeedbackCue.Confirm or UIFeedbackCue.QuestAccept => .6f,
+                    _ => .3f
+                };
                 source.clip = clip;
                 instance.channels[index] = source;
             }

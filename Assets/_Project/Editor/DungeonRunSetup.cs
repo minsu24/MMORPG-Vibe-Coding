@@ -22,7 +22,6 @@ namespace EasternFantasy.Editor
             if (Application.isPlaying) throw new InvalidOperationException("Exit Play mode before setup.");
             font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/_Project/Fonts/GowunBatang-Bold SDF.asset");
             var sprites = AssetDatabase.LoadAllAssetsAtPath("Assets/_Project/Art/UI/죽음 UI.png").OfType<Sprite>().ToArray();
-            var frame = sprites.First(s => s.name.EndsWith("_1"));
             var normal = sprites.First(s => s.name.EndsWith("_2"));
             if (!AssetDatabase.IsValidFolder("Assets/_Project/Resources")) AssetDatabase.CreateFolder("Assets/_Project", "Resources");
             var root = new GameObject("DungeonRunUI", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
@@ -40,23 +39,18 @@ namespace EasternFantasy.Editor
                 hud.rectTransform.anchorMin = hud.rectTransform.anchorMax = new Vector2(0.5f, 1);
                 ui.timerCaption = Text("TimerCaption", hud.transform, "던전 제한시간", new Vector2(0, 22), new Vector2(250, 28), 19);
                 ui.timer = Text("Timer", hud.transform, "10:00", new Vector2(0, -13), new Vector2(250, 46), 34);
-                var shade = Picture("ExitPrompt", root.transform, null, Vector2.zero, Vector2.zero);
-                shade.color = new Color(0, 0, 0, 0.55f);
-                shade.raycastTarget = true;
-                Stretch(shade.rectTransform);
-                ui.promptRoot = shade.gameObject;
-                var panel = Picture("DeathArtFrame", shade.transform, frame, Vector2.zero, new Vector2(1100, 540));
-                panel.raycastTarget = true;
-                ui.exitTimer = Text("ExitCountdown", panel.transform, "00:30", new Vector2(0, 115), new Vector2(500, 64), 48);
-                Text("Question", panel.transform, "던전을 퇴장하시겠습니까?", new Vector2(0, 20), new Vector2(840, 80), 40);
-                Text("Notice", panel.transform, "남은 시간이 끝나면 자동으로 퇴장합니다.", new Vector2(0, -52), new Vector2(840, 44), 24);
-                ui.noButton = MakeButton("No", panel.transform, normal, "아니오", -210);
-                ui.yesButton = MakeButton("Yes", panel.transform, normal, "예", 210);
-                var navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnRight = ui.yesButton, selectOnLeft = ui.yesButton };
-                ui.noButton.navigation = navigation;
-                navigation.selectOnLeft = navigation.selectOnRight = ui.noButton;
-                ui.yesButton.navigation = navigation;
-                shade.gameObject.SetActive(false);
+                ui.yesButton = MakeButton("ClearExitButton", root.transform, normal, "퇴장하기", 0);
+                var exitRect = (RectTransform)ui.yesButton.transform;
+                exitRect.anchorMin = exitRect.anchorMax = new Vector2(.5f, 1f);
+                exitRect.anchoredPosition = new Vector2(240f, -70f);
+                exitRect.sizeDelta = new Vector2(168f, 44f);
+                var label = ui.yesButton.GetComponentInChildren<TMP_Text>();
+                label.rectTransform.anchorMin = Vector2.zero;
+                label.rectTransform.anchorMax = Vector2.one;
+                label.rectTransform.offsetMin = label.rectTransform.offsetMax = Vector2.zero;
+                OrnateCornerButton.Apply(ui.yesButton, label);
+                ui.promptRoot = ui.yesButton.gameObject;
+                ui.promptRoot.SetActive(false);
                 PrefabUtility.SaveAsPrefabAsset(root, "Assets/_Project/Resources/DungeonRunUI.prefab");
             }
             finally { UnityEngine.Object.DestroyImmediate(root); }

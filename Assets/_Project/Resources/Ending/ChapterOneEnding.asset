@@ -44,11 +44,11 @@ MonoBehaviour:
     narrationAt: 0.6
     fitNarration: 1
     keepBgm: 1
-    newBgm: {fileID: 8300000, guid: 78446ad43769422095745cc1f209099e, type: 3}
+    newBgm: {fileID: 8300000, guid: 9353c0dc56e512945ac9cbc6accb7cab, type: 3}
     bgmVolume: 0.16
     enableSfx: 1
-    sfx: {fileID: 8300000, guid: f35604d06ef44ee8b265acd689536642, type: 3}
-    sfxAt: 0
+    sfx: {fileID: 8300000, guid: 544fae815b7d2974bbf7b5e8ee36e932, type: 3}
+    sfxAt: 0.12
     autoAdvance: 1
   - sceneName: "\uC0C8\uB85C\uC6B4 \uC7AC\uC559\uB4E4"
     artwork: {fileID: 21300000, guid: fbcfd573d99312f4bbfa1f4408ce2a0d, type: 3}
@@ -84,11 +84,11 @@ MonoBehaviour:
     narrationAt: 0.6
     fitNarration: 1
     keepBgm: 1
-    newBgm: {fileID: 8300000, guid: 3ee157dce0c64c38aa531f339768acff, type: 3}
+    newBgm: {fileID: 8300000, guid: 5758f034784d6624c9d181dc852afa84, type: 3}
     bgmVolume: 0.16
     enableSfx: 1
-    sfx: {fileID: 8300000, guid: f35604d06ef44ee8b265acd689536642, type: 3}
-    sfxAt: 0
+    sfx: {fileID: 8300000, guid: d3364ffba93fb324a84637c5db7f5a5e, type: 3}
+    sfxAt: 0.1
     autoAdvance: 1
   - sceneName: "\uAD6C\uBBF8\uD638"
     artwork: {fileID: 21300000, guid: c1f470356689c0243a50ce90033b16f7, type: 3}
@@ -119,9 +119,11 @@ MonoBehaviour:
     keepBgm: 1
     newBgm: {fileID: 0}
     bgmVolume: 0.16
+    musicAccent: {fileID: 8300000, guid: 046c40c2415ae96409b52b460af79f19, type: 3}
+    musicAccentAt: 0.73
     enableSfx: 1
-    sfx: {fileID: 8300000, guid: f35604d06ef44ee8b265acd689536642, type: 3}
-    sfxAt: 0
+    sfx: {fileID: 8300000, guid: 4c1200d27edd1f4458c3d9a150569a8d, type: 3}
+    sfxAt: 0.1
     autoAdvance: 1
   - sceneName: "\uC218\uC778 \uD638\uB791\uC774"
     artwork: {fileID: 21300000, guid: 886cbef4e1b661548a0017568f860381, type: 3}
@@ -152,9 +154,11 @@ MonoBehaviour:
     keepBgm: 1
     newBgm: {fileID: 0}
     bgmVolume: 0.16
+    musicAccent: {fileID: 8300000, guid: 4fa1d943a986c5047ac7eca60f9a5e1d, type: 3}
+    musicAccentAt: 0.88
     enableSfx: 1
-    sfx: {fileID: 8300000, guid: f35604d06ef44ee8b265acd689536642, type: 3}
-    sfxAt: 0
+    sfx: {fileID: 8300000, guid: b6885935e45777d47b773b4b85f11341, type: 3}
+    sfxAt: 0.1
     autoAdvance: 1
   - sceneName: "\uAE30\uB9B0"
     artwork: {fileID: 21300000, guid: bd2f76c0e1298b740aa879bfbc4e9a86, type: 3}
@@ -185,9 +189,11 @@ MonoBehaviour:
     keepBgm: 1
     newBgm: {fileID: 0}
     bgmVolume: 0.16
+    musicAccent: {fileID: 8300000, guid: 00a1b45a04c79d64c9640dd839c0d60e, type: 3}
+    musicAccentAt: 0.87
     enableSfx: 1
-    sfx: {fileID: 8300000, guid: f35604d06ef44ee8b265acd689536642, type: 3}
-    sfxAt: 0
+    sfx: {fileID: 8300000, guid: 5a7bd2f3745c9d14b8a2075917a19292, type: 3}
+    sfxAt: 0.29
     autoAdvance: 1
   - sceneName: "\uC774\uBB34\uAE30"
     artwork: {fileID: 21300000, guid: 2a7d0057151738b48afadd84ed41735f, type: 3}
@@ -218,9 +224,11 @@ MonoBehaviour:
     keepBgm: 1
     newBgm: {fileID: 0}
     bgmVolume: 0.16
+    musicAccent: {fileID: 8300000, guid: b602dd96894fc1f46b7a56bfe8aa4228, type: 3}
+    musicAccentAt: 0.89
     enableSfx: 1
-    sfx: {fileID: 8300000, guid: f35604d06ef44ee8b265acd689536642, type: 3}
-    sfxAt: 0
+    sfx: {fileID: 8300000, guid: 88b743ce344e5244d982f0dd01d3b1b0, type: 3}
+    sfxAt: 0.1
     autoAdvance: 1
   - sceneName: "\uC0C8\uB85C\uC6B4 \uC5EC\uC815"
     artwork: {fileID: 21300000, guid: e161856ecf47d7f4fb9b44ab8367f967, type: 3}
@@ -252,11 +260,11 @@ MonoBehaviour:
     narrationAt: 0.6
     fitNarration: 1
     keepBgm: 1
-    newBgm: {fileID: 8300000, guid: 78446ad43769422095745cc1f209099e, type: 3}
+    newBgm: {fileID: 8300000, guid: eeb8582f8f7052440811d1824ed64f7f, type: 3}
     bgmVolume: 0.16
     enableSfx: 1
-    sfx: {fileID: 8300000, guid: f35604d06ef44ee8b265acd689536642, type: 3}
-    sfxAt: 0
+    sfx: {fileID: 8300000, guid: ceb10b654e7c34741945b80e703f652e, type: 3}
+    sfxAt: 7.19
     autoAdvance: 1
   font: {fileID: 11400000, guid: a6970fcf3cdaea146800c8032fb7178c, type: 2}
   illustrationMaterial: {fileID: 2100000, guid: fe94e8fb7828b8242bedd03116ca8512, type: 2}

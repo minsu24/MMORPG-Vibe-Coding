@@ -46,6 +46,11 @@ namespace EasternFantasy.UI
         }
         private void OnEnable() => SceneManager.sceneLoaded += OnSceneLoaded;
         private void Start() => ShowScene(SceneManager.GetActiveScene());
+        private void LateUpdate()
+        {
+            bannerCanvas.enabled = animationRoutine != null && bannerGroup.alpha > 0f
+                && EasternFantasy.Dialogue.DialogueManager.Instance?.IsDialogueActive != true;
+        }
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             // Loading a supporting additive scene is not entering a new map.
@@ -67,7 +72,8 @@ namespace EasternFantasy.UI
         {
             // Start the readable duration after the loading overlay disappears.
             yield return null;
-            while (PortalSceneTransition.IsTransitioning || SceneLoadingScreen.IsVisible) yield return null;
+            while (PortalSceneTransition.IsTransitioning || SceneLoadingScreen.IsVisible
+                || EasternFantasy.Dialogue.DialogueManager.Instance?.IsDialogueActive == true) yield return null;
             if (waitForFirstStep)
             {
                 var player = FindFirstObjectByType<PlayerMovement2D>();

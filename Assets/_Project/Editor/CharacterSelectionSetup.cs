@@ -2,6 +2,7 @@ using System.Linq;
 using EasternFantasy.CharacterSelection;
 using TMPro;
 using UnityEditor;
+using UnityEditor.Events;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -38,14 +39,17 @@ namespace EasternFantasy.Editor
 
             CharacterClassDefinition dosa = CreateDefinition(
                 "Dosa", CharacterClassId.Dosa, "도사", "원거리 · 술법가",
+                "부적으로 거리 유지",
                 "부적과 술법으로 먼 거리에서 적을 제압합니다. 높은 사거리와 안정적인 기동성을 활용해 피해를 피하며 전투합니다.",
                 LoadSprite(DosaPortraitPath), true, 4, 2, 4, 5);
             CharacterClassDefinition monk = CreateDefinition(
                 "Monk", CharacterClassId.Monk, "수도승", "근접 · 전사",
+                "명중으로 기력 축적",
                 "단단한 육체와 권법으로 전선을 지킵니다. 세 직업 중 가장 높은 방어력을 바탕으로 적의 공격을 버티는 근접 전사입니다.",
                 LoadSprite(MonkPortraitPath), false, 3, 5, 3, 1);
             CharacterClassDefinition swordswoman = CreateDefinition(
                 "Swordswoman", CharacterClassId.Swordswoman, "여검사", "근접 · 딜러",
+                "회피 후 검격",
                 "빠른 검술로 짧은 시간에 강한 피해를 줍니다. 높은 공격력과 기동성을 지녔지만 방어에는 주의가 필요한 근접 딜러입니다.",
                 LoadSprite(SwordswomanPortraitPath), false, 5, 3, 5, 1);
 
@@ -99,9 +103,9 @@ namespace EasternFantasy.Editor
             TMP_Text stats = CreateText("Stats", details.transform, string.Empty, font, 20f, Gold);
             stats.alignment = TextAlignmentOptions.Left;
             SetRect(stats.rectTransform, new Vector2(440f, 35f), new Vector2(740f, 70f));
-            TMP_Text status = CreateText("Status", details.transform, string.Empty, font, 18f, Ivory);
-            status.alignment = TextAlignmentOptions.Left;
-            SetRect(status.rectTransform, new Vector2(440f, -42f), new Vector2(740f, 55f));
+            TMP_Text combatHint = CreateText("CombatHint", details.transform, string.Empty, font, 25f, Ivory);
+            combatHint.alignment = TextAlignmentOptions.Left;
+            SetRect(combatHint.rectTransform, new Vector2(440f, -32f), new Vector2(740f, 46f));
 
             Button back = CreateButton("BackButton", root.transform, "뒤로", font);
             RectTransform backRect = back.GetComponent<RectTransform>();
@@ -110,7 +114,7 @@ namespace EasternFantasy.Editor
             backRect.pivot = new Vector2(0f, 1f);
             backRect.anchoredPosition = new Vector2(42f, -38f);
             backRect.sizeDelta = new Vector2(150f, 54f);
-            back.onClick.AddListener(controller.ReturnToMainMenu);
+            UnityEventTools.AddPersistentListener(back.onClick, controller.ReturnToMainMenu);
 
             SerializedObject controllerData = new SerializedObject(controller);
             SerializedProperty cardArray = controllerData.FindProperty("cards");
@@ -121,7 +125,7 @@ namespace EasternFantasy.Editor
             controllerData.FindProperty("roleText").objectReferenceValue = role;
             controllerData.FindProperty("descriptionText").objectReferenceValue = description;
             controllerData.FindProperty("statsText").objectReferenceValue = stats;
-            controllerData.FindProperty("statusText").objectReferenceValue = status;
+            controllerData.FindProperty("statusText").objectReferenceValue = combatHint;
             controllerData.ApplyModifiedPropertiesWithoutUndo();
 
             if (FindRoot(scene, "EventSystem") == null)
@@ -190,6 +194,7 @@ namespace EasternFantasy.Editor
             CharacterClassId classId,
             string displayName,
             string role,
+            string combatHint,
             string description,
             Sprite portrait,
             bool playable,
@@ -209,6 +214,7 @@ namespace EasternFantasy.Editor
             data.FindProperty("classId").enumValueIndex = (int)classId;
             data.FindProperty("displayName").stringValue = displayName;
             data.FindProperty("combatRole").stringValue = role;
+            data.FindProperty("combatHint").stringValue = combatHint;
             data.FindProperty("description").stringValue = description;
             data.FindProperty("portrait").objectReferenceValue = portrait;
             data.FindProperty("playable").boolValue = playable;

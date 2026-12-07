@@ -135,29 +135,37 @@ namespace EasternFantasy.UI
             var parent = masterVolumeSlider.transform.parent;
             settingsPanel = parent.gameObject;
             var volumeRect = masterVolumeSlider.GetComponent<RectTransform>();
-            volumeRect.anchoredPosition = new Vector2(volumeRect.anchoredPosition.x, -78f);
+            volumeRect.anchoredPosition = new Vector2(volumeRect.anchoredPosition.x, -10f);
             var label = parent.Find("VolumeLabel") as RectTransform;
-            if (label != null) label.anchoredPosition = new Vector2(label.anchoredPosition.x, -78f);
+            if (label != null) label.anchoredPosition = new Vector2(label.anchoredPosition.x, -10f);
+            var fullscreenLabel = parent.Find("FullscreenLabel") as RectTransform;
+            if (fullscreenLabel != null)
+                fullscreenLabel.anchoredPosition = new Vector2(fullscreenLabel.anchoredPosition.x, 70f);
+            if (fullscreenToggle != null)
+            {
+                var toggleRect = (RectTransform)fullscreenToggle.transform;
+                toggleRect.anchoredPosition = new Vector2(toggleRect.anchoredPosition.x, 70f);
+            }
             var hint = parent.Find("SettingsHint");
             saveStatus = hint != null ? hint.GetComponent<TMP_Text>() : null;
             if (saveStatus != null)
             {
-                saveStatus.rectTransform.anchoredPosition = new Vector2(0f, -133f);
+                saveStatus.rectTransform.anchoredPosition = new Vector2(0f, -72f);
                 saveStatus.fontSize = 20f;
             }
             closeButton = parent.Find("CloseButton")?.GetComponent<Button>();
             ApplyButtonStyle(closeButton);
             var save = CreateSettingsButton(parent, closeButton, "SaveButton", "저장",
-                new Vector2(-128f, 92f), new Vector2(232f, 56f), Save);
+                new Vector2(-128f, 160f), new Vector2(232f, 56f), Save);
             UIButtonClickAudio.ConfigureConfirmation(save);
             controlsButton = CreateSettingsButton(parent, closeButton, "ControlsButton", "조작법",
-                new Vector2(128f, 92f), new Vector2(232f, 56f), OpenControls);
+                new Vector2(128f, 160f), new Vector2(232f, 56f), OpenControls);
             titleButton = CreateSettingsButton(parent, closeButton, "ReturnToTitleButton", "저장 후 메인 화면으로",
-                new Vector2(0f, -208f), new Vector2(510f, 56f), SaveAndReturnToTitle);
+                new Vector2(0f, -172f), new Vector2(510f, 56f), SaveAndReturnToTitle);
             characterSelectionButton = CreateSettingsButton(parent, closeButton, "ReturnToCharactersButton", "캐릭터 선택창으로 돌아가기",
-                new Vector2(0f, -278f), new Vector2(510f, 56f), ReturnToCharacterSelection);
+                new Vector2(0f, -246f), new Vector2(510f, 56f), ReturnToCharacterSelection);
             if (closeButton != null)
-                closeButton.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -354f);
+                closeButton.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -320f);
         }
 
         private void ApplyButtonStyle(Button button)

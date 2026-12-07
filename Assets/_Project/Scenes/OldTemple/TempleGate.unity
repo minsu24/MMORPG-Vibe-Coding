@@ -1006,7 +1006,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Size.y
-      value: 0.44527942
+      value: 0.5607477
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Offset.x
@@ -1014,7 +1014,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Offset.y
-      value: 0.5482471
+      value: 0.60598123
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_UsedByEffector
@@ -1194,7 +1194,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Size.y
-      value: 0.79282784
+      value: 0.832433
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Offset.x
@@ -1202,7 +1202,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Offset.y
-      value: 0.33334267
+      value: 0.35314524
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_UsedByEffector
@@ -1303,7 +1303,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Size.y
-      value: 0.4452794
+      value: 0.5607468
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Offset.x
@@ -1311,7 +1311,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Offset.y
-      value: 0.5482471
+      value: 0.6059807
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_UsedByEffector
@@ -1428,6 +1428,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 54cef61d75c74d65ad155e6a782e0cf0, type: 2}
   - {fileID: 11400000, guid: 7ccbc99bb59d4818935789e8ac2a06a5, type: 2}
   greetingDialogue: {fileID: 11400000, guid: ee38ab19b589bbc40b4ba148c4f3187b, type: 2}
+  tutorialDialogue: {fileID: 0}
   unvisitedRegion: giant-farm
   unvisitedRegionDialogue: {fileID: 11400000, guid: 63f3caefe2114caead6664ab0417473d, type: 2}
   shopWindowPrefab: {fileID: 4510300405861857439, guid: fc3639e4c91ec1f45a2195adf77348ee, type: 3}
@@ -2590,7 +2591,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Size.y
-      value: 0.7363806
+      value: 0.7957885
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Offset.x
@@ -2598,7 +2599,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Offset.y
-      value: 0.30511904
+      value: 0.334823
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_UsedByEffector
@@ -2881,7 +2882,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Size.y
-      value: 0.4452794
+      value: 0.54631376
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Offset.x
@@ -2889,7 +2890,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Offset.y
-      value: 0.5482471
+      value: 0.59876424
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_UsedByEffector
@@ -3743,7 +3744,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Size.y
-      value: 0.48627055
+      value: 0.51597464
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Offset.x
@@ -3751,7 +3752,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Offset.y
-      value: 0.18006402
+      value: 0.19491607
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_UsedByEffector
@@ -4005,6 +4006,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.EquipmentUpgrade.EquipmentUpgradeBlacksmith
   greetingDialogue: {fileID: 11400000, guid: a5d815757d63ed449834dc8aafd9fc1f, type: 2}
+  tutorialDialogue: {fileID: 0}
   upgradeWindowPrefab: {fileID: 5437996486406520244, guid: f41178fbeca59e341ada294bb34b2817, type: 3}
   dialogueUiPrefab: {fileID: 125018391400522474, guid: 36619939b13d43c458c3b1b4979b2501, type: 3}
 --- !u!70 &1346153116
@@ -4375,7 +4377,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Size.y
-      value: 0.4452794
+      value: 0.5751811
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Offset.x
@@ -4383,7 +4385,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Offset.y
-      value: 0.5482471
+      value: 0.613198
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_UsedByEffector
@@ -4698,7 +4700,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Size.y
-      value: 0.4452794
+      value: 0.5607467
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Offset.x
@@ -4706,7 +4708,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_Offset.y
-      value: 0.5482471
+      value: 0.60598075
       objectReference: {fileID: 0}
     - target: {fileID: 4528905951253727223, guid: 29ac23fe1ce63654c94f5341182c9bd3, type: 3}
       propertyPath: m_UsedByEffector
@@ -5358,6 +5360,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.Quest.QuestGiver
   quest: {fileID: 11400000, guid: 190b112972ce8ff458d43496baa56b23, type: 2}
+  trackerDestinationLabel: 
   offerDialogue: {fileID: 11400000, guid: 3a1f89667a4145c489671011b690e517, type: 2}
   acceptedDialogue: {fileID: 11400000, guid: 957cfc81e15525a41956f0f44a4711a4, type: 2}
   declinedDialogue: {fileID: 11400000, guid: 2f6e268b848010641914d27a8d1ea5cc, type: 2}
@@ -5365,6 +5368,7 @@ MonoBehaviour:
   completionDialogue: {fileID: 11400000, guid: 48ef7afba318fbd45a5f24735103da77, type: 2}
   RegularDialogue: {fileID: 11400000, guid: 0c80a37e1b8d3c1428fb4fcb6d33feaf, type: 2}
   ambientDialogues: []
+  ambientAfterQuestCompletion: 0
   unavailableDialogue: {fileID: 0}
   allowQuestOffer: 1
   allowQuestTurnIn: 1
@@ -5839,8 +5843,8 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 1.15}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.4443985, y: 0.01639344}
-    oldSize: {x: 1.0390625, y: 2.3828125}
+    pivot: {x: 0.49972, y: 0.01590909}
+    oldSize: {x: 1.3586956, y: 2.3913043}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -5861,6 +5865,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.Quest.QuestGiver
   quest: {fileID: 0}
+  trackerDestinationLabel: 
   offerDialogue: {fileID: 0}
   acceptedDialogue: {fileID: 0}
   declinedDialogue: {fileID: 0}
@@ -5873,6 +5878,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: eaa91666f1ad766132f7102ce8426a33, type: 2}
   - {fileID: 11400000, guid: a3b65baef7a0b8eb5afc4fb2d337609c, type: 2}
   - {fileID: 11400000, guid: d8f19f1af6d27060ebd44f46a5eaf4cc, type: 2}
+  ambientAfterQuestCompletion: 0
   unavailableDialogue: {fileID: 0}
   allowQuestOffer: 0
   allowQuestTurnIn: 0
@@ -6137,7 +6143,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 14.9, y: -15.08, z: -0.02}
-  m_LocalScale: {x: 12.3, y: 2.0, z: 1}
+  m_LocalScale: {x: 12.3, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2119745101}

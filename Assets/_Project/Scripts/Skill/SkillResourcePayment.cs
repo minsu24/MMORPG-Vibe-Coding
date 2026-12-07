@@ -1,9 +1,45 @@
 using EasternFantasy.Player;
+using UnityEngine;
 
 namespace EasternFantasy.Skill
 {
     public static class SkillResourcePayment
     {
+        public readonly struct Payment
+        {
+            public readonly float Mana, Energy;
+            public Payment(float mana, float energy) { Mana = mana; Energy = energy; }
+            public void Refund(PlayerEntity player)
+            {
+                if (player == null || player.IsDead) return;
+                player.RestoreMana(Mana);
+                player.Energy?.Gain(Energy);
+            }
+        }
+
+        public static bool CanAfford(PlayerEntity player, SkillDefinition skill, Payment refund)
+        {
+            if (player == null || player.IsDead || skill == null) return false;
+            if (skill.ResourceCost == SkillResourceCost.Mana)
+                return player.HasInfiniteMana || Mathf.Min(player.maxMP, player.MP + refund.Mana) >= skill.ManaCost;
+            float energy = player.Energy != null ? Mathf.Min(player.Energy.Maximum, player.Energy.Current + refund.Energy) : 0f;
+            if (skill.ResourceCost == SkillResourceCost.Energy)
+                return player.Energy != null && energy >= skill.EnergyCost;
+            if (skill.ResourceCost == SkillResourceCost.FullEnergy)
+                return player.Energy != null && energy >= player.Energy.Maximum - .001f;
+            return CanAfford(player, skill);
+        }
+
+        public static bool TrySpend(PlayerEntity player, SkillDefinition skill, out Payment payment)
+        {
+            float mana = player != null ? player.MP : 0f;
+            float energy = player != null && player.Energy != null ? player.Energy.Current : 0f;
+            bool spent = TrySpend(player, skill);
+            payment = spent ? new Payment(Mathf.Max(0f, mana - player.MP),
+                Mathf.Max(0f, energy - (player.Energy != null ? player.Energy.Current : 0f))) : default;
+            return spent;
+        }
+
         public static bool CanAfford(PlayerEntity player, SkillDefinition skill)
         {
             if (player == null || player.IsDead || skill == null) return false;
