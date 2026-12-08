@@ -11,7 +11,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ec1556faa70b3ce43862d54865c7f42e, type: 3}
   m_Name: GoldFrogDialogue
-  completionExperience: 1350
   m_EditorClassIdentifier: Assembly-CSharp::EasternFantasy.Dialogue.DialogueSequence
   playerCharacter: {fileID: 11400000, guid: 2758d9b9772cd2441bb27040af28cb98, type: 2}
   partnerCharacter: {fileID: 11400000, guid: dd5dd9ecf476ebe48818042269cd8b60, type: 2}
@@ -23,31 +22,63 @@ MonoBehaviour:
       text: "\uB204\uAD6C\uC2ED\uB2C8\uAE4C"
     - characterClass: 2
       text: "\uB204\uAD6C\uC138\uC694?!"
+    firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
   - speaker: 1
-    text: "\uADF8 \uB140\uC11D\uC744 \uBB3C\uB9AC\uCE58\uACE0 \uC624\uB2E4\uB2C8. \uC790\uB124,
-      \uBC94\uC0C1\uCE58 \uC54A\uAD6C\uBA3C."
+    text: "\uADF8 \uB140\uC11D\uC744 \uBB3C\uB9AC\uCE58\uACE0 \uC624\uB2E4\uB2C8.
+      \uC790\uB124, \uBC94\uC0C1\uCE58 \uC54A\uAD6C\uBA3C."
     classOverrides: []
+    firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
   - speaker: 1
-    text: "\uB09C \uAE08\uB450\uAEBC\uBE44 \uC120\uC778\uC77C\uC138. \uADF8\uB0E5
+    text: "\uB09C \uAE08\uB450\uAEBC\uBE44 \uC120\uC778\uC77C\uC138. \n\uADF8\uB0E5
       \uB450\uAEBC\uBE44 \uC5B4\uB974\uC2E0\uC774\uB77C\uACE0 \uBD80\uB974\uC2DC\uAC8C\uB098. "
     classOverrides: []
+    firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
   - speaker: 0
-    text: "\uB450\uAEBC\uBE44 \uC5B4\uB974\uC2E0\u2026 \uC800 \uAE08\uC774 \uAC04 \uAC74
-      \uBB61\uB2C8\uAE4C?"
+    text: "\uB450\uAEBC\uBE44 \uC5B4\uB974\uC2E0\u2026 \uC800 \uAE08\uC774 \uAC04
+      \uAC74 \uBB61\uB2C8\uAE4C?"
     classOverrides: []
+    firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
   - speaker: 1
     text: "\uC778\uAC04\uACC4\uB85C \uB118\uC5B4\uC624\uB294 \uAE38\uC744 \uB9C9\uB358
-      \uBD09\uC778\uC774\uB124. \uAE08\uC774 \uAC04 \uAC74 \uC624\uB798\uC804\uBD80\uD130\uC600\uC9C0.
-      \uC624\uB79C \uC138\uC6D4\uC744 \uBC84\uD2F0\uB2E4, \uC774\uC81C\uB294 \uAE38\uC744 \uB9C9\uC744
-      \uD798\uB3C4 \uB2E4\uD55C \uAC8C\uC57C."
+      \uBD09\uC778\uC774\uB124. \n\uAE08\uC774 \uAC04 \uAC74 \uC624\uB798\uC804\uBD80\uD130\uC600\uC9C0.
+      \n\uC624\uB79C \uC138\uC6D4\uC744 \uBC84\uD2F0\uB2E4, \uC774\uC81C\uB294 \uAE38\uC744
+      \uB9C9\uC744 \uD798\uB3C4 \uB2E4\uD55C \uAC8C\uC57C."
     classOverrides: []
+    firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
   - speaker: 1
-    text: "\uAE38\uC774 \uC5F4\uB838\uC73C\uB2C8 \uC55E\uC73C\uB85C\uB294 \uB354 \uB9CE\uC740
-      \uC694\uAD34\uAC00 \uB118\uC5B4\uC62C \uAC78\uC138. \uC790\uB124\uB3C4 \uADF8\uC5D0 \uB9DE\uC124
-      \uD798\uC744 \uAE38\uB7EC\uC57C\uACA0\uC9C0."
-    firstAdvancementText: "이 정도면 살 수는 있겠구먼 허허허"
+    text: "\uAE38\uC774 \uC5F4\uB838\uC73C\uB2C8 \uC55E\uC73C\uB85C\uB294 \uB354
+      \uB9CE\uC740 \uC694\uAD34\uAC00 \uB118\uC5B4\uC62C \uAC78\uC138. \n\uC790\uB124\uB3C4
+      \uADF8\uC5D0 \uB9DE\uC124 \uD798\uC744 \uAE38\uB7EC\uC57C\uACA0\uC9C0."
     classOverrides:
     - characterClass: 2
-      text: "\uAE38\uC774 \uC5F4\uB838\uC73C\uB2C8 \uC55E\uC73C\uB85C\uB294 \uB354 \uB9CE\uC740
-        \uC694\uAD34\uAC00 \uB118\uC5B4\uC62C \uAC78\uC138. \uC790\uB124\uB3C4 \uADF8\uC5D0 \uB9DE\uC124
-        \uD798\uC744 \uAE38\uB7EC\uC57C\uACA0\uC9C0."
+      text: "\uAE38\uC774 \uC5F4\uB838\uC73C\uB2C8 \uC55E\uC73C\uB85C\uB294 \uB354
+        \uB9CE\uC740 \uC694\uAD34\uAC00 \uB118\uC5B4\uC62C \uAC78\uC138. \uC790\uB124\uB3C4
+        \uADF8\uC5D0 \uB9DE\uC124 \uD798\uC744 \uAE38\uB7EC\uC57C\uACA0\uC9C0."
+    firstAdvancementText: "\uC774 \uC815\uB3C4\uBA74 \uC0B4 \uC218\uB294 \uC788\uACA0\uAD6C\uBA3C
+      \uD5C8\uD5C8\uD5C8"
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
+  useDefaultTypingSpeedForVoice: 0
+  completionExperience: 1350

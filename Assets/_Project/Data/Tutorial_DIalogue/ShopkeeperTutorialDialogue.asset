@@ -16,5 +16,14 @@ MonoBehaviour:
   partnerCharacter: {fileID: 11400000, guid: 5d8b4d9b28af442fbc3bfc3ecc5ac4b1, type: 2}
   lines:
   - speaker: 1
-    text: "어서 오세요. 필요한 물건을 사거나, 안 쓰는 물건을 팔 수 있어요."
+    text: "\uC5B4\uC11C \uC624\uC138\uC694. \uD544\uC694\uD55C \uBB3C\uAC74\uC744
+      \uC0AC\uAC70\uB098, \n\uC548 \uC4F0\uB294 \uBB3C\uAC74\uC744 \uD314 \uC218
+      \uC788\uC5B4\uC694."
     classOverrides: []
+    firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
+  useDefaultTypingSpeedForVoice: 0
+  completionExperience: 0

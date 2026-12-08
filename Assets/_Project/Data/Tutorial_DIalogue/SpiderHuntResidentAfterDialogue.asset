@@ -16,6 +16,13 @@ MonoBehaviour:
   partnerCharacter: {fileID: 11400000, guid: db9a8e346e2893b4b90324c792016227, type: 2}
   lines:
   - speaker: 1
-    text: "\uAC70\uBBF8\uB4E4\uC744 \uBB3C\uB9AC\uCCD0 \uC8FC\uC154\uC11C \uAC10\uC0AC\uD569\uB2C8\uB2E4.
-      \uC55E\uC73C\uB85C\uC758 \uAE38\uB3C4 \uBD80\uB514 \uC870\uC2EC\uD558\uC2ED\uC2DC\uC624."
+    text: "\uAC70\uBBF8\uB4E4\uC744 \uBB3C\uB9AC\uCCD0 \uC8FC\uC154\uC11C \uAC10\uC0AC\uD569\uB2C8\uB2E4.\n\uC55E\uC73C\uB85C\uC758
+      \uAE38\uB3C4 \uBD80\uB514 \uC870\uC2EC\uD558\uC2ED\uC2DC\uC624."
     classOverrides: []
+    firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
+  useDefaultTypingSpeedForVoice: 0
+  completionExperience: 0

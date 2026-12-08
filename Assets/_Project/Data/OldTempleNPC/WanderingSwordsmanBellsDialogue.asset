@@ -16,7 +16,15 @@ MonoBehaviour:
   partnerCharacter: {fileID: 11400000, guid: 238eeac369be071a0a2f99ec71785989, type: 2}
   lines:
   - speaker: 1
-    text: "\ubc14\ub78c\uc774 \uc138\uac8c \ubd88\uba74 \ucc98\ub9c8 \uc544\ub798 \ud48d\uacbd \uc18c\ub9ac\uac00 \uba40\ub9ac\uae4c\uc9c0 \ub2ff\uc18c. \ub098\ub294 \uc800 \uc18c\ub9ac\ub97c \ub4e4\uc73c\uba74 \uc7a0\uae50 \uac78\uc74c\uc744 \ub2a6\ucd94\uac8c \ub418\ub354\uad70."
+    text: "\uBC14\uB78C\uC774 \uC138\uAC8C \uBD88\uBA74 \uCC98\uB9C8 \uC544\uB798
+      \uD48D\uACBD \uC18C\uB9AC\uAC00 \uBA40\uB9AC\uAE4C\uC9C0 \uB2FF\uC18C. \n\uB098\uB294
+      \uC800 \uC18C\uB9AC\uB97C \uB4E4\uC73C\uBA74 \uC7A0\uAE50 \uAC78\uC74C\uC744
+      \uB2A6\uCD94\uAC8C \uB418\uB354\uAD70."
     classOverrides: []
-    firstAdvancementText:
+    firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
+  useDefaultTypingSpeedForVoice: 0
   completionExperience: 0

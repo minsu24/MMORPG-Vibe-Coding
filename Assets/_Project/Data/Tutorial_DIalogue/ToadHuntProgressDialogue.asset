@@ -17,7 +17,12 @@ MonoBehaviour:
   lines:
   - speaker: 1
     text: "\uB2AA\uC9C0\uB300\uC758 \uB450\uAEBC\uBE44\uB294 \uC544\uC9C1 \uADF8\uB300\uB85C\uC778\uAC00\uC694?
-      \uBD80\uB514 \uC870\uC2EC\uD574 \uC8FC\uC138\uC694."
+      \n\uBD80\uB514 \uC870\uC2EC\uD574 \uC8FC\uC138\uC694."
     classOverrides: []
     firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
+  useDefaultTypingSpeedForVoice: 0
   completionExperience: 0

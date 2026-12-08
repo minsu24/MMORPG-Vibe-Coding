@@ -22,7 +22,7 @@ MonoBehaviour:
       text: "\uC774 \uB9C8\uC744\uC5D0\uB294 \uC5B4\uCA50 \uC77C\uB85C \uC624\uC168\uC2B5\uB2C8\uAE4C?"
     - characterClass: 2
       text: "\uAC80\uC0AC\uB2D8\uC774\uC2ED\uB2C8\uAE4C?"
-    firstAdvancementText:
+    firstAdvancementText: 
     voiceClip: {fileID: 0}
     soundCue: {fileID: 0}
     soundCueDelay: 0
@@ -37,9 +37,9 @@ MonoBehaviour:
         \uCC98\uCE58\uD588\uB294\uB370 \uBB34\uC2A8 \uC77C \uC5C6\uC73C\uC2E0\uC9C0\uC694."
     - characterClass: 2
       text: "\uB124. \uC9C0\uAE08\uC740 \uC608\uC804\uB9CC\uD07C \uD798\uC744 \uC4F0\uC9C4
-        \uBABB\uD558\uC9C0\uB9CC\uC694. \uC624\uB294 \uAE38\uC5D0 \uB3C4\uAE68\uBE44\uB97C
+        \uBABB\uD558\uC9C0\uB9CC\uC694. \n\uC624\uB294 \uAE38\uC5D0 \uB3C4\uAE68\uBE44\uB97C
         \uB9CC\uB0AC\uB294\uB370, \uB9C8\uC744\uC740 \uAD1C\uCC2E\uC740\uAC00\uC694?"
-    firstAdvancementText:
+    firstAdvancementText: 
     voiceClip: {fileID: 0}
     soundCue: {fileID: 0}
     soundCueDelay: 0
@@ -53,9 +53,9 @@ MonoBehaviour:
         \uB4DC\uB824\uB3C4 \uB418\uACA0\uC2B5\uB2C8\uAE4C?"
     - characterClass: 2
       text: "\uCD5C\uADFC \uB9C8\uC744 \uC8FC\uBCC0\uC5D0 \uC694\uAD34\uB4E4\uC774
-        \uB298\uC5C8\uC2B5\uB2C8\uB2E4. \uAD1C\uCC2E\uC73C\uC2DC\uB2E4\uBA74 \uBD80\uD0C1
+        \uB298\uC5C8\uC2B5\uB2C8\uB2E4. \n\uAD1C\uCC2E\uC73C\uC2DC\uB2E4\uBA74 \uBD80\uD0C1
         \uD558\uB098 \uB4DC\uB824\uB3C4 \uB418\uACA0\uC2B5\uB2C8\uAE4C?"
-    firstAdvancementText:
+    firstAdvancementText: 
     voiceClip: {fileID: 0}
     soundCue: {fileID: 0}
     soundCueDelay: 0
@@ -64,7 +64,7 @@ MonoBehaviour:
     text: "\uB9C8\uC744 \uC8FC\uBCC0\uC758 \uC720\uB839 5\uB9C8\uB9AC\uB97C \uCC98\uCE58\uD574
       \uC8FC\uC2DC\uACA0\uC2B5\uB2C8\uAE4C?"
     classOverrides: []
-    firstAdvancementText:
+    firstAdvancementText: 
     voiceClip: {fileID: 0}
     soundCue: {fileID: 0}
     soundCueDelay: 0

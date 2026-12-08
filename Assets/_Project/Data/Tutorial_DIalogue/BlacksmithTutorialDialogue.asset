@@ -16,5 +16,14 @@ MonoBehaviour:
   partnerCharacter: {fileID: 11400000, guid: 6357a39aada639d4bada202d17bfe89a, type: 2}
   lines:
   - speaker: 1
-    text: "승급할 장비를 골라 보게. 어떤 재료가 얼마나 필요한지 보여 줄 테니."
+    text: "\uC2B9\uAE09\uD560 \uC7A5\uBE44\uB97C \uACE8\uB77C \uBCF4\uAC8C. \n\uC5B4\uB5A4
+      \uC7AC\uB8CC\uAC00 \uC5BC\uB9C8\uB098 \uD544\uC694\uD55C\uC9C0 \uBCF4\uC5EC
+      \uC904 \uD14C\uB2C8."
     classOverrides: []
+    firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
+  useDefaultTypingSpeedForVoice: 0
+  completionExperience: 0

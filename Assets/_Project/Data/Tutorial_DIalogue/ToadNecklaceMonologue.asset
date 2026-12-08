@@ -17,13 +17,22 @@ MonoBehaviour:
   lines:
   - speaker: 0
     text: "\uB450\uAEBC\uBE44\uAC00 \uC788\uB358 \uC790\uB9AC\uC5D0 \uBAA9\uAC78\uC774\uAC00
-      \uB5A8\uC5B4\uC838 \uC788\uB2E4. \uBC29\uC6B8\uACFC \uBD80\uC801\uC5D0\uC11C
+      \uB5A8\uC5B4\uC838 \uC788\uB2E4. \n\uBC29\uC6B8\uACFC \uBD80\uC801\uC5D0\uC11C
       \uBB18\uD55C \uAE30\uC6B4\uC774 \uB290\uAEF4\uC9C4\uB2E4\u2026"
     classOverrides: []
     firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
   - speaker: 0
     text: "\uBAB8\uC744 \uAC00\uBCCD\uAC8C \uD574 \uC8FC\uB294 \uBB3C\uAC74\uC778
       \uAC83 \uAC19\uB2E4. \uCC59\uACA8 \uB450\uC790."
     classOverrides: []
     firstAdvancementText: 
+    voiceClip: {fileID: 0}
+    soundCue: {fileID: 0}
+    soundCueDelay: 0
+    soundCueVolume: 0.35
+  useDefaultTypingSpeedForVoice: 0
   completionExperience: 0
