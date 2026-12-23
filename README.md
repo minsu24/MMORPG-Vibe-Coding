@@ -174,3 +174,24 @@ Captures/        게임·에디터 화면 캡처
 최근 도깨비불 전투 검증은 [Artifacts/WillOWispCombat/Validation.txt](Artifacts/WillOWispCombat/Validation.txt), TempleRoad 톤·달·연결부 확인 기록은 [Artifacts/TempleRoadTone/Validation.txt](Artifacts/TempleRoadTone/Validation.txt)에 있습니다. 기록은 해당 작업 시점의 검증 결과이며, 프로젝트 전체 회귀 테스트 통과를 의미하지는 않습니다.
 
 Git에서는 `.meta` 파일과 `Packages/`, `ProjectSettings/`를 소스 자산과 함께 관리합니다. `Library/`, `Temp/`, `Obj/`, 빌드 출력 등 Unity 생성 폴더는 `.gitignore`로 제외합니다.
+
+## 저작권 및 외부 리소스 안내
+
+본 프로젝트는 개인 학습 및 비상업적 포트폴리오 목적으로 제작되었습니다. 현재 상업적 판매 계획은 없습니다.
+
+### AI 생성 리소스
+
+- 캐릭터, 배경, UI 등 이미지 및 스프라이트: [OpenAI ChatGPT](https://openai.com/policies/terms-of-use/)
+- 음성·내레이션 — **ElevenLabs (elevenlabs.io)**: 무료 플랜 생성물, 비상업적 이용 및 출처 표시 조건 적용
+- 배경음악: [Treblo](https://treblo.com/tos/)
+- 컷신 영상: [Kling AI](https://kling.ai/docs/user-policy)
+
+### 외부 라이브러리 및 폰트
+
+- DOTween (무료 버전) — Daniele Giardini / Demigiant
+- 독도체(Dokdo), 고운바탕체(Gowun Batang), Liberation Sans — SIL Open Font License 1.1
+- 던파 비트비트체 v2(DNFBitBitv2) — NEOPLE Inc.
+
+상세 출처, 이용 조건, 원본 폰트 라이선스 및 확인 사항은 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)를 참고해 주세요.
+
+공개 저장소라는 사실만으로 모든 코드나 외부 리소스에 대한 별도의 상업적 이용, 수정 또는 재배포 권한이 부여되는 것은 아닙니다. 각 외부 리소스에는 해당 권리자 및 제공 서비스의 라이선스·약관이 적용됩니다.
