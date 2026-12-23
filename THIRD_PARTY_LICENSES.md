@@ -30,7 +30,7 @@ OFL 폰트는 해당 원문과 저작권 고지를 유지해야 합니다. 폰�
 - **Unity 및 Unity Package Manager 패키지**: [Packages/manifest.json](Packages/manifest.json)에 등록된 패키지는 각 제공자의 라이선스에 따릅니다. Unity Asset Store의 일반 에셋은 원본 재배포 권한이 없을 수 있으므로 [Unity Asset Store 약관](https://unity.com/legal/as-terms)을 확인해야 합니다.
 - **TextMesh Pro**: `Assets/TextMesh Pro/`에 포함된 Unity 관련 기본 리소스 및 폰트는 해당 라이선스를 따릅니다. Liberation Sans 고지는 위 폰트 항목을 참조합니다.
 - **Unity MCP (CoplayDev)**: [CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp) 패키지를 Git URL로 참조하고 있으며 해당 버전의 라이선스가 적용됩니다.
-- **오디오 처리 도구**: `Artifacts/AudioTools/python/`에 Python 패키지(cffi, NumPy, pycparser, SoundFile, typing_extensions 등)와 미디어 처리 구성요소가 포함되어 있습니다. 각 패키지의 기존 LICENSE 및 [SoundFile 관련 라이선스 안내](Artifacts/AudioTools/python/licensing/license_notes.md)를 보존해야 합니다. 일부 미디어 라이브러리는 LGPL 등 별도 조건을 가지므로 배포 형태에 따른 고지·대응 소스 제공 등 의무가 충족되는지 추가 점검이 필요합니다.
+- **오디오 처리 도구**: 이전 커밋의 `Artifacts/AudioTools/python/`에 Python 패키지(cffi, NumPy, pycparser, SoundFile, typing_extensions 등)와 미디어 처리 구성요소가 포함되어 있었습니다. 각 패키지의 기존 LICENSE 및 [SoundFile 공식 배포처](https://github.com/bastibe/python-soundfile)를 보존해야 합니다. 일부 미디어 라이브러리는 LGPL 등 별도 조건을 가지므로 배포 형태에 따른 고지·대응 소스 제공 등 의무가 충족되는지 추가 점검이 필요합니다.
 
 ## 4. 공개·재사용 시 주의 사항
 
@@ -46,3 +46,11 @@ OFL 폰트는 해당 원문과 저작권 고지를 유지해야 합니다. 폰�
 - DNFBitBitv2: TMP SDF 에셋의 공개 재배포에 대한 권리자 확인이 필요합니다. 확인이 불가능하면 수정·재배포가 허용되는 OFL 폰트로 교체하는 것을 권장합니다.
 - 오디오 도구: 기존 license_notes.md에는 libFLAC, libogg, libopus, libvorbis의 BSD-3-Clause 및 libmp3lame, libmpg123의 LGPL 조건과 소스 링크가 있습니다. 이 고지만으로 정확한 바이너리에 대응하는 소스 및 배포 의무가 충족되었다고 단정할 수 없습니다. 개발 전용 의존성이라면 실행 의존성을 확인한 뒤 설치형 의존성으로 전환하고 바이너리의 Git 추적을 제외하는 것을 권장합니다.
 - 기존 커밋 및 이미 복제된 사본은 문서 추가로 변경되지 않습니다. 원본 재배포 권한이 확인되지 않은 파일은 공개 범위를 제한하는 것이 안전합니다.
+
+## 6. 개발 도구 정리
+
+설치된 Python 패키지 디렉터리를 현재 브랜치에서 제거하고 Git 추적을 제외했습니다. 재설치는 [AudioTools 안내](Artifacts/AudioTools/README.md)를 참조하세요. 이전 커밋에는 바이너리가 남아 있으며 과거 배포 의무가 해소된 것은 아닙니다. Unity 실행 및 빌드는 아직 검증하지 않았습니다.
+
+## 프로젝트 자체의 권리 고지
+
+프로젝트 기여자가 권리를 보유한 코드 및 창작물에 대해서는 별도의 이용 허락을 부여하지 않습니다. 법령 또는 GitHub 이용약관에 따라 허용되는 행위를 제외하고, 권리자의 사전 허락 없는 재배포, 상업적 이용 및 자신의 창작물로 표시하는 행위는 허용되지 않습니다. 제3자 리소스에는 각 원래 라이선스가 우선하며, 이 고지는 해당 라이선스의 권리를 제한하지 않습니다.
